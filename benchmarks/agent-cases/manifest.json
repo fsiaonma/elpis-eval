@@ -1,0 +1,32 @@
+{
+  "benchmarkId": "agent-tool-routing-v1",
+  "version": "1.0.0",
+  "description": "Agent task evaluation using Elpis trace assertion helpers.",
+  "evaluationType": "task",
+  "adapter": "agent",
+  "source": "mock-trace",
+  "license": "MIT",
+  "scoringRules": "Trace steps must include expected agent name.",
+  "cases": [
+    {
+      "id": "agent-001",
+      "projectId": "benchmark",
+      "evaluationType": "task",
+      "input": { "task": "smoke agent run" },
+      "tags": ["agent"],
+      "metadata": {},
+      "assertions": [
+        {
+          "type": "json_schema",
+          "config": { "path": "coreModules", "minItems": 1 }
+        }
+      ],
+      "provenance": {
+        "aiGenerated": false,
+        "sourceEvidence": [],
+        "confidence": 0.8,
+        "reviewStatus": "approved"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "benchmarkId": "repo-vue-mini-v1",
+  "version": "1.0.0",
+  "description": "Minimal Elpis + Vue repo fixture for artifact evaluation (stack, modules, dependencies).",
+  "evaluationType": "artifact",
+  "adapter": "repo",
+  "source": "benchmarks/repo-vue-mini",
+  "license": "MIT",
+  "scoringRules": "Binary checks on framework detection and module paths; unweighted mean.",
+  "cases": [
+    {
+      "id": "repo-001",
+      "projectId": "benchmark",
+      "evaluationType": "artifact",
+      "input": { "task": "detect_elpis" },
+      "tags": ["repo", "stack"],
+      "metadata": {},
+      "assertions": [
+        {
+          "type": "exact_match",
+          "config": { "field": "framework", "value": "Elpis Framework" }
+        },
+        {
+          "type": "dependency",
+          "config": { "name": "@fsiaonma/elpis" }
+        }
+      ],
+      "provenance": {
+        "aiGenerated": false,
+        "sourceEvidence": [
+          {
+            "filePath": "package.json",
+            "sourceType": "configuration",
+            "confidence": 1
+          }
+        ],
+        "confidence": 1,
+        "reviewStatus": "approved"
+      }
+    }
+  ]
+}

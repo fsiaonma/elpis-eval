@@ -1,0 +1,35 @@
+{
+  "benchmarkId": "research-snapshot-v1",
+  "version": "1.0.0",
+  "description": "Research evaluation with frozen source snapshot metadata.",
+  "evaluationType": "research",
+  "adapter": "research",
+  "source": "benchmarks/research-snapshots/sources-2025-12-18.json",
+  "license": "MIT",
+  "scoringRules": "Description and coverage checks on snapshot-bound queries.",
+  "cases": [
+    {
+      "id": "res-001",
+      "projectId": "benchmark",
+      "evaluationType": "research",
+      "input": {
+        "researchQuery": "Product purpose",
+        "snapshotAt": "2025-12-18T00:00:00.000Z"
+      },
+      "tags": ["research"],
+      "metadata": {},
+      "assertions": [
+        {
+          "type": "json_schema",
+          "config": { "path": "description", "minLength": 5 }
+        }
+      ],
+      "provenance": {
+        "aiGenerated": false,
+        "sourceEvidence": [],
+        "confidence": 0.75,
+        "reviewStatus": "approved"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "benchmarkId": "rag-elpis-docs-v1",
+  "version": "2.0.0",
+  "description": "Live RAG quality cases (employee handbook). Requires elpis-rag API + KB with handbook indexed.",
+  "evaluationType": "dataset",
+  "adapter": "rag",
+  "source": "handbook-v1",
+  "license": "MIT",
+  "scoringRules": "context_recall, context_precision, keyword hit, LLM faithfulness/correctness",
+  "cases": []
+}

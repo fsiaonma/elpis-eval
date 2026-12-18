@@ -1,0 +1,13 @@
+node_modules/
+/data/
+data-test/
+dist/
+dist-demo/
+app/public/dist/
+.elpis/
+.env
+logs/
+*.log
+config/config.local.js
+data/projects/*.target.json
+.DS_Store

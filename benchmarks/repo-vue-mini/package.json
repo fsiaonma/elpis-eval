@@ -1,0 +1,12 @@
+{
+  "name": "vue-admin-mini",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@fsiaonma/elpis": "^2.1.0",
+    "vue": "^3.5.0"
+  }
+}

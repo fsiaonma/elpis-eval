@@ -1,0 +1,32 @@
+{
+  "benchmarkId": "context-js-mini-v1",
+  "version": "1.0.0",
+  "description": "Context-style artifact checks: agent presence and README description length.",
+  "evaluationType": "artifact",
+  "adapter": "context",
+  "source": "benchmarks/context-js-mini",
+  "license": "MIT",
+  "scoringRules": "Evidence-backed structural checks only.",
+  "cases": [
+    {
+      "id": "ctx-001",
+      "projectId": "benchmark",
+      "evaluationType": "artifact",
+      "input": { "task": "agent_registry" },
+      "tags": ["context"],
+      "metadata": {},
+      "assertions": [
+        {
+          "type": "json_schema",
+          "config": { "path": "description", "minLength": 10 }
+        }
+      ],
+      "provenance": {
+        "aiGenerated": false,
+        "sourceEvidence": [],
+        "confidence": 0.95,
+        "reviewStatus": "approved"
+      }
+    }
+  ]
+}

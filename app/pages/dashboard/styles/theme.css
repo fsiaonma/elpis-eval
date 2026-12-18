@@ -1,0 +1,339 @@
+/* Elpis Eval — teal accent on warm dark (Elpis dashboard is html.dark). */
+html.dark {
+	color-scheme: dark;
+	--ev-bg: #0c0e10;
+	--ev-surface: #14181c;
+	--ev-border: #2a3238;
+	--ev-text: #eef3f6;
+	--ev-text-2: #aab4bc;
+	--ev-primary: #2ec4b6;
+	--ev-primary-soft: rgba(46, 196, 182, 0.14);
+	--ev-radius: 10px;
+	--el-color-primary: #2ec4b6;
+	--el-bg-color: var(--ev-bg);
+	--el-bg-color-overlay: var(--ev-surface);
+}
+
+.ev-shell {
+	min-height: 100%;
+	width: 100%;
+	background: var(--ev-bg);
+}
+.ev-page {
+	padding: 24px 28px 48px;
+	width: 100%;
+	box-sizing: border-box;
+}
+.ev-hero {
+	margin-bottom: 28px;
+}
+.ev-title {
+	font-size: 28px;
+	font-weight: 600;
+	margin: 0 0 8px;
+	color: var(--ev-text);
+}
+.ev-sub {
+	margin: 0;
+	color: var(--ev-text-2);
+	line-height: 1.5;
+}
+.ev-card {
+	background: var(--ev-surface);
+	border: 1px solid var(--ev-border);
+	border-radius: var(--ev-radius);
+	padding: 20px 22px;
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+}
+.ev-table {
+	width: 100%;
+}
+.ev-table .el-table__header,
+.ev-table .el-table__body,
+.ev-table .el-table__empty-block {
+	min-width: 100%;
+}
+.ev-actions {
+	display: flex;
+	gap: 12px;
+	margin-top: 16px;
+	flex-wrap: wrap;
+}
+.ev-tagline {
+	font-size: 13px;
+	color: var(--ev-primary);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	margin-bottom: 6px;
+}
+
+.ev-hero-meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 10px 0 0;
+	font-size: 13px;
+	color: var(--ev-text-2);
+}
+
+/* Numbered step cards: badge, title and status share one row; the body lines up under the title. */
+.ev-steps {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.ev-step-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+.ev-step-num {
+	flex: none;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--ev-primary-soft);
+	color: var(--ev-primary);
+	font-size: 13px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.ev-step-text {
+	flex: 1;
+	min-width: 0;
+}
+.ev-step-title {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 26px;
+	color: var(--ev-text);
+}
+.ev-step-desc {
+	margin: 2px 0 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--ev-text-2);
+}
+.ev-step-status { flex: none; }
+.ev-step-body {
+	margin-top: 16px;
+	padding-left: 38px;
+}
+.ev-step--locked { opacity: 0.55; }
+
+.ev-input-row {
+	display: flex;
+	gap: 12px;
+	margin-top: 12px;
+}
+.ev-input-row .el-input { flex: 1; }
+.ev-error {
+	margin: 12px 0 0;
+	font-size: 13px;
+	color: var(--el-color-danger);
+}
+.ev-summary {
+	display: grid;
+	grid-template-columns: 140px 1fr;
+	gap: 8px 16px;
+	margin: 16px 0 0;
+	padding-top: 16px;
+	border-top: 1px solid var(--ev-border);
+	font-size: 14px;
+}
+.ev-summary dt { color: var(--ev-text-2); }
+.ev-summary dd { margin: 0; color: var(--ev-text); }
+
+.ev-form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 16px;
+}
+
+/* Question bank: label column on the left, content filling the row. */
+.ev-bank-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-bottom: 14px;
+	margin-bottom: 14px;
+	border-bottom: 1px solid var(--ev-border);
+}
+.ev-bank-label {
+	flex: none;
+	width: 92px;
+	font-size: 13px;
+	color: var(--ev-text-2);
+}
+.ev-bank-docs,
+.ev-bank-generate {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.ev-bank-file { display: none; }
+.ev-bank-muted { font-size: 13px; color: var(--ev-text-2); }
+.ev-error-inline { font-size: 13px; color: var(--el-color-danger); }
+.ev-bank-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+.ev-bank-summary { font-size: 14px; color: var(--ev-text); }
+.ev-bank-q { color: var(--ev-text); }
+.ev-bank-a { margin-top: 2px; font-size: 12px; color: var(--ev-text-2); }
+.ev-bank-empty { margin: 8px 0 0; }
+
+@media (max-width: 720px) {
+	.ev-bank-row { flex-wrap: wrap; }
+	.ev-step-body { padding-left: 0; }
+	.ev-input-row { flex-direction: column; }
+	.ev-form-grid { grid-template-columns: 1fr; }
+	.ev-report-stats { grid-template-columns: 1fr 1fr; }
+}
+
+.ev-report-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+.ev-report-tags { display: flex; gap: 8px; flex: none; }
+.ev-report-meta { color: var(--ev-text-2); font-size: 14px; margin: 0; }
+.ev-report-stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 12px;
+	margin-bottom: 20px;
+}
+.ev-stat {
+	background: #0f1214;
+	border: 1px solid var(--ev-border);
+	border-radius: 8px;
+	padding: 12px;
+	text-align: center;
+}
+.ev-stat-val { display: block; font-size: 22px; font-weight: 600; }
+.ev-stat-lbl { font-size: 12px; color: var(--ev-text-2); }
+.ev-stat--ok .ev-stat-val { color: #3fc48f; }
+.ev-stat--bad .ev-stat-val { color: #f0616d; }
+.ev-section-title { margin: 16px 0 8px; font-size: 14px; color: var(--ev-text-2); }
+.ev-all-pass { color: #3fc48f; margin: 12px 0; }
+.ev-failure {
+	border-left: 3px solid #f0616d;
+	padding: 8px 12px;
+	margin: 8px 0;
+	background: rgba(240, 97, 109, 0.08);
+	font-size: 14px;
+}
+.ev-failure p { margin: 4px 0 0; color: var(--ev-text-2); }
+.ev-notes { font-size: 13px; color: var(--ev-warning, #e8894a); }
+.ev-report-foot { font-size: 12px; color: var(--ev-text-2); margin-top: 16px; }
+.ev-report-empty { color: var(--ev-text-2); padding: 12px 0; }
+.ev-section-block { margin-bottom: 20px; }
+.ev-section-rule { font-size: 13px; color: var(--ev-text-2); margin: 0 0 8px; }
+.ev-notes-list { color: var(--ev-text-2); font-size: 13px; padding-left: 18px; }
+
+/* Page header: title on the left, the page's main action on the right. */
+.ev-hero-row {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+}
+.ev-back {
+	display: inline-block;
+	margin-bottom: 12px;
+	font-size: 13px;
+	color: var(--ev-text-2);
+	cursor: pointer;
+}
+.ev-back:hover { color: var(--ev-primary); }
+.ev-mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	overflow-wrap: anywhere;
+}
+
+/* Knowledge base cards. */
+.ev-kb-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 16px;
+}
+.ev-kb-card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.ev-kb-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+.ev-kb-name {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--ev-text);
+	overflow-wrap: anywhere;
+}
+.ev-kb-info {
+	display: grid;
+	grid-template-columns: 128px 1fr;
+	gap: 6px 12px;
+	margin: 0;
+	font-size: 13px;
+}
+.ev-kb-info dt { color: var(--ev-text-2); }
+.ev-kb-info dd { margin: 0; min-width: 0; color: var(--ev-text); overflow-wrap: anywhere; }
+.ev-kb-foot {
+	display: flex;
+	gap: 12px;
+	margin-top: auto;
+	padding-top: 12px;
+	border-top: 1px solid var(--ev-border);
+}
+.ev-kb-foot .el-button { flex: 1; margin: 0; }
+.ev-dialog-foot {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.ev-dialog-foot .ev-spacer { flex: 1; }
+
+/* Evaluation list and report. */
+.ev-run-name { color: var(--ev-text); }
+.ev-run-error { margin-top: 2px; font-size: 12px; color: var(--el-color-danger); }
+.ev-case-detail {
+	display: grid;
+	grid-template-columns: 132px 1fr;
+	gap: 8px 16px;
+	margin: 0;
+	padding: 8px 16px 8px 48px;
+	font-size: 13px;
+}
+.ev-case-detail dt { color: var(--ev-text-2); }
+.ev-case-detail dd { margin: 0; color: var(--ev-text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ev-case-scores { display: flex; gap: 6px 16px; flex-wrap: wrap; }
+
+/* Hide the Elpis framework header and sider; each page renders its own PageBar. */
+html.dark .header-container {
+	min-width: 0;
+}
+html.dark .header-container > .el-header,
+html.dark .sider-container > .aside,
+html.dark .sider-container > .el-aside {
+	display: none;
+}

@@ -1,0 +1,7 @@
+{
+  "name": "context-fixture",
+  "version": "1.0.0",
+  "dependencies": {
+    "@fsiaonma/elpis": "^2.1.0"
+  }
+}

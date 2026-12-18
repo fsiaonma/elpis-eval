@@ -1,0 +1,1 @@
+export default { name: 'knowledge', skills: [], tools: [], prompt: 'stub' };

@@ -1,0 +1,1455 @@
+{
+  "generatedAt": "2026-12-18T17:14:46.519Z",
+  "judgeReady": true,
+  "knowledgeBases": [
+    {
+      "id": "kb-elpis-docs",
+      "name": "Elpis 官方文档",
+      "baseUrl": "https://demo.elpis-rag.local",
+      "knowledgeBaseId": "20261218-143454-ba538e",
+      "topK": 5,
+      "createdAt": "2026-12-18T16:11:37.856Z",
+      "updatedAt": "2026-12-18T16:11:37.856Z",
+      "apiKeyHint": "rag_****demo",
+      "questionCount": 20,
+      "runCount": 2,
+      "lastRun": {
+        "id": "4e1872ea-e522-4ead-afd9-8eb595c24610",
+        "status": "completed",
+        "score": 0.8153333333333332,
+        "startedAt": "2026-12-18T15:11:10.822Z"
+      }
+    }
+  ],
+  "banksByKb": {
+    "kb-elpis-docs": {
+      "knowledgeBaseId": "kb-elpis-docs",
+      "documents": [
+        {
+          "id": "doc-70b66dc5",
+          "name": "01-Elpis-快速开始与工程指南.pdf",
+          "chars": 11545,
+          "uploadedAt": "2026-12-18T14:59:52.242Z"
+        },
+        {
+          "id": "doc-43d09b26",
+          "name": "02-Elpis-服务端开发.pdf",
+          "chars": 20399,
+          "uploadedAt": "2026-12-18T14:59:52.367Z"
+        },
+        {
+          "id": "doc-da3f65c2",
+          "name": "03-Elpis-前端与配置化页面.pdf",
+          "chars": 30936,
+          "uploadedAt": "2026-12-18T14:59:52.494Z"
+        },
+        {
+          "id": "doc-9333ce20",
+          "name": "04-Elpis-AI-基础能力.pdf",
+          "chars": 18887,
+          "uploadedAt": "2026-12-18T14:59:52.572Z"
+        },
+        {
+          "id": "doc-7b56459a",
+          "name": "05-Elpis-AI-进阶能力.pdf",
+          "chars": 16411,
+          "uploadedAt": "2026-12-18T14:59:52.631Z"
+        }
+      ],
+      "questions": [
+        {
+          "id": "855df662-f206-49c7-b375-ac12794ea379",
+          "question": "Elpis框架中TypeScript配置的rootDir设置为什么路径？",
+          "expectedAnswer": "rootDir设置为./app。",
+          "evidence": "\"rootDir\": \"./app\",",
+          "keywords": [
+            "rootDir",
+            "./app"
+          ],
+          "documentId": "doc-70b66dc5",
+          "documentName": "01-Elpis-快速开始与工程指南.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:22.988Z"
+        },
+        {
+          "id": "3d1f0e11-d2e4-4eff-9376-93583c719101",
+          "question": "HelloController 类中定义的 GET 接口路径是什么？",
+          "expectedAnswer": "/api/hello",
+          "evidence": "@Controller('api/hello')",
+          "keywords": [
+            "api/hello"
+          ],
+          "documentId": "doc-70b66dc5",
+          "documentName": "01-Elpis-快速开始与工程指南.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:23.024Z"
+        },
+        {
+          "id": "001f12e1-4757-4208-8ae4-e340a8878b6f",
+          "question": "Elpis 框架中，哪些目录下的文件会被自动扫描为 Nest 模块？",
+          "expectedAnswer": "dist/modules/ 目录下的文件会被自动扫描为 Nest 模块。",
+          "evidence": "dist/modules/** *.module.js，导出类名以\u0001Module\n结尾\nNest\u0001模\n块",
+          "keywords": [
+            "dist/modules",
+            "*.module.js",
+            "Nest"
+          ],
+          "documentId": "doc-70b66dc5",
+          "documentName": "01-Elpis-快速开始与工程指南.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:25.870Z"
+        },
+        {
+          "id": "4f8d9143-d6b3-49a7-9834-297bccd09ca2",
+          "question": "Elpis 工程配置中，Qwen 模型的默认 base URL 是什么？",
+          "expectedAnswer": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          "evidence": "baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',",
+          "keywords": [
+            "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          ],
+          "documentId": "doc-70b66dc5",
+          "documentName": "01-Elpis-快速开始与工程指南.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:26.202Z"
+        },
+        {
+          "id": "bd33a9ad-2174-49f0-b14a-fd641fe189bb",
+          "question": "ProductController 类中处理删除请求的 HTTP 方法是什么？",
+          "expectedAnswer": "DELETE。",
+          "evidence": "@Delete()",
+          "keywords": [
+            "@Delete"
+          ],
+          "documentId": "doc-43d09b26",
+          "documentName": "02-Elpis-服务端开发.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:28.536Z"
+        },
+        {
+          "id": "32309130-0b6f-4d76-b17b-d17bd97320a0",
+          "question": "当参数校验失败时，Elpis服务端返回的HTTP状态码是多少？",
+          "expectedAnswer": "442",
+          "evidence": "{ \"success\": false, \"code\": 442, \"message\": \"request validate fail: data should have requi\nred property 'product_name'\" }",
+          "keywords": [
+            "442"
+          ],
+          "documentId": "doc-43d09b26",
+          "documentName": "02-Elpis-服务端开发.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:28.577Z"
+        },
+        {
+          "id": "15896331-bc1a-4154-ab98-1c46baddf799",
+          "question": "Elpis服务端开发中，业务仓库需要安装的MySQL驱动包名称是什么？",
+          "expectedAnswer": "mysql2",
+          "evidence": "业务仓库需要安装对应驱动：npm install mysql2。",
+          "keywords": [
+            "mysql2"
+          ],
+          "documentId": "doc-43d09b26",
+          "documentName": "02-Elpis-服务端开发.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:30.376Z"
+        },
+        {
+          "id": "feb7b0c4-bb5f-402a-b7d1-e604e88ba296",
+          "question": "Elpis 中用于执行一次性任务（如定时生成日报、CI 中评测 Agent、手动重建索引）的抽象单元被称为什么？",
+          "expectedAnswer": "Job。",
+          "evidence": "一次性任务\u0001Job",
+          "keywords": [
+            "Job"
+          ],
+          "documentId": "doc-43d09b26",
+          "documentName": "02-Elpis-服务端开发.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:31.102Z"
+        },
+        {
+          "id": "d3a5eaa9-5b48-46ed-a951-7067e2b874d8",
+          "question": "Elpis服务端登录接口生成的JWT令牌默认有效期是多少秒？",
+          "expectedAnswer": "604800秒。",
+          "evidence": "expiresIn: 7 * 24 * 3600,",
+          "keywords": [
+            "7",
+            "24",
+            "3600"
+          ],
+          "documentId": "doc-43d09b26",
+          "documentName": "02-Elpis-服务端开发.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:34.260Z"
+        },
+        {
+          "id": "190e6f12-61a7-46d7-9ecf-c7136db5d234",
+          "question": "在文档示例中，'数据分析'菜单项的 menuType 是什么？",
+          "expectedAnswer": "module",
+          "evidence": "{ key: 'data', name: '数据分析', menuType: 'module', moduleType: 'sider', siderConfig: {",
+          "keywords": [
+            "data",
+            "数据分析",
+            "module"
+          ],
+          "documentId": "doc-da3f65c2",
+          "documentName": "03-Elpis-前端与配置化页面.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:37.548Z"
+        },
+        {
+          "id": "16f0ff26-b06c-484b-a025-f0c01ce63ae1",
+          "question": "product_name 字段在搜索栏中使用的组件类型是什么？",
+          "expectedAnswer": "dynamicSelect",
+          "evidence": "comType: 'dynamicSelect',",
+          "keywords": [
+            "comType",
+            "dynamicSelect"
+          ],
+          "documentId": "doc-da3f65c2",
+          "documentName": "03-Elpis-前端与配置化页面.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:38.742Z"
+        },
+        {
+          "id": "c4f90042-5bad-492b-8175-5f8731deb45a",
+          "question": "商品名称字段的最小长度限制是多少？",
+          "expectedAnswer": "3。",
+          "evidence": "minLength: 3,",
+          "keywords": [
+            "minLength",
+            "3"
+          ],
+          "documentId": "doc-da3f65c2",
+          "documentName": "03-Elpis-前端与配置化页面.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:39.232Z"
+        },
+        {
+          "id": "f28967de-1974-4b76-b87b-8bf2bcbb5b2c",
+          "question": "SchemaTable 组件中，product_name 字段的 label 属性值是什么？",
+          "expectedAnswer": "名称",
+          "evidence": "product_name: { type: 'string', label: '名称', option: { 'show-overflow-tooltip': true } },",
+          "keywords": [
+            "product_name",
+            "label",
+            "名称"
+          ],
+          "documentId": "doc-da3f65c2",
+          "documentName": "03-Elpis-前端与配置化页面.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:41.160Z"
+        },
+        {
+          "id": "dbb18619-16aa-40ec-a916-adec0ac01f7a",
+          "question": "schema-search-bar 中，当字段的 searchOption.comType 为 'dateRange' 时，生成的请求参数名格式是什么？",
+          "expectedAnswer": "参数名格式为 [key]_start 和 [key]_end。",
+          "evidence": "dateRange 日期范围 { [key]_start: 'YYYY-MM-DD', [key]_end: 'YYYY-MM-DD' }",
+          "keywords": [
+            "dateRange",
+            "[key]_start",
+            "[key]_end"
+          ],
+          "documentId": "doc-da3f65c2",
+          "documentName": "03-Elpis-前端与配置化页面.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:41.996Z"
+        },
+        {
+          "id": "175143be-15ac-4cab-b973-243e7e9eded5",
+          "question": "Elpis框架中，用于注册表单控件的业务文件路径是什么？",
+          "expectedAnswer": "app/pages/widgets/schema-form/form-item-config.js",
+          "evidence": "app/pages/widgets/schema-form/form-item-config.js $businessFormItemConfig 注册表单控件 schema-form",
+          "keywords": [
+            "app/pages/widgets/schema-form/form-item-config.js",
+            "$businessFormItemConfig",
+            "注册表单控件"
+          ],
+          "documentId": "doc-da3f65c2",
+          "documentName": "03-Elpis-前端与配置化页面.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:45.707Z"
+        },
+        {
+          "id": "17665f43-b584-40ad-b993-20d32a85c294",
+          "question": "Elpis-AI 配置中，qwen 模型的 base URL 是什么？",
+          "expectedAnswer": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          "evidence": "baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',",
+          "keywords": [
+            "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          ],
+          "documentId": "doc-9333ce20",
+          "documentName": "04-Elpis-AI-基础能力.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:48.331Z"
+        },
+        {
+          "id": "691eb25e-d9c0-4459-a73c-34d496418566",
+          "question": "Elpis AI 框架中，project-query 技能的 description 字段内容是什么？",
+          "expectedAnswer": "按 projKey 查询项目配置，返回项目名称、描述与首页",
+          "evidence": "description: '按 projKey 查询项目配置，返回项目名称、描述与首页',",
+          "keywords": [
+            "projKey",
+            "项目名称",
+            "描述"
+          ],
+          "documentId": "doc-9333ce20",
+          "documentName": "04-Elpis-AI-基础能力.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:50.844Z"
+        },
+        {
+          "id": "8cf8a139-ec69-419d-bb90-d9da1a8ff2d3",
+          "question": "用 Python 实现 MCP Server 时，调用 resume-parser 工具函数 parse_resume 的输入参数类型是什么？",
+          "expectedAnswer": "字符串类型。",
+          "evidence": "@mcp.tool()\ndef parse_resume(file_path: str) -> dict:",
+          "keywords": [
+            "file_path",
+            "str"
+          ],
+          "documentId": "doc-9333ce20",
+          "documentName": "04-Elpis-AI-基础能力.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:53.387Z"
+        },
+        {
+          "id": "760a2281-8393-4814-ae44-4b143e007e48",
+          "question": "Elpis-AI 中用于按标题层级切分文档的自定义 Chunker 类的名称是什么？",
+          "expectedAnswer": "HeadingChunker",
+          "evidence": "export class HeadingChunker {",
+          "keywords": [
+            "HeadingChunker"
+          ],
+          "documentId": "doc-7b56459a",
+          "documentName": "05-Elpis-AI-进阶能力.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:54.041Z"
+        },
+        {
+          "id": "fea704a5-9743-4ec2-9aee-dee7034be07b",
+          "question": "在 Elpis AI 的 LangGraphOrchestratorService 中，调用 run 方法时第三个参数中用于取消运行的字段名称是什么？",
+          "expectedAnswer": "signal",
+          "evidence": "signal 取消信号，见下",
+          "keywords": [
+            "signal"
+          ],
+          "documentId": "doc-7b56459a",
+          "documentName": "05-Elpis-AI-进阶能力.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T15:00:59.238Z"
+        }
+      ],
+      "updatedAt": "2026-12-18T15:00:59.239Z",
+      "generation": {
+        "status": "done",
+        "total": 50,
+        "done": 50,
+        "added": 20,
+        "discarded": 21,
+        "startedAt": "2026-12-18T15:00:20.174Z",
+        "endedAt": "2026-12-18T15:00:59.239Z"
+      }
+    }
+  },
+  "runsByKb": {
+    "kb-elpis-docs": [
+      {
+        "id": "4e1872ea-e522-4ead-afd9-8eb595c24610",
+        "kbId": "kb-elpis-docs",
+        "name": "评测 12-18 23:11",
+        "status": "completed",
+        "target": {
+          "baseUrl": "https://demo.elpis-rag.local",
+          "knowledgeBaseId": "20261218-143454-ba538e",
+          "topK": 5,
+          "knowledgeBaseName": "Elpis 官方文档"
+        },
+        "startedAt": "2026-12-18T15:11:10.822Z",
+        "endedAt": "2026-12-18T15:15:20.262Z",
+        "total": 20,
+        "done": 20,
+        "score": 0.8153333333333332,
+        "passed": 16,
+        "failed": 4
+      },
+      {
+        "id": "df2014a0-d434-4436-88e8-9bef614b171b",
+        "kbId": "kb-elpis-docs",
+        "name": "评测 12-18 23:03",
+        "status": "completed",
+        "target": {
+          "baseUrl": "https://demo.elpis-rag.local",
+          "knowledgeBaseId": "20261218-143454-ba538e",
+          "topK": 5,
+          "knowledgeBaseName": "Elpis 官方文档"
+        },
+        "startedAt": "2026-12-18T15:03:45.754Z",
+        "endedAt": "2026-12-18T15:08:04.901Z",
+        "total": 20,
+        "done": 20,
+        "score": 0.8385,
+        "passed": 16,
+        "failed": 4
+      }
+    ]
+  },
+  "runsById": {
+    "4e1872ea-e522-4ead-afd9-8eb595c24610": {
+      "id": "4e1872ea-e522-4ead-afd9-8eb595c24610",
+      "kbId": "kb-elpis-docs",
+      "name": "评测 12-18 23:11",
+      "status": "completed",
+      "target": {
+        "baseUrl": "https://demo.elpis-rag.local",
+        "knowledgeBaseId": "20261218-143454-ba538e",
+        "topK": 5,
+        "knowledgeBaseName": "Elpis 官方文档"
+      },
+      "startedAt": "2026-12-18T15:11:10.822Z",
+      "endedAt": "2026-12-18T15:15:20.262Z",
+      "total": 20,
+      "done": 20,
+      "score": 0.8153333333333332,
+      "passed": 16,
+      "failed": 4
+    },
+    "df2014a0-d434-4436-88e8-9bef614b171b": {
+      "id": "df2014a0-d434-4436-88e8-9bef614b171b",
+      "kbId": "kb-elpis-docs",
+      "name": "评测 12-18 23:03",
+      "status": "completed",
+      "target": {
+        "baseUrl": "https://demo.elpis-rag.local",
+        "knowledgeBaseId": "20261218-143454-ba538e",
+        "topK": 5,
+        "knowledgeBaseName": "Elpis 官方文档"
+      },
+      "startedAt": "2026-12-18T15:03:45.754Z",
+      "endedAt": "2026-12-18T15:08:04.901Z",
+      "total": 20,
+      "done": 20,
+      "score": 0.8385,
+      "passed": 16,
+      "failed": 4
+    }
+  },
+  "reportsByRunId": {
+    "4e1872ea-e522-4ead-afd9-8eb595c24610": {
+      "runId": "4e1872ea-e522-4ead-afd9-8eb595c24610",
+      "kbId": "kb-elpis-docs",
+      "name": "评测 12-18 23:11",
+      "target": {
+        "baseUrl": "https://demo.elpis-rag.local",
+        "knowledgeBaseId": "20261218-143454-ba538e",
+        "topK": 5,
+        "knowledgeBaseName": "Elpis 官方文档"
+      },
+      "startedAt": "2026-12-18T15:11:10.822Z",
+      "endedAt": "2026-12-18T15:15:20.262Z",
+      "score": 0.8153333333333332,
+      "total": 20,
+      "passed": 16,
+      "failed": 4,
+      "errored": 0,
+      "passThreshold": 0.65,
+      "dimensions": [
+        {
+          "dimension": "context_recall",
+          "score": 0.85,
+          "sampleCount": 20
+        },
+        {
+          "dimension": "context_precision",
+          "score": 0.5616666666666668,
+          "sampleCount": 20
+        },
+        {
+          "dimension": "answer_keyword_hit",
+          "score": 0.9,
+          "sampleCount": 20
+        },
+        {
+          "dimension": "faithfulness",
+          "score": 0.9650000000000001,
+          "sampleCount": 20
+        },
+        {
+          "dimension": "answer_correctness",
+          "score": 0.8,
+          "sampleCount": 20
+        }
+      ],
+      "cases": [
+        {
+          "questionId": "855df662-f206-49c7-b375-ac12794ea379",
+          "question": "Elpis框架中TypeScript配置的rootDir设置为什么路径？",
+          "expectedAnswer": "rootDir设置为./app。",
+          "keywords": [
+            "rootDir",
+            "./app"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.8400000000000001,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.2,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.8400000000000001
+          },
+          "answer": "根据参考资料，Elpis框架中TypeScript配置的 `rootDir` 设置为 `./app`。\n\n依据来源编号 [5] 第4页明确指出：\n> “框架只加载编译后的 `dist/**`，所以业务 `TS` 需要先编译。**`rootDir` 设为 `./app`，产物就会落在 `dist/modules`、`dist/agents` 等框架约定位置。**”\n\n同时，该页的 `tsconfig.json` 配置示例中也包含：\n```json\n\"rootDir\": \"./app\",\n\"outDir\": \"./dist\"\n```\n\n因此，答案是：**`./app`**（来源编号：[5]）。",
+          "totalMs": 4250
+        },
+        {
+          "questionId": "3d1f0e11-d2e4-4eff-9376-93583c719101",
+          "question": "HelloController 类中定义的 GET 接口路径是什么？",
+          "expectedAnswer": "/api/hello",
+          "keywords": [
+            "api/hello"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "HelloController 类中定义的 GET 接口路径是 **`/api/hello`**。\n\n依据来源 [2] 第6页代码片段：\n```ts\n@Controller('api/hello')\nexport class HelloController extends BaseController {\n  @Get()\n  hello(@Query('name') name = 'Elpis') {\n    return this.success({ text: `Hello, ${name}` });\n  }\n}\n```\n`@Controller('api/hello')` 指定了该控制器的前缀路径，`@Get()` 未指定子路径，因此完整接口路径为 `GET /api/hello` [2]。",
+          "totalMs": 4783
+        },
+        {
+          "questionId": "001f12e1-4757-4208-8ae4-e340a8878b6f",
+          "question": "Elpis 框架中，哪些目录下的文件会被自动扫描为 Nest 模块？",
+          "expectedAnswer": "dist/modules/ 目录下的文件会被自动扫描为 Nest 模块。",
+          "keywords": [
+            "dist/modules",
+            "*.module.js",
+            "Nest"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "根据参考资料，Elpis 框架中，**`dist/modules/**` 目录下**的文件会被自动扫描为 Nest 模块。\n\n具体规则为：  \n- 文件需满足命名规则：`*.module.js`；  \n- 文件需导出一个类，且该类名以 `Module` 结尾；  \n- 扫描的是编译后的 `dist` 目录下的 JS 文件，**而非 `app/modules/` 下的 TS 源文件**（修改 TS 后需执行 `npm run build:modules` 以生成对应 JS）[2]。\n\n补充说明：  \n- `app/modules/` 是业务代码存放目录（如 `app/modules/hello/`），但框架**不直接扫描该路径**；  \n- 框架实际扫描的是构建输出目录 `dist/modules/**`，对应源码为 `app/modules/**/*.ts`，经编译后生成 [2][3]。\n\n来源依据：[2] 第8页 “自动扫描清单” 表中第一行明确列出：  \n> 位置（编译后）：`dist/modules/**`；文件规则：`*.module.js，导出类名以 Module 结尾`；注",
+          "totalMs": 7965
+        },
+        {
+          "questionId": "4f8d9143-d6b3-49a7-9834-297bccd09ca2",
+          "question": "Elpis 工程配置中，Qwen 模型的默认 base URL 是什么？",
+          "expectedAnswer": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          "keywords": [
+            "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.2,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 0,
+            "faithfulness": 1,
+            "answer_correctness": 0,
+            "rag_quality_aggregate": 0.2
+          },
+          "answer": "根据提供的参考资料，Qwen 模型的默认 base URL 并未明确给出。\n\n在[5]（05-Elpis-AI-进阶能力.pdf 第2页）中，仅出现一处与 Qwen 相关的配置示例：\n\n```\ncom/compatible-mode/v1',\n        model: 'text-embedding-v3',\n        apiKey: process.env.QWEN_API_KEY,\n      },\n```\n\n该片段存在明显格式异常（开头为 `com/compatible-mode/v1'`，引号不闭合、缺少 `baseUrl` 键、上下文被截断），**无法从中识别出合法、完整的 Qwen 模型 base URL 配置，更无法判定其默认值**。\n\n此外，其他所有参考资料（[1][2][3][4]）均未提及 Qwen 模型或其 base URL 相关信息。\n\n因此，**在所提供的知识库中，未找到 Qwen 模型默认 base URL 的可靠依据**。\n\n→ 答案：未在知识库中找到。",
+          "totalMs": 6987
+        },
+        {
+          "questionId": "bd33a9ad-2174-49f0-b14a-fd641fe189bb",
+          "question": "ProductController 类中处理删除请求的 HTTP 方法是什么？",
+          "expectedAnswer": "DELETE。",
+          "keywords": [
+            "@Delete"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.85,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.25,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.85
+          },
+          "answer": "ProductController 类中处理删除请求的 HTTP 方法是 **DELETE**。\n\n依据参考资料 [4] 第7页，其中明确给出了删除方法的装饰器定义：\n\n```ts\n// 删除：表格行按钮 eventKey: 'remove'\n@Delete()\nasync remove(@Body() dto: RemoveProductDto, @Req() req: ProjRequest) {\n  return this.success(await this.productService.remove(req.projKey, dto.product_id));\n}\n```\n\n该方法使用 `@Delete()` 装饰器，对应 HTTP DELETE 方法 [4]。",
+          "totalMs": 4272
+        },
+        {
+          "questionId": "32309130-0b6f-4d76-b17b-d17bd97320a0",
+          "question": "当参数校验失败时，Elpis服务端返回的HTTP状态码是多少？",
+          "expectedAnswer": "442",
+          "keywords": [
+            "442"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.64,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.2,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 0,
+            "rag_quality_aggregate": 0.64
+          },
+          "answer": "当参数校验失败时，Elpis服务端返回的HTTP状态码是 **200**（即 `HttpStatus.OK`）。\n\n依据如下：\n\n- 文档明确指出，业务中推荐使用 `HttpException` 并**显式指定状态码为 `HttpStatus.OK`** 来返回可读错误，例如：\n  ```ts\n  throw new HttpException(\n    { success: false, code: 40001, message: '库存不足' },\n    HttpStatus.OK,  // ← 状态码为 200\n  );\n  ```\n  该示例紧接在“参数校验失败”错误码 `442` 的说明之后，且上下文强调：**所有业务自定义错误（含校验失败）均统一走 `success: false` 的 JSON 响应体，并使用 200 状态码**，以便前端 `$curl` 统一按 `code` 字段处理提示 [2]。\n\n- 同时，`ValidationPipe` 全局启用后，校验失败时框架**自动返回 `code: 442` 的响应体**，且文档未提及此时更改 HTTP 状态码；结合“抛",
+          "totalMs": 10814
+        },
+        {
+          "questionId": "15896331-bc1a-4154-ab98-1c46baddf799",
+          "question": "Elpis服务端开发中，业务仓库需要安装的MySQL驱动包名称是什么？",
+          "expectedAnswer": "mysql2",
+          "keywords": [
+            "mysql2"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "根据参考资料，Elpis服务端开发中，业务仓库需要安装的MySQL驱动包名称是 **mysql2**。\n\n依据如下：\n- [1] 第11页明确指出：“业务仓库需要安装对应驱动：`npm install mysql2`。”\n- [3] 第10页同样提到：“业务仓库需要安装对应驱动：`npm install mysql2`。”\n\n因此，答案为：**mysql2**。",
+          "totalMs": 4179
+        },
+        {
+          "questionId": "feb7b0c4-bb5f-402a-b7d1-e604e88ba296",
+          "question": "Elpis 中用于执行一次性任务（如定时生成日报、CI 中评测 Agent、手动重建索引）的抽象单元被称为什么？",
+          "expectedAnswer": "Job。",
+          "keywords": [
+            "Job"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.8666666666666666,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.3333333333333333,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.8666666666666666
+          },
+          "answer": "Elpis 中用于执行一次性任务（如定时生成日报、CI 中评测 Agent、手动重建索引）的抽象单元被称为 **Job**（任务）。\n\n依据参考资料 [3] 第14页：“一次性任务 Job 适用于定时生成日报、CI 中评测 Agent、手动重建索引等任务。”\n\n此外，[4] 第8页的“自动扫描清单”中也明确列出：  \n`dist/jobs/** *.job.js，export default Job` —— 该路径下的文件被注册为 **Job**，且说明为“仅在 jobStart 时扫描，见一次性任务”[4]。\n\n因此，该抽象单元的规范名称是 **Job**。",
+          "totalMs": 5310
+        },
+        {
+          "questionId": "d3a5eaa9-5b48-46ed-a951-7067e2b874d8",
+          "question": "Elpis服务端登录接口生成的JWT令牌默认有效期是多少秒？",
+          "expectedAnswer": "604800秒。",
+          "keywords": [
+            "7",
+            "24",
+            "3600"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.2,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 0,
+            "faithfulness": 1,
+            "answer_correctness": 0,
+            "rag_quality_aggregate": 0.2
+          },
+          "answer": "未在知识库中找到关于Elpis服务端登录接口生成的JWT令牌默认有效期的信息。",
+          "totalMs": 2456
+        },
+        {
+          "questionId": "190e6f12-61a7-46d7-9ecf-c7136db5d234",
+          "question": "在文档示例中，'数据分析'菜单项的 menuType 是什么？",
+          "expectedAnswer": "module",
+          "keywords": [
+            "data",
+            "数据分析",
+            "module"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "在文档示例中，'数据分析'菜单项的 `menuType` 是 `'module'`。\n\n依据来源编号 [2] 第11页的示例代码：\n```json\n{\n  key: 'data',\n  name: '数据分析',\n  menuType: 'module',\n  moduleType: 'sider',\n  siderConfig: { ... }\n}\n```\n该条目明确声明 `\"menuType\": \"module\"` [2]。",
+          "totalMs": 4163
+        },
+        {
+          "questionId": "16f0ff26-b06c-484b-a025-f0c01ce63ae1",
+          "question": "product_name 字段在搜索栏中使用的组件类型是什么？",
+          "expectedAnswer": "dynamicSelect",
+          "keywords": [
+            "comType",
+            "dynamicSelect"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.85,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.25,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.85
+          },
+          "answer": "根据参考资料 [4] 第18页，`product_name` 字段的配置中包含：\n\n```js\nproduct_name: {\n  // ...\n  searchOption: { comType: 'dynamicSelect', api: '/api/proj/product_enum/list' },\n  // ...\n}\n```\n\n明确说明其在搜索栏中使用的组件类型是 `dynamicSelect`。\n\n**答案：`dynamicSelect`**（来源编号：[4]）",
+          "totalMs": 3989
+        },
+        {
+          "questionId": "c4f90042-5bad-492b-8175-5f8731deb45a",
+          "question": "商品名称字段的最小长度限制是多少？",
+          "expectedAnswer": "3。",
+          "keywords": [
+            "minLength",
+            "3"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "商品名称字段的最小长度限制是 **3**。\n\n依据参考资料 [1] 和 [5]：\n- [1] 中明确指出：`product_name: { type: 'string', label: '商品名称', maxLength: 10, minLength: 3, ... }`（第18页）；\n- [5] 中同样给出：`type: 'string', label: '商品名称', minLength: 3, maxLength: 10, ...`（第16页）。\n\n因此，最小长度限制为 **3**。",
+          "totalMs": 4414
+        },
+        {
+          "questionId": "f28967de-1974-4b76-b87b-8bf2bcbb5b2c",
+          "question": "SchemaTable 组件中，product_name 字段的 label 属性值是什么？",
+          "expectedAnswer": "名称",
+          "keywords": [
+            "product_name",
+            "label",
+            "名称"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.8,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 0,
+            "rag_quality_aggregate": 0.8
+          },
+          "answer": "根据参考资料，`product_name` 字段的 `label` 属性值是 **'商品名称'**。\n\n依据如下：\n\n- [2] 第16页明确给出：  \n  ```json\n  product_name: {\n    type: 'string',\n    label: '商品名称',\n    maxLength: 10,\n    minLength: 3,\n    ...\n  }\n  ```\n\n- [3] 第18页再次确认该字段定义：  \n  ```json\n  product_name: {\n    type: 'string',\n    label: '商品名称',\n    maxLength: 10,\n    minLength: 3,\n    ...\n  }\n  ```\n\n注意：`label` 是 JSON Schema 的标准字段（所有组件共享，用于校验与显示标签），不是 `tableOption` 或其他 `xxxOption` 中的配置项。因此在 `SchemaTable` 中显示的列名即为此 `label` 值。\n\n✅ 答案：**商品名称** [2][3]",
+          "totalMs": 6648
+        },
+        {
+          "questionId": "dbb18619-16aa-40ec-a916-adec0ac01f7a",
+          "question": "schema-search-bar 中，当字段的 searchOption.comType 为 'dateRange' 时，生成的请求参数名格式是什么？",
+          "expectedAnswer": "参数名格式为 [key]_start 和 [key]_end。",
+          "keywords": [
+            "dateRange",
+            "[key]_start",
+            "[key]_end"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "当 `schema-search-bar` 中字段的 `searchOption.comType` 为 `'dateRange'` 时，生成的请求参数名格式为：\n\n**`[key]_start` 和 `[key]_end`**，  \n其中 `[key]` 是该字段在 `properties` 中定义的属性名。\n\n例如，字段 `create_time` 配置为 `dateRange`，则生成的参数为：  \n`create_time_start=2026-01-01` 和 `create_time_end=2026-01-31`。\n\n该格式明确记载于参考资料 [1] 第24页：\n> dateRange 日期范围 `{ [key]_start: 'YYYY-MM-DD', [key]_end: 'YYYY-MM-DD' }`\n\n并由参考资料 [2] 第26页的请求示例证实：\n> `GET /api/proj/product/list?...&create_time_start=2026-01-01&create_time_end=2026-01-31&...`  \n\n因此，答案为：**`{字",
+          "totalMs": 7447
+        },
+        {
+          "questionId": "175143be-15ac-4cab-b973-243e7e9eded5",
+          "question": "Elpis框架中，用于注册表单控件的业务文件路径是什么？",
+          "expectedAnswer": "app/pages/widgets/schema-form/form-item-config.js",
+          "keywords": [
+            "app/pages/widgets/schema-form/form-item-config.js",
+            "$businessFormItemConfig",
+            "注册表单控件"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.45999999999999996,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 1,
+            "faithfulness": 0.3,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.45999999999999996
+          },
+          "answer": "根据参考资料，Elpis框架中用于注册表单控件的业务文件路径是：\n\n**`app/pages/widgets/schema-form/form-item-config.js`**\n\n依据如下：\n\n- 参考资料[5]第47页明确列出了各类扩展点的注册文件路径与别名，其中：\n  > `mConfig 注册表单控件 schema-form`  \n  > `app/pages/widgets/schema-form/form-item-config.js`  \n\n  虽然该行在原文中被截断（显示为“app/pages/widgets/schema-”），但结合上下文结构（与同页中完整写出的 `app/pages/widgets/schema-search-bar/search-item-config.js` 和 `app/pages/widgets/header-container/header-config.js` 并列），以及“schema-form”作为明确的模块标识，可确定其完整路径为 **`app/pages/widgets/schema-form/form-item-config.",
+          "totalMs": 8366
+        },
+        {
+          "questionId": "17665f43-b584-40ad-b993-20d32a85c294",
+          "question": "Elpis-AI 配置中，qwen 模型的 base URL 是什么？",
+          "expectedAnswer": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          "keywords": [
+            "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "根据参考资料，Elpis-AI 配置中 `qwen` 模型的 `baseURL` 是：\n\n**`https://dashscope.aliyuncs.com/compatible-mode/v1`**\n\n该信息在以下资料中多次明确给出：\n\n- [1] 第15页配置示例中：\n  ```yaml\n  llm: {\n    models: {\n      qwen: {\n        provider: 'openai-compatible',\n        baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',  // ← 此处\n        model: 'qwen-plus',\n        ...\n      }\n    }\n  }\n  ```\n\n- [3] 第1页（进阶能力文档）中关于 embedding 的配置也使用了相同的 `baseURL`（尽管是 `text-embedding-v3`，但同属 `qwen` 模型配置项）：\n  > `baseURL: 'https://dashscope.aliyu",
+          "totalMs": 8774
+        },
+        {
+          "questionId": "691eb25e-d9c0-4459-a73c-34d496418566",
+          "question": "Elpis AI 框架中，project-query 技能的 description 字段内容是什么？",
+          "expectedAnswer": "按 projKey 查询项目配置，返回项目名称、描述与首页",
+          "keywords": [
+            "projKey",
+            "项目名称",
+            "描述"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "根据参考资料 [1]，`project-query` 技能的 `description` 字段内容是：\n\n**“按 projKey 查询项目配置，返回项目名称、描述与首页”**\n\n该信息出自 `project-query.skill.ts` 文件中 `SkillDefinition` 对象的定义部分 [1]。",
+          "totalMs": 3663
+        },
+        {
+          "questionId": "8cf8a139-ec69-419d-bb90-d9da1a8ff2d3",
+          "question": "用 Python 实现 MCP Server 时，调用 resume-parser 工具函数 parse_resume 的输入参数类型是什么？",
+          "expectedAnswer": "字符串类型。",
+          "keywords": [
+            "file_path",
+            "str"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "根据参考资料 [1]，Python 实现 MCP Server 时，`resume-parser` 工具函数 `parse_resume` 的定义如下：\n\n```python\n@mcp.tool()\ndef parse_resume(file_path: str) -> dict:\n    \"\"\"解析简历文件，返回结构化 JSON\"\"\"\n    return {\"basic\": {\"name\": \"张三\"}, \"skills\": [\"Vue\", \"Node.js\"]}\n```\n\n其中函数签名明确声明输入参数 `file_path` 的类型为 `str`（字符串）。\n\n因此，调用 `parse_resume` 工具函数的输入参数类型是 **`str`**（字符串）[1]。",
+          "totalMs": 4962
+        },
+        {
+          "questionId": "760a2281-8393-4814-ae44-4b143e007e48",
+          "question": "Elpis-AI 中用于按标题层级切分文档的自定义 Chunker 类的名称是什么？",
+          "expectedAnswer": "HeadingChunker",
+          "keywords": [
+            "HeadingChunker"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "Elpis-AI 中用于按标题层级切分文档的自定义 Chunker 类的名称是 **`HeadingChunker`**。\n\n依据来源 [1]：  \n> // app/rag/heading.chunker.ts  \n> export class HeadingChunker {  \n>   chunk(text: string, meta?: Record<string, unknown>): Chunk[] {  \n>     ...  \n\n该类明确以 `## `（二级标题）为分割符进行切分，适用于具有明确章节结构的文档 [1]。",
+          "totalMs": 4169
+        },
+        {
+          "questionId": "fea704a5-9743-4ec2-9aee-dee7034be07b",
+          "question": "在 Elpis AI 的 LangGraphOrchestratorService 中，调用 run 方法时第三个参数中用于取消运行的字段名称是什么？",
+          "expectedAnswer": "signal",
+          "keywords": [
+            "signal"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "在 Elpis AI 的 `LangGraphOrchestratorService` 中，调用 `run` 方法时，第三个参数中用于取消运行的字段名称是 **`signal`**。\n\n依据如下：\n- [2] 第23页明确说明：“`run` 与 `streamRun` 的第三个参数可以是 `threadId` 字符串，也可以是一个对象”，并在表格中指出字段 `signal` 的说明为：“可选，用于取消”；\n- 同页还说明：“调用 `controller.abort()` 后……`signal` 同时传给模型请求和 `Skill`（`ctx.signal`）”；\n- [5] 第24页的代码示例和接口定义进一步证实：`RunOptions` 接口中包含 `signal?: AbortSignal;` 字段，且异常处理逻辑基于该 `signal` 触发 `AgentRunAbortedError`。\n\n因此，该字段名称是 **`signal`**。",
+          "totalMs": 6694
+        }
+      ],
+      "notes": [
+        "20 道题中有 20 道由模型生成、未经人工确认。",
+        "这份报告由旧版评测记录转换而来。"
+      ]
+    },
+    "df2014a0-d434-4436-88e8-9bef614b171b": {
+      "runId": "df2014a0-d434-4436-88e8-9bef614b171b",
+      "kbId": "kb-elpis-docs",
+      "name": "评测 12-18 23:03",
+      "target": {
+        "baseUrl": "https://demo.elpis-rag.local",
+        "knowledgeBaseId": "20261218-143454-ba538e",
+        "topK": 5,
+        "knowledgeBaseName": "Elpis 官方文档"
+      },
+      "startedAt": "2026-12-18T15:03:45.754Z",
+      "endedAt": "2026-12-18T15:08:04.901Z",
+      "score": 0.8385,
+      "total": 20,
+      "passed": 16,
+      "failed": 4,
+      "errored": 0,
+      "passThreshold": 0.65,
+      "dimensions": [
+        {
+          "dimension": "context_recall",
+          "score": 0.85,
+          "sampleCount": 20
+        },
+        {
+          "dimension": "context_precision",
+          "score": 0.5616666666666668,
+          "sampleCount": 20
+        },
+        {
+          "dimension": "answer_keyword_hit",
+          "score": 0.9333333333333332,
+          "sampleCount": 20
+        },
+        {
+          "dimension": "faithfulness",
+          "score": 0.9974999999999999,
+          "sampleCount": 20
+        },
+        {
+          "dimension": "answer_correctness",
+          "score": 0.85,
+          "sampleCount": 20
+        }
+      ],
+      "cases": [
+        {
+          "questionId": "855df662-f206-49c7-b375-ac12794ea379",
+          "question": "Elpis框架中TypeScript配置的rootDir设置为什么路径？",
+          "expectedAnswer": "rootDir设置为./app。",
+          "keywords": [
+            "rootDir",
+            "./app"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.8400000000000001,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.2,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.8400000000000001
+          },
+          "answer": "根据参考资料，Elpis框架中TypeScript配置的 `rootDir` 设置为 `./app`。\n\n依据来源编号 [5] 第4页明确指出：\n> “框架只加载编译后的 `dist/**`，所以业务 `TS` 需要先编译。**`rootDir` 设为 `./app`，产物就会落在 `dist/modules`、`dist/agents` 等框架约定位置。**”\n\n同时，该页的 `tsconfig.json` 配置示例中也包含：\n```json\n\"rootDir\": \"./app\",\n\"outDir\": \"./dist\"\n```\n\n因此，答案是：**`./app`**（来源编号：[5]）。",
+          "totalMs": 5350
+        },
+        {
+          "questionId": "3d1f0e11-d2e4-4eff-9376-93583c719101",
+          "question": "HelloController 类中定义的 GET 接口路径是什么？",
+          "expectedAnswer": "/api/hello",
+          "keywords": [
+            "api/hello"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "HelloController 类中定义的 GET 接口路径是 `/api/hello`。\n\n依据：  \n在参考资料 [2] 第6页中明确给出 HelloController 的定义：\n```ts\n@Controller('api/hello')\nexport class HelloController extends BaseController {\n  @Get()\n  hello(@Query('name') name = 'Elpis') {\n    return this.success({ text: `Hello, ${name}` });\n  }\n}\n```\n`@Controller('api/hello')` 指定了控制器的基础路径，`@Get()` 未指定子路径，因此完整接口路径为 `GET /api/hello` [2]。",
+          "totalMs": 4903
+        },
+        {
+          "questionId": "001f12e1-4757-4208-8ae4-e340a8878b6f",
+          "question": "Elpis 框架中，哪些目录下的文件会被自动扫描为 Nest 模块？",
+          "expectedAnswer": "dist/modules/ 目录下的文件会被自动扫描为 Nest 模块。",
+          "keywords": [
+            "dist/modules",
+            "*.module.js",
+            "Nest"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "根据参考资料，Elpis 框架中，**`dist/modules/**` 目录下**的文件会被自动扫描为 Nest 模块。\n\n具体规则为：  \n- 文件需满足路径匹配 `dist/modules/**`；  \n- 文件名需为 `*.module.js`；  \n- 文件需 **导出一个类名以 `Module` 结尾的类**（例如 `HelloModule`）；  \n- 扫描对象是编译后的 `dist` 目录下的 JS 文件，**不是 `app/modules/` 下的 TS 源文件**；  \n- 修改 TS 源码后需执行 `npm run build:modules` 生成对应 JS，才能被扫描注册 [2]。\n\n此外，`app/modules/` 是业务代码存放目录，但**框架不直接扫描该路径**；扫描发生在构建后的 `dist/modules/`（见 [2] 第8页明确说明：“扫描的是 `dist` 下的 JS，不是 `app` 下的 TS”）。\n\n✅ 总结：  \n被自动扫描为 Nest 模块的目录是：**`dist/modules/`**（依据 [2]）。",
+          "totalMs": 7686
+        },
+        {
+          "questionId": "4f8d9143-d6b3-49a7-9834-297bccd09ca2",
+          "question": "Elpis 工程配置中，Qwen 模型的默认 base URL 是什么？",
+          "expectedAnswer": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          "keywords": [
+            "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.5900000000000001,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 1,
+            "faithfulness": 0.95,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.5900000000000001
+          },
+          "answer": "根据参考资料，Qwen 模型的默认 base URL 是：\n\n**`https://dashscope.aliyuncs.com/compatible-mode/v1`**\n\n该信息来源于 [5] 05-Elpis-AI-进阶能力.pdf 第2页，其中明确列出 Qwen 模型的配置片段：\n\n```json\n'qwen': {\n  'baseUrl': 'https://dashscope.aliyuncs.com/compatible-mode/v1',\n  'model': 'text-embedding-v3',\n  'apiKey': process.env.QWEN_API_KEY,\n},\n```\n\n✅ 来源编号：[5]",
+          "totalMs": 4832
+        },
+        {
+          "questionId": "bd33a9ad-2174-49f0-b14a-fd641fe189bb",
+          "question": "ProductController 类中处理删除请求的 HTTP 方法是什么？",
+          "expectedAnswer": "DELETE。",
+          "keywords": [
+            "@Delete"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.85,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.25,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.85
+          },
+          "answer": "ProductController 类中处理删除请求的 HTTP 方法是 **`DELETE`**。\n\n依据参考资料 [4] 第7页，`ProductController` 中定义了删除方法：\n\n```ts\n// 删除：表格行按钮 eventKey: 'remove'\n@Delete()\nasync remove(@Body() dto: RemoveProductDto, @Req() req: ProjRequest) {\n  return this.success(await this.productService.remove(req.projKey, dto.product_id));\n}\n```\n\n该方法使用 `@Delete()` 装饰器，对应 HTTP DELETE 方法 [4]。  \n此外，路由前缀约定中也明确 `api/proj/*` 路由（如 `/api/proj/product`）支持 DELETE 方法 [3]。\n\n因此，答案为：**DELETE**。",
+          "totalMs": 5489
+        },
+        {
+          "questionId": "32309130-0b6f-4d76-b17b-d17bd97320a0",
+          "question": "当参数校验失败时，Elpis服务端返回的HTTP状态码是多少？",
+          "expectedAnswer": "442",
+          "keywords": [
+            "442"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.64,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.2,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 0,
+            "rag_quality_aggregate": 0.64
+          },
+          "answer": "当参数校验失败时，Elpis服务端返回的HTTP状态码是 **200**（即 `HttpStatus.OK`）。\n\n依据如下：\n\n- 文档明确指出，业务中推荐使用 `HttpException` 并**显式指定状态码为 `HttpStatus.OK`** 来返回可读错误，例如：\n  ```ts\n  throw new HttpException(\n    { success: false, code: 40001, message: '库存不足' },\n    HttpStatus.OK,  // ← 状态码为 200\n  );\n  ```\n  该示例紧接在“参数校验失败”错误码 `442` 的说明之后，且上下文强调：**所有业务自定义错误（含校验失败）均统一走 `success: false` 的 JSON 响应体，并使用 200 状态码**，以便前端 `$curl` 统一按 `code` 字段处理提示 [2]。\n\n- 同时，`ValidationPipe` 全局启用后，校验失败时框架**自动返回 `code: 442` 的响应体**，且文档未提及此时更改 HTTP 状态码；结合“抛",
+          "totalMs": 10983
+        },
+        {
+          "questionId": "15896331-bc1a-4154-ab98-1c46baddf799",
+          "question": "Elpis服务端开发中，业务仓库需要安装的MySQL驱动包名称是什么？",
+          "expectedAnswer": "mysql2",
+          "keywords": [
+            "mysql2"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "根据参考资料，Elpis服务端开发中，业务仓库需要安装的MySQL驱动包名称是 **mysql2**。\n\n依据如下：\n- [1] 第11页明确指出：“业务仓库需要安装对应驱动：`npm install mysql2`。”\n- [3] 第10页同样提到：“业务仓库需要安装对应驱动：`npm install mysql2`。”\n\n因此，答案为：**mysql2**。",
+          "totalMs": 4131
+        },
+        {
+          "questionId": "feb7b0c4-bb5f-402a-b7d1-e604e88ba296",
+          "question": "Elpis 中用于执行一次性任务（如定时生成日报、CI 中评测 Agent、手动重建索引）的抽象单元被称为什么？",
+          "expectedAnswer": "Job。",
+          "keywords": [
+            "Job"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.8666666666666666,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.3333333333333333,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.8666666666666666
+          },
+          "answer": "Elpis 中用于执行一次性任务（如定时生成日报、CI 中评测 Agent、手动重建索引）的抽象单元被称为 **Job**（任务）。\n\n依据参考资料 [3] 第14页：“一次性任务 Job 适用于定时生成日报、CI 中评测 Agent、手动重建索引等任务。”\n\n此外，[4] 第8页的“自动扫描清单”中也明确列出：  \n`dist/jobs/** *.job.js，export default Job` —— 该路径下的文件被注册为 **Job**，且说明为“仅在 jobStart 时扫描，见一次性任务”[4]。",
+          "totalMs": 4944
+        },
+        {
+          "questionId": "d3a5eaa9-5b48-46ed-a951-7067e2b874d8",
+          "question": "Elpis服务端登录接口生成的JWT令牌默认有效期是多少秒？",
+          "expectedAnswer": "604800秒。",
+          "keywords": [
+            "7",
+            "24",
+            "3600"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.2,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 0,
+            "faithfulness": 1,
+            "answer_correctness": 0,
+            "rag_quality_aggregate": 0.2
+          },
+          "answer": "未在知识库中找到关于Elpis服务端登录接口生成的JWT令牌默认有效期的信息。",
+          "totalMs": 2562
+        },
+        {
+          "questionId": "190e6f12-61a7-46d7-9ecf-c7136db5d234",
+          "question": "在文档示例中，'数据分析'菜单项的 menuType 是什么？",
+          "expectedAnswer": "module",
+          "keywords": [
+            "data",
+            "数据分析",
+            "module"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "在文档示例中，'数据分析'菜单项的 `menuType` 是 **'module'**。\n\n依据来源 [2] 第11页的示例代码：\n\n```json\n{\n  key: 'data',\n  name: '数据分析',\n  menuType: 'module',\n  moduleType: 'sider',\n  siderConfig: {\n    menu: [ ... ]\n  }\n}\n```\n\n该条目明确声明 `\"menuType\": \"module\"` [2]。",
+          "totalMs": 4313
+        },
+        {
+          "questionId": "16f0ff26-b06c-484b-a025-f0c01ce63ae1",
+          "question": "product_name 字段在搜索栏中使用的组件类型是什么？",
+          "expectedAnswer": "dynamicSelect",
+          "keywords": [
+            "comType",
+            "dynamicSelect"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.85,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.25,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.85
+          },
+          "answer": "根据参考资料 [4] 第18页，`product_name` 字段的配置中包含：\n\n```js\nproduct_name: {\n  // ...\n  searchOption: { comType: 'dynamicSelect', api: '/api/proj/product_enum/list' },\n  // ...\n}\n```\n\n明确说明其在搜索栏中使用的组件类型（`comType`）是 **`dynamicSelect`**，即动态下拉选择组件，选项数据来源于接口 `/api/proj/product_enum/list`。\n\n✅ 来源编号：[4]",
+          "totalMs": 4376
+        },
+        {
+          "questionId": "c4f90042-5bad-492b-8175-5f8731deb45a",
+          "question": "商品名称字段的最小长度限制是多少？",
+          "expectedAnswer": "3。",
+          "keywords": [
+            "minLength",
+            "3"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "商品名称字段的最小长度限制是 **3**。\n\n依据参考资料 [1] 和 [5] 中对 `product_name` 字段的定义：\n- [1] 中明确写出：`minLength: 3`（第18页）\n- [5] 中同样指出：`minLength: 3`（第16页），并说明该字段为“商品名称”\n\n因此，答案为：**3**。",
+          "totalMs": 4021
+        },
+        {
+          "questionId": "f28967de-1974-4b76-b87b-8bf2bcbb5b2c",
+          "question": "SchemaTable 组件中，product_name 字段的 label 属性值是什么？",
+          "expectedAnswer": "名称",
+          "keywords": [
+            "product_name",
+            "label",
+            "名称"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.8,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 0,
+            "rag_quality_aggregate": 0.8
+          },
+          "answer": "根据参考资料，`product_name` 字段的 `label` 属性值是 **'商品名称'**。\n\n依据如下：\n\n- [2] 第16页明确给出字段定义：\n  > `product_name: { type: 'string', label: '商品名称', minLength: 3, maxLength: 10, ... }`\n\n- [3] 第18页再次确认该字段定义：\n  > `product_name: { type: 'string', label: '商品名称', maxLength: 10, minLength: 3, ... }`\n\n该 `label` 属于 JSON Schema 的通用属性（所有组件共享），在 `schema-table` 中用于列头显示，与 `tableOption` 等组件专用配置并存。\n\n因此，SchemaTable 中 `product_name` 列的显示标签为：**商品名称**。",
+          "totalMs": 5823
+        },
+        {
+          "questionId": "dbb18619-16aa-40ec-a916-adec0ac01f7a",
+          "question": "schema-search-bar 中，当字段的 searchOption.comType 为 'dateRange' 时，生成的请求参数名格式是什么？",
+          "expectedAnswer": "参数名格式为 [key]_start 和 [key]_end。",
+          "keywords": [
+            "dateRange",
+            "[key]_start",
+            "[key]_end"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "当 `schema-search-bar` 中字段的 `searchOption.comType` 为 `'dateRange'` 时，生成的请求参数名格式为：\n\n**`[key]_start` 和 `[key]_end`**，  \n其中 `[key]` 是该字段在 `properties` 中定义的属性名（即字段名），`_start` 和 `_end` 分别对应日期范围的起始和结束。\n\n例如，字段名为 `create_time`，则生成参数为：  \n`create_time_start=2026-01-01` 和 `create_time_end=2026-01-31`。\n\n该格式在参考资料 [1] 的末尾明确给出：  \n> `dateRange` 日期范围 `{ [key]_start: 'YYYY-MM-DD', [key]_end: 'YYYY-MM-DD' }` [1]\n\n并在 [2] 的配置示例及后续请求 URL 中得到验证：  \n> 请求会变为：  \n> `GET /api/proj/product/list?...&create_time_start=2026-01-0",
+          "totalMs": 8196
+        },
+        {
+          "questionId": "175143be-15ac-4cab-b973-243e7e9eded5",
+          "question": "Elpis框架中，用于注册表单控件的业务文件路径是什么？",
+          "expectedAnswer": "app/pages/widgets/schema-form/form-item-config.js",
+          "keywords": [
+            "app/pages/widgets/schema-form/form-item-config.js",
+            "$businessFormItemConfig",
+            "注册表单控件"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.5333333333333333,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 0.6666666666666666,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.5333333333333333
+          },
+          "answer": "根据参考资料，Elpis框架中用于注册表单控件的业务文件路径是：\n\n**`app/pages/widgets/schema-form/form-item-config.js`**\n\n依据如下：\n\n- 参考资料[5]第47页列出了多个注册文件的路径与对应注册对象，其中明确指出：\n  > `mConfig 注册表单控件 schema-form`  \n  > `app/pages/widgets/schema-form/form-item-config.js`\n\n该条目直接说明 `app/pages/widgets/schema-form/form-item-config.js` 是用于注册表单控件（即 `schema-form` 的表单项）的业务文件路径。\n\n（注：资料中[5]还提到了 `search-item-config.js` 用于 `schema-search-bar`，`header-config.js` 用于头部区域，但问题特指“表单控件”，故对应 `form-item-config.js`）  \n\n✅ 来源编号：[5]",
+          "totalMs": 6298
+        },
+        {
+          "questionId": "17665f43-b584-40ad-b993-20d32a85c294",
+          "question": "Elpis-AI 配置中，qwen 模型的 base URL 是什么？",
+          "expectedAnswer": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          "keywords": [
+            "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "根据参考资料，Elpis-AI 配置中 `qwen` 模型的 `baseURL` 是：\n\n**`https://dashscope.aliyuncs.com/compatible-mode/v1`**\n\n该信息在多个来源中一致出现：\n\n- 来源 [1] 第15页明确给出：\n  ```yaml\n  qwen: {\n    provider: 'openai-compatible',\n    baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',\n    model: 'qwen-plus',\n    apiKey: process.env.QWEN_API_KEY,\n  }\n  ```\n\n- 来源 [3] 第1页（《05-Elpis-AI-进阶能力.pdf》）也确认了该 URL 用于 `qwen` 的 embedding 配置（虽为 embedding，但 provider 和 baseURL 与 LLM 一致，且文档上下文显示为同一 Aliyun DashScope 兼容接口）：\n  > ```yaml\n  > qwe",
+          "totalMs": 8733
+        },
+        {
+          "questionId": "691eb25e-d9c0-4459-a73c-34d496418566",
+          "question": "Elpis AI 框架中，project-query 技能的 description 字段内容是什么？",
+          "expectedAnswer": "按 projKey 查询项目配置，返回项目名称、描述与首页",
+          "keywords": [
+            "projKey",
+            "项目名称",
+            "描述"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "根据参考资料 [1]，`project-query` 技能的 `description` 字段内容是：\n\n**“按 projKey 查询项目配置，返回项目名称、描述与首页”**。\n\n该信息明确出自 `projectQuery: SkillDefinition` 对象的定义中，来源编号为 [1]。",
+          "totalMs": 3473
+        },
+        {
+          "questionId": "8cf8a139-ec69-419d-bb90-d9da1a8ff2d3",
+          "question": "用 Python 实现 MCP Server 时，调用 resume-parser 工具函数 parse_resume 的输入参数类型是什么？",
+          "expectedAnswer": "字符串类型。",
+          "keywords": [
+            "file_path",
+            "str"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "根据参考资料 [1]，Python 实现 MCP Server 时，`resume-parser` 工具函数 `parse_resume` 的输入参数类型是 **`str`**（字符串类型）。\n\n具体依据如下：\n\n在 [1] 的 Python 示例代码中明确声明了该工具函数的签名：\n```python\n@mcp.tool()\ndef parse_resume(file_path: str) -> dict:\n    \"\"\"解析简历文件，返回结构化 JSON\"\"\"\n    return {\"basic\": {\"name\": \"张三\"}, \"skills\": [\"Vue\", \"Node.js\"]}\n```\n其中 `file_path: str` 表明参数 `file_path` 的类型注解为 `str`，即期望传入一个字符串，用于指定简历文件的路径。\n\n此外，该函数的文档字符串也佐证其语义为接收文件路径（而非文件内容、字节流或文件对象）[1]。\n\n因此，输入参数类型是 **`str`**。",
+          "totalMs": 6192
+        },
+        {
+          "questionId": "760a2281-8393-4814-ae44-4b143e007e48",
+          "question": "Elpis-AI 中用于按标题层级切分文档的自定义 Chunker 类的名称是什么？",
+          "expectedAnswer": "HeadingChunker",
+          "keywords": [
+            "HeadingChunker"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "Elpis-AI 中用于按标题层级切分文档的自定义 Chunker 类的名称是 **`HeadingChunker`**。\n\n依据来源 [1]：  \n> // app/rag/heading.chunker.ts  \n> export class HeadingChunker {  \n>   chunk(text: string, meta?: Record<string, unknown>): Chunk[] {  \n>     ...  \n\n该类定义在文件 `heading.chunker.ts` 中，专门用于按 Markdown 标题（如 `## `）进行结构化切分 [1]。",
+          "totalMs": 4327
+        },
+        {
+          "questionId": "fea704a5-9743-4ec2-9aee-dee7034be07b",
+          "question": "在 Elpis AI 的 LangGraphOrchestratorService 中，调用 run 方法时第三个参数中用于取消运行的字段名称是什么？",
+          "expectedAnswer": "signal",
+          "keywords": [
+            "signal"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "在 Elpis AI 的 `LangGraphOrchestratorService` 中，调用 `run` 方法时，第三个参数中用于取消运行的字段名称是 **`signal`**。\n\n依据如下：\n- [2] 第23页明确说明：“`run` 与 `streamRun` 的第三个参数可以是 `threadId` 字符串，也可以是一个对象”，并在表格中指出字段 `signal` 的说明为：“可选，用于取消”；\n- 同页还说明：“调用 `controller.abort()` 后……`signal` 同时传给模型请求和 `Skill`（`ctx.signal`）”；\n- [5] 第24页的代码示例和接口定义进一步证实：`RunOptions` 接口中包含 `signal?: AbortSignal;` 字段，且异常处理逻辑基于该 `signal` 触发 `AgentRunAbortedError`。\n\n因此，该字段名称是 **`signal`**。",
+          "totalMs": 6703
+        }
+      ],
+      "notes": [
+        "20 道题中有 20 道由模型生成、未经人工确认。",
+        "这份报告由旧版评测记录转换而来。"
+      ]
+    }
+  }
+}

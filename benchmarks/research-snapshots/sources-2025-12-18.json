@@ -1,0 +1,11 @@
+{
+  "capturedAt": "2025-12-18T00:00:00.000Z",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://example.com/ai-radar-dummy",
+      "title": "AI Radar weekly",
+      "reliability": 0.6
+    }
+  ]
+}

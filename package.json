@@ -1,0 +1,36 @@
+{
+  "name": "elpis-eval",
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "description": "Autonomous AI Product Evaluation Platform — Understand. Evaluate. Improve. Built on Elpis.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "npm run build && npm run serve",
+    "build": "npm run build:modules && npm run build:web",
+    "build:modules": "tsc -p tsconfig.json",
+    "build:web": "node ./build.js",
+    "build:demo": "node ./scripts/build-demo.js",
+    "demo:export": "node ./scripts/export-demo-data.js",
+    "serve": "node ./server.js",
+    "test": "npm run build:modules && node --require ./scripts/test-setup.js --test \"dist/**/*.test.js\"",
+    "dev": "npm run build:modules && concurrently -n tsc,server \"tsc -w -p tsconfig.json --preserveWatchOutput\" \"nodemon --watch dist --delay 1 ./server.js --dev\"",
+    "dev:web": "node ./build.js --dev",
+    "job:analyze": "npm run build:modules && node -e \"require('@fsiaonma/elpis').jobStart('project-analyze', { input: process.argv[1] ? JSON.parse(process.argv[1]) : {} })\"",
+    "job:run-eval": "npm run build:modules && node -e \"require('@fsiaonma/elpis').jobStart('evaluation-run', { input: process.argv[1] ? JSON.parse(process.argv[1]) : {} })\""
+  },
+  "dependencies": {
+    "@fsiaonma/elpis": "^2.1.5",
+    "pdf-parse": "^1.1.4",
+    "typescript": "^6.0.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pdf-parse": "^1.1.5",
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.9"
+  }
+}
