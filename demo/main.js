@@ -51,9 +51,10 @@ const DemoBanner = defineComponent({
 	setup() {
 		const text = computed(() =>
 			lang.value === 'zh'
-				? '静态演示模式 · 展示脱敏后的样例评测数据（只读，不支持修改或发起评测）'
-				: 'Static Demo · Viewing sanitized sample evaluation data (read-only; edits and new runs are disabled)',
+				? '静态演示模式 · 只读样例数据'
+				: 'Static Demo · Read-only sample data',
 		);
+		const backLabel = computed(() => (lang.value === 'zh' ? '返回官网' : 'Website'));
 		return () =>
 			h(
 				'div',
@@ -66,18 +67,17 @@ const DemoBanner = defineComponent({
 						zIndex: 2000,
 						display: 'inline-flex',
 						alignItems: 'center',
-						gap: '8px',
-						padding: '7px 13px',
+						gap: '10px',
+						padding: '7px 14px',
 						borderRadius: '999px',
 						border: '1px solid rgba(46, 196, 182, 0.35)',
-						background: 'rgba(12, 16, 20, 0.88)',
+						background: 'rgba(12, 16, 20, 0.9)',
 						backdropFilter: 'blur(10px)',
 						WebkitBackdropFilter: 'blur(10px)',
 						color: '#cbd5e1',
 						fontSize: '12px',
 						lineHeight: '1.3',
 						boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
-						pointerEvents: 'none',
 					},
 				},
 				[
@@ -93,6 +93,23 @@ const DemoBanner = defineComponent({
 						},
 					}),
 					h('span', text.value),
+					h('span', {
+						'aria-hidden': 'true',
+						style: { width: '1px', height: '12px', background: 'rgba(168, 198, 202, 0.25)' },
+					}),
+					h(
+						'a',
+						{
+							href: '../',
+							style: {
+								color: '#2ec4b6',
+								textDecoration: 'none',
+								fontWeight: '500',
+								whiteSpace: 'nowrap',
+							},
+						},
+						`← ${backLabel.value}`,
+					),
 				],
 			);
 	},

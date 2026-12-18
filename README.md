@@ -4,7 +4,8 @@
 
 Built on [Elpis Framework](https://github.com/fsiaonma/elpis).
 
-- **Live Demo (read-only sample data):** [https://fsiaonma.github.io/elpis-eval/](https://fsiaonma.github.io/elpis-eval/)
+- **Website:** [https://fsiaonma.github.io/elpis-eval/](https://fsiaonma.github.io/elpis-eval/)
+- **Live Demo (read-only sample data):** [https://fsiaonma.github.io/elpis-eval/demo/](https://fsiaonma.github.io/elpis-eval/demo/)
 
 ## Quick start
 
@@ -62,7 +63,7 @@ npm test
 | `npm run job:analyze` | CLI job: `{"projectId":"..."}` |
 | `npm run job:run-eval` | CLI job: `{"projectId":"..."}` |
 | `npm run demo:export` | Export sanitized sample data from `data/` to `demo/data/demo-data.json` |
-| `npm run build:demo` | Build read-only static demo site into `dist-demo/` for GitHub Pages |
+| `npm run build:demo` | Build static website and read-only demo into `dist-demo/` for GitHub Pages |
 
 ## Docs
 

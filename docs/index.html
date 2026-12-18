@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="dark">
+	<title>Elpis Eval · Evaluate AI products with evidence</title>
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232ec4b6'/%3E%3Cg fill='none' stroke='%230c0e10' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 16a8 8 0 1 1-4.62-7.25'/%3E%3Cpath d='M12 15.8l2.8 2.8L23.6 9.8'/%3E%3C/g%3E%3C/svg%3E">
+	<meta name="description" content="Autonomous AI product evaluation platform. Build evidence-backed question banks from real documents, score live RAG retrieval and answers with deterministic metrics and LLM judges. Built on Elpis.">
+	<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+	<header class="bar">
+		<a class="brand" href="./">
+			<svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+				<rect width="32" height="32" rx="8" fill="var(--accent)"/>
+				<g fill="none" stroke="#0c0e10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M24 16a8 8 0 1 1-4.62-7.25"/>
+					<path d="M12 15.8l2.8 2.8L23.6 9.8"/>
+				</g>
+			</svg>
+			Elpis Eval
+		</a>
+		<span class="sp"></span>
+		<nav class="nav" aria-label="Primary">
+			<a class="on" href="./"><span data-l="en">Home</span><span data-l="zh">首页</span></a>
+			<a href="#metrics"><span data-l="en">Metrics</span><span data-l="zh">评测维度</span></a>
+			<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a>
+			<a class="keep nav-demo" href="demo/"><i></i><span data-l="en">Live Demo</span><span data-l="zh">在线体验</span></a>
+			<a class="keep" href="https://github.com/fsiaonma/elpis-eval" rel="noopener noreferrer">GitHub</a>
+			<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer">Elpis</a>
+		</nav>
+		<div class="seg" role="group" aria-label="Language / 语言">
+			<button type="button" data-set="en">EN</button>
+			<button type="button" data-set="zh">中文</button>
+		</div>
+	</header>
+
+	<main class="wrap">
+		<section class="hero">
+			<div class="hero-text">
+				<p class="eyebrow"><i></i><span data-l="en">Open source · MIT · Built on Elpis</span><span data-l="zh">开源 · MIT · 基于 Elpis</span></p>
+				<h1>
+					<span data-l="en">Evaluate AI products with <em>evidence</em>, not vibes.</span>
+					<span data-l="zh">用<em>证据</em>评测 AI 产品，<br>而不是凭感觉。</span>
+				</h1>
+				<p class="lead">
+					<span data-l="en">A model answer can look fluent while missing the source document. Connect Elpis Eval to your knowledge base or repository, generate a quality-checked question bank from real docs, and measure retrieval, faithfulness, and correctness side by side.</span>
+					<span data-l="zh">模型回答可以很流畅，却完全漏掉源文档。把 Elpis Eval 接到你的知识库或代码仓库，从真实文档生成经质检的题库，并排量化检索、忠实度与正确性。</span>
+				</p>
+				<div class="actions">
+					<a class="btn btn-main" href="demo/"><span data-l="en">Try live demo</span><span data-l="zh">在线体验</span> <b>→</b></a>
+					<a class="btn" href="#start"><span data-l="en">Run it yourself</span><span data-l="zh">本地部署</span></a>
+					<a class="btn" href="https://github.com/fsiaonma/elpis-eval" rel="noopener noreferrer">GitHub</a>
+				</div>
+				<div class="install">
+					<code><em>$</em> git clone https://github.com/fsiaonma/elpis-eval.git &amp;&amp; cd elpis-eval &amp;&amp; npm install &amp;&amp; npm start</code>
+					<button type="button" data-copy="git clone https://github.com/fsiaonma/elpis-eval.git && cd elpis-eval && npm install && npm start"><span data-l="en">Copy</span><span data-l="zh">复制</span></button>
+				</div>
+			</div>
+
+			<figure class="shot">
+				<a href="demo/#/view/dashboard/run-report?proj_key=workspace&amp;key=knowledgeBases&amp;kbId=kb-elpis-docs&amp;runId=4e1872ea-e522-4ead-afd9-8eb595c24610" aria-label="Open the interactive evaluation report demo">
+					<div class="shot-bar"><i></i><i></i><i></i><span>fsiaonma.github.io/elpis-eval/demo/</span></div>
+					<img src="assets/preview.jpg" width="2880" height="1920" alt="Elpis Eval dashboard showing a live RAG evaluation report with five dimension scores, pass rate, and per-question results" decoding="async">
+				</a>
+			</figure>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Why</span><span data-l="zh">为什么</span></p>
+				<h2><span data-l="en">Fluent answers are easy. Measurable quality is rare.</span><span data-l="zh">写出流畅回答容易，可度量的质量很少。</span></h2>
+				<p>
+					<span data-l="en">When you change chunking, prompts, or models, checking a few questions by hand hides regressions. Elpis Eval turns your own documents into a repeatable test suite.</span>
+					<span data-l="zh">每次调整切片、提示词或模型时，手动抽查三五个问题会掩盖退化。Elpis Eval 把你自己的文档变成可重复执行的测试集。</span>
+				</p>
+			</div>
+			<div class="promises">
+				<article class="promise">
+					<b>01</b>
+					<h3><span data-l="en">Deterministic + LLM judge</span><span data-l="zh">规则指标与大模型裁判并行</span></h3>
+					<p>
+						<span data-l="en">Recall, precision, and keyword hit are computed deterministically with zero randomness. Faithfulness and correctness come from an LLM judge — or <code>EVAL_MOCK=1</code> for offline CI. <strong>Every signal stays separate</strong>, never hidden behind one opaque grade.</span>
+						<span data-l="zh">召回率、精确率与关键词命中由程序确定性计算，零随机性；忠实度与正确性由大模型裁判打分，也可开启 <code>EVAL_MOCK=1</code> 用于离线 CI。<strong>每个信号独立呈现</strong>，不藏在单个黑盒分数里。</span>
+					</p>
+					<div class="badges">
+						<span class="badge" style="--c:#2ec4b6"><i></i>recall</span>
+						<span class="badge" style="--c:#5ee6ff"><i></i>precision</span>
+						<span class="badge" style="--c:#8fd16f"><i></i>keyword hit</span>
+						<span class="badge" style="--c:#c79bf2"><i></i>faithfulness</span>
+						<span class="badge" style="--c:#fbbf24"><i></i>correctness</span>
+					</div>
+				</article>
+				<article class="promise">
+					<b>02</b>
+					<h3><span data-l="en">Evidence-backed question banks</span><span data-l="zh">基于源文档的题库</span></h3>
+					<p>
+						<span data-l="en">Upload PDF, Markdown, or plain text from your knowledge base. Elpis Eval generates questions with reference answers, required keywords, and verbatim evidence excerpts — then runs a quality check before saving them. Edit, add, or toggle any case at any time.</span>
+						<span data-l="zh">上传知识库的 PDF、Markdown 或纯文本文档。Elpis Eval 自动生成带参考答案、必含关键词与原文证据片段的题目，并在入库前做质量校验。随时可以手工新增、编辑或开关任意题目。</span>
+					</p>
+				</article>
+				<article class="promise">
+					<b>03</b>
+					<h3><span data-l="en">Safe by default</span><span data-l="zh">默认安全可控</span></h3>
+					<p>
+						<span data-l="en">Local repository reads require an explicit <code>EVAL_ALLOWED_LOCAL_ROOTS</code> allowlist. API targets pass SSRF checks. Dynamic sandbox execution stays off unless <code>EVAL_SANDBOX=1</code>. Exporting a static demo redacts API keys automatically.</span>
+						<span data-l="zh">读取本地仓库必须显式配置 <code>EVAL_ALLOWED_LOCAL_ROOTS</code> 白名单；API 目标经过 SSRF 校验；沙箱执行默认关闭，除非显式设置 <code>EVAL_SANDBOX=1</code>。导出静态演示数据时会自动脱敏 API Key。</span>
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="section" id="metrics">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Metrics</span><span data-l="zh">评测维度</span></p>
+				<h2><span data-l="en">Five signals on every question</span><span data-l="zh">每道题的五个信号</span></h2>
+				<p>
+					<span data-l="en">Against a live RAG knowledge base, each question is graded across three deterministic checks and two semantic judges, then rolled into a composite score with a 65% pass threshold.</span>
+					<span data-l="zh">针对在线 RAG 知识库，每道题都会经过三项确定性检查与两项语义裁判，汇总为综合得分，并与 65% 的通过阈值对比。</span>
+				</p>
+			</div>
+			<div class="chapters">
+				<article class="chapter" style="--c:#2ec4b6">
+					<small><i></i>01 · static</small>
+					<h3><span data-l="en">Context Recall</span><span data-l="zh">上下文召回率</span></h3>
+					<p><span data-l="en">Fraction of reference evidence snippets found inside the union of retrieved chunks. Tells you whether the retriever found the right facts at all.</span><span data-l="zh">参考证据片段出现在召回文本集合中的比例，直接反映检索器到底有没有把关键事实找回来。</span></p>
+				</article>
+				<article class="chapter" style="--c:#5ee6ff">
+					<small><i></i>02 · static</small>
+					<h3><span data-l="en">Context Precision</span><span data-l="zh">上下文精确率</span></h3>
+					<p><span data-l="en">Reciprocal rank of the first chunk carrying the evidence: 100% at rank 1, 50% at rank 2, 0% if absent.</span><span data-l="zh">首个包含证据的召回片段的倒数排名：排第 1 得 100%，排第 2 得 50%，未命中为 0%。</span></p>
+				</article>
+				<article class="chapter" style="--c:#8fd16f">
+					<small><i></i>03 · static</small>
+					<h3><span data-l="en">Keyword Hit</span><span data-l="zh">关键词命中</span></h3>
+					<p><span data-l="en">Share of expected keywords, terms, or numbers present in the final answer (case- and whitespace-insensitive).</span><span data-l="zh">预期关键词、术语或关键数值出现在最终回答中的比例（忽略大小写与空白符差异）。</span></p>
+				</article>
+				<article class="chapter" style="--c:#c79bf2">
+					<small><i></i>04 · llm judge</small>
+					<h3><span data-l="en">Faithfulness</span><span data-l="zh">忠实度</span></h3>
+					<p><span data-l="en">LLM judge checks whether the generated answer stays grounded in the retrieved chunks instead of inventing unsupported details.</span><span data-l="zh">由大模型裁判评估回答是否严格基于召回上下文，而不是自行编造没有依据的细节。</span></p>
+				</article>
+				<article class="chapter" style="--c:#fbbf24">
+					<small><i></i>05 · llm judge</small>
+					<h3><span data-l="en">Answer Correctness</span><span data-l="zh">答案正确性</span></h3>
+					<p><span data-l="en">LLM judge compares the generated answer against the reference answer for semantic accuracy and completeness.</span><span data-l="zh">由大模型裁判对比模型回答与参考答案，评估语义是否准确、要点是否完整。</span></p>
+				</article>
+				<article class="chapter" style="--c:#f0806a">
+					<small><i></i>06 · composite</small>
+					<h3><span data-l="en">RAG Composite</span><span data-l="zh">综合得分</span></h3>
+					<p><span data-l="en">Mean of the active metrics above. A question passes at 65% or higher; failed cases stay highlighted for quick inspection.</span><span data-l="zh">上述已启用维度的算术平均值。单题达到 65% 及以上判定通过，未通过题目会自动高亮便于排查。</span></p>
+				</article>
+			</div>
+
+			<div class="modes">
+				<div class="mode">
+					<strong><span data-l="en">Dataset mode</span><span data-l="zh">数据集模式</span></strong>
+					<span><span data-l="en">Live RAG Q&amp;A against <code>elpis-rag</code> <code>/api/v1</code> endpoints.</span><span data-l="zh">对接 <code>elpis-rag</code> <code>/api/v1</code> 的在线 RAG 问答评测。</span></span>
+				</div>
+				<div class="mode">
+					<strong><span data-l="en">Artifact mode</span><span data-l="zh">产物模式</span></strong>
+					<span><span data-l="en">Structural checks on repository and context-style outputs vs evidence.</span><span data-l="zh">对仓库与知识档案类结构化产物及证据进行核验。</span></span>
+				</div>
+				<div class="mode">
+					<strong><span data-l="en">Task mode</span><span data-l="zh">任务模式</span></strong>
+					<span><span data-l="en">Agent trace assertions powered by Elpis <code>runAssertions</code>.</span><span data-l="zh">基于 Elpis <code>runAssertions</code> 的 Agent 轨迹断言。</span></span>
+				</div>
+				<div class="mode">
+					<strong><span data-l="en">Research mode</span><span data-l="zh">研究模式</span></strong>
+					<span><span data-l="en">Snapshot-bound evaluations with 5 starter benchmarks in <code>benchmarks/</code>.</span><span data-l="zh">绑定快照来源，内置 <code>benchmarks/</code> 五套起步基准。</span></span>
+				</div>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">How it works</span><span data-l="zh">工作流程</span></p>
+				<h2><span data-l="en">From raw docs to a repeatable report</span><span data-l="zh">从原始文档到可复现报告</span></h2>
+			</div>
+			<div class="steps">
+				<article class="step">
+					<h3><span data-l="en">Connect</span><span data-l="zh">接入目标</span></h3>
+					<p><span data-l="en">Add an <code>elpis-rag</code> knowledge base (URL, ID, API key, <code>topK</code>) or point at a local folder or GitHub repo.</span><span data-l="zh">填写 <code>elpis-rag</code> 知识库地址、ID、API Key 与 <code>topK</code>，或指定本地目录 / GitHub 仓库。</span></p>
+				</article>
+				<article class="step">
+					<h3><span data-l="en">Upload docs</span><span data-l="zh">上传文档</span></h3>
+					<p><span data-l="en">Import the PDF, Markdown, or text documents already indexed in your knowledge base.</span><span data-l="zh">上传知识库中已入库的 PDF、Markdown 或纯文本源文档。</span></p>
+				</article>
+				<article class="step">
+					<h3><span data-l="en">Build bank</span><span data-l="zh">生成题库</span></h3>
+					<p><span data-l="en">Auto-generate Q&amp;A cases with verbatim evidence and keywords, quality-checked and editable by hand.</span><span data-l="zh">自动生成带原文证据与关键词的题目，经质检入库，支持随时人工修订。</span></p>
+				</article>
+				<article class="step">
+					<h3><span data-l="en">Run eval</span><span data-l="zh">发起评测</span></h3>
+					<p><span data-l="en">Query the live API, compute deterministic retrieval metrics, and score semantics via LLM judge.</span><span data-l="zh">实时请求目标接口，计算确定性检索指标并调用大模型裁判完成语义打分。</span></p>
+				</article>
+				<article class="step">
+					<h3><span data-l="en">Inspect &amp; share</span><span data-l="zh">查看与分享</span></h3>
+					<p><span data-l="en">Filter failed questions, expand retrieved chunks, and export a sanitized static site for GitHub Pages.</span><span data-l="zh">筛选未通过题目、展开召回片段，并导出脱敏后的静态演示站发布到 GitHub Pages。</span></p>
+				</article>
+			</div>
+		</section>
+
+		<section class="section" id="demo">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Live demo</span><span data-l="zh">在线体验</span></p>
+				<h2><span data-l="en">Explore a real evaluation, read-only</span><span data-l="zh">浏览一份真实的只读评测</span></h2>
+				<p>
+					<span data-l="en">Exported directly from Elpis Eval with API keys and internal URLs redacted. Jump into the knowledge base, its 20-question bank, or the full run report.</span>
+					<span data-l="zh">由 Elpis Eval 直接导出，已脱敏 API Key 与内部地址。可直接进入知识库列表、20 道题的题库，或查看完整评测报告。</span>
+				</p>
+			</div>
+			<div class="cases">
+				<a class="case" style="--c:#2ec4b6" href="demo/#/view/dashboard/knowledge-bases?proj_key=workspace&amp;key=knowledgeBases">
+					<small>demo / knowledge-bases</small>
+					<h3><span data-l="en">Knowledge Bases</span><span data-l="zh">知识库总览</span></h3>
+					<p><span data-l="en">One configured target — <em>Elpis 官方文档</em> — with 5 source PDFs, 20 generated questions, <code>topK = 5</code>, and 2 completed runs.</span><span data-l="zh">已配置样例目标 <em>Elpis 官方文档</em>：5 份源 PDF、20 道生成题目、<code>topK = 5</code>，以及 2 次完整评测记录。</span></p>
+					<div class="bars">
+						<div class="bar-row"><div class="track"><i style="width:81.5%"></i></div><em>81.5%</em></div>
+						<div class="bar-row"><div class="track"><i style="width:80%;--c:#3fc48f"></i></div><em>16 / 20</em></div>
+					</div>
+					<p class="foot">
+						<span><span data-l="en">Read-only · sanitized</span><span data-l="zh">只读 · 已脱敏</span></span>
+						<b><span data-l="en">Open workspace →</span><span data-l="zh">打开工作台 →</span></b>
+					</p>
+				</a>
+				<a class="case" style="--c:#5ee6ff" href="demo/#/view/dashboard/kb-bank?proj_key=workspace&amp;key=knowledgeBases&amp;kbId=kb-elpis-docs">
+					<small>demo / question-bank</small>
+					<h3><span data-l="en">Question Bank</span><span data-l="zh">评测题库</span></h3>
+					<p><span data-l="en">Inspect the 5 Elpis documentation PDFs alongside all 20 Q&amp;A items, reference answers, required keywords, and source tags.</span><span data-l="zh">浏览 5 份 Elpis 官方文档 PDF 以及全部 20 道问答用例，包含参考答案、关键词与来源标记。</span></p>
+					<div class="bars">
+						<div class="bar-row"><div class="track"><i style="width:100%;--c:#5ee6ff"></i></div><em>5 PDFs</em></div>
+						<div class="bar-row"><div class="track"><i style="width:100%;--c:#8fd16f"></i></div><em>20 Qs</em></div>
+					</div>
+					<p class="foot">
+						<span><span data-l="en">PDF · Markdown · Text</span><span data-l="zh">支持 PDF / MD / TXT</span></span>
+						<b><span data-l="en">Browse questions →</span><span data-l="zh">查看题库 →</span></b>
+					</p>
+				</a>
+				<a class="case" style="--c:#c79bf2" href="demo/#/view/dashboard/run-report?proj_key=workspace&amp;key=knowledgeBases&amp;kbId=kb-elpis-docs&amp;runId=4e1872ea-e522-4ead-afd9-8eb595c24610">
+					<small>demo / run-report</small>
+					<h3><span data-l="en">Run Report</span><span data-l="zh">评测报告</span></h3>
+					<p><span data-l="en">See all five dimension scores, filter the 4 failed questions, and expand retrieved chunks and LLM judge feedback per case.</span><span data-l="zh">查看五个维度得分、筛选 4 道未通过题目，并逐题展开召回片段与大模型裁判明细。</span></p>
+					<div class="bars">
+						<div class="bar-row"><div class="track"><i style="width:96.5%;--c:#c79bf2"></i></div><em>96.5%</em></div>
+						<div class="bar-row"><div class="track"><i style="width:85%;--c:#2ec4b6"></i></div><em>85.0%</em></div>
+					</div>
+					<p class="foot">
+						<span><span data-l="en">Faithfulness · Recall</span><span data-l="zh">忠实度 · 召回率</span></span>
+						<b><span data-l="en">Read report →</span><span data-l="zh">阅读报告 →</span></b>
+					</p>
+				</a>
+			</div>
+			<p class="more"><a class="btn btn-main" href="demo/"><span data-l="en">Launch interactive demo</span><span data-l="zh">进入在线体验</span> <b>→</b></a></p>
+		</section>
+
+		<section class="section" id="start">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Get started</span><span data-l="zh">快速开始</span></p>
+				<h2><span data-l="en">Three commands and a key</span><span data-l="zh">三条命令，加一个 key</span></h2>
+				<p>
+					<span data-l="en">Node.js 22.12 or later. No database, no Docker — runs and question banks live as plain JSON files.</span>
+					<span data-l="zh">需要 Node.js 22.12 或更高版本。不需要数据库，不需要 Docker，评测记录与题库以 JSON 文件保存在本地。</span>
+				</p>
+			</div>
+			<div class="start">
+				<article class="panel">
+					<h3><span data-l="en">Run locally</span><span data-l="zh">本地运行</span></h3>
+					<div class="term"><pre>git clone https://github.com/fsiaonma/elpis-eval.git
+cd elpis-eval &amp;&amp; npm install
+
+<span data-l="en"><span># LLM judge (or set EVAL_MOCK=1 for offline CI)</span></span><span data-l="zh"><span># 配置大模型裁判（离线 CI 可设 EVAL_MOCK=1）</span></span>
+export QWEN_API_KEY="<em>sk-...</em>"
+
+npm start   <span data-l="en"><span># http://127.0.0.1:8081</span></span><span data-l="zh"><span># 打开 http://127.0.0.1:8081</span></span></pre></div>
+					<p>
+						<span data-l="en">Defaults to <a href="https://bailian.console.aliyun.com/" rel="noopener noreferrer">DashScope</a> (<code>qwen-plus</code>). You can override the model in <code>config/config.local.js</code> (gitignored) with any OpenAI-compatible provider.</span>
+						<span data-l="zh">默认指向<a href="https://bailian.console.aliyun.com/" rel="noopener noreferrer">阿里云百炼</a>（<code>qwen-plus</code>）。也可以在 <code>config/config.local.js</code>（不进 git）中配置任何兼容 OpenAI 接口的服务。</span>
+					</p>
+					<p>
+						<span data-l="en">To evaluate a live <code>elpis-rag</code> instance, start it on another port, create an API key, then click <strong>New Knowledge Base</strong>.</span>
+						<span data-l="zh">若要评测在线 <code>elpis-rag</code>，请在另一端口启动它并创建 API Key，随后点击 <strong>New Knowledge Base</strong> 添加连接。</span>
+					</p>
+				</article>
+				<article class="panel">
+					<h3><span data-l="en">Export &amp; test</span><span data-l="zh">导出与测试</span></h3>
+					<div class="term"><pre><span data-l="en"><span># export sanitized sample data from data/</span></span><span data-l="zh"><span># 从 data/ 导出脱敏后的样例数据</span></span>
+npm run demo:export
+
+<span data-l="en"><span># build static website + demo into dist-demo/</span></span><span data-l="zh"><span># 构建静态官网与演示站到 dist-demo/</span></span>
+npm run build:demo
+
+<span data-l="en"><span># run unit tests and starter benchmarks</span></span><span data-l="zh"><span># 运行单元测试与内置基准</span></span>
+npm test</pre></div>
+					<p>
+						<span data-l="en"><code>npm run build:demo</code> writes this landing page and the read-only Vue app under <code>dist-demo/demo/</code>, ready for GitHub Pages via <code>.github/workflows/deploy-pages.yml</code>.</span>
+						<span data-l="zh"><code>npm run build:demo</code> 会把本官网和只读 Vue 演示站输出到 <code>dist-demo/demo/</code>，由 <code>.github/workflows/deploy-pages.yml</code> 自动发布到 GitHub Pages。</span>
+					</p>
+				</article>
+			</div>
+			<dl class="facts">
+				<div>
+					<dt><span data-l="en">Default address</span><span data-l="zh">默认地址</span></dt>
+					<dd>
+						<span data-l="en">Listens on <code>127.0.0.1:8081</code> by default. Set <code>IP</code> and <code>PORT</code> in the environment when running alongside <code>elpis-rag</code>.</span>
+						<span data-l="zh">默认监听 <code>127.0.0.1:8081</code>。与 <code>elpis-rag</code> 同时运行时，可通过环境变量修改 <code>IP</code> 和 <code>PORT</code>。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">LLM judge &amp; mock mode</span><span data-l="zh">裁判与 Mock 模式</span></dt>
+					<dd>
+						<span data-l="en">Reads <code>QWEN_API_KEY</code> (or <code>DASHSCOPE_API_KEY</code>) and <code>QWEN_LLM_MODEL</code>. Set <code>EVAL_MOCK=1</code> to bypass external model calls in CI while keeping deterministic metrics active.</span>
+						<span data-l="zh">读取 <code>QWEN_API_KEY</code>（或 <code>DASHSCOPE_API_KEY</code>）与 <code>QWEN_LLM_MODEL</code>。设置 <code>EVAL_MOCK=1</code> 可在 CI 中跳过外部模型调用，同时保留确定性指标。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">Local repository paths</span><span data-l="zh">本地仓库路径</span></dt>
+					<dd>
+						<span data-l="en">Only directories listed in <code>EVAL_ALLOWED_LOCAL_ROOTS</code> (separated by <code>path.delimiter</code>) can be analyzed locally. GitHub URLs support public repositories unless git credentials are configured in the environment.</span>
+						<span data-l="zh">只有列在 <code>EVAL_ALLOWED_LOCAL_ROOTS</code>（按系统 <code>path.delimiter</code> 分隔）中的目录才允许本地分析。GitHub 地址默认支持公开仓库，除非环境已配置 git 凭据。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">What leaves your machine</span><span data-l="zh">数据外发边界</span></dt>
+					<dd>
+						<span data-l="en">Questions, answers, retrieved chunks, and document snippets used for question generation or judging are sent to the target API and model endpoint you configure. Persistence stays under <code>EVAL_DATA_DIR</code> (<code>./data</code>).</span>
+						<span data-l="zh">生成题目或裁判打分时，仅问题、回答、召回片段与文档片段会发往你配置的目标接口和模型服务。所有持久化数据留在 <code>EVAL_DATA_DIR</code>（默认 <code>./data</code>）。</span>
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<section class="section">
+			<div class="band">
+				<div>
+					<h2><span data-l="en">Runs on Elpis</span><span data-l="zh">跑在 Elpis 上</span></h2>
+					<p>
+						<span data-l="en">Bootstrap, NestJS module scanning, async jobs, trace storage, <code>runAssertions</code>, and the Vue 3 + Element Plus dashboard all come from the framework. Elpis Eval is an application repository; Elpis is the runtime underneath.</span>
+						<span data-l="zh">启动器、NestJS 模块扫描、异步 Job、Trace 存储、<code>runAssertions</code> 以及 Vue 3 + Element Plus 控制台全部复用框架能力。Elpis Eval 是业务仓库；Elpis 是底层的运行时框架。</span>
+					</p>
+				</div>
+				<a class="btn btn-main" href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer"><span data-l="en">About Elpis</span><span data-l="zh">了解 Elpis</span> <b>→</b></a>
+			</div>
+		</section>
+
+		<footer>
+			<p>
+				<a href="https://github.com/fsiaonma/elpis-eval" rel="noopener noreferrer">Elpis Eval</a> · MIT ·
+				<a href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">在线体验</span></a> ·
+				<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a> ·
+				<a href="https://github.com/fsiaonma/elpis-eval/blob/main/docs/architecture.md" rel="noopener noreferrer"><span data-l="en">Architecture</span><span data-l="zh">架构说明</span></a>
+			</p>
+		</footer>
+	</main>
+	<script src="site/site.js" defer></script>
+</body>
+</html>
