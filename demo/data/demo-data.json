@@ -1,7 +1,25 @@
 {
-  "generatedAt": "2026-12-18T17:14:46.519Z",
+  "generatedAt": "2026-12-18T19:14:27.180Z",
   "judgeReady": true,
   "knowledgeBases": [
+    {
+      "id": "kb-e8ab3989",
+      "name": "ai-radar",
+      "baseUrl": "https://demo.elpis-rag.local",
+      "knowledgeBaseId": "20261219-024502-d4f20f",
+      "topK": 5,
+      "createdAt": "2026-12-18T18:56:09.933Z",
+      "updatedAt": "2026-12-18T19:04:46.671Z",
+      "apiKeyHint": "rag_****demo",
+      "questionCount": 28,
+      "runCount": 1,
+      "lastRun": {
+        "id": "392f16ea-2bc8-4d6e-9a0b-d83098ad17cd",
+        "status": "completed",
+        "score": 0.8311904761904764,
+        "startedAt": "2026-12-18T19:06:47.035Z"
+      }
+    },
     {
       "id": "kb-elpis-docs",
       "name": "Elpis 官方文档",
@@ -22,6 +40,495 @@
     }
   ],
   "banksByKb": {
+    "kb-e8ab3989": {
+      "knowledgeBaseId": "kb-e8ab3989",
+      "documents": [
+        {
+          "id": "doc-48200c5d",
+          "name": "fsiaonma-ai-radar-721b02f-knowledge.pdf",
+          "chars": 70177,
+          "uploadedAt": "2026-12-18T18:56:22.946Z"
+        },
+        {
+          "id": "doc-84b7e06d",
+          "name": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "chars": 369155,
+          "uploadedAt": "2026-12-18T18:56:23.654Z"
+        }
+      ],
+      "questions": [
+        {
+          "id": "9176eb67-4456-4241-aef1-3e699f9c0654",
+          "question": "GitHub Pages 发布器（scripts/pages.mjs）在发布前用什么函数校验分析结果？",
+          "expectedAnswer": "validateAnalysis",
+          "evidence": "scripts/pages.mjs:8 — \"import { validateAnalysis } from '../dist/analysis/analyst.js';\"",
+          "keywords": [
+            "validateAnalysis"
+          ],
+          "documentId": "doc-48200c5d",
+          "documentName": "fsiaonma-ai-radar-721b02f-knowledge.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:36.620Z"
+        },
+        {
+          "id": "452fc8bb-6d4d-456e-bbeb-c625d3b899f5",
+          "question": "fsiaonma/ai-radar 代码库的 GitHub 仓库地址是什么？",
+          "expectedAnswer": "https://github.com/fsiaonma/ai-radar",
+          "evidence": "仓库地址: https://github.com/fsiaonma/ai-radar",
+          "keywords": [
+            "https://github.com/fsiaonma/ai-radar"
+          ],
+          "documentId": "doc-48200c5d",
+          "documentName": "fsiaonma-ai-radar-721b02f-knowledge.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:36.892Z"
+        },
+        {
+          "id": "dbd41f5a-3078-4b1a-b0be-935e42990233",
+          "question": "runRadar() 函数调用 elpis.jobStart 时设置的超时时间是多少毫秒？",
+          "expectedAnswer": "600000 毫秒。",
+          "evidence": "return elpis.jobStart(task, { input, timeoutMs: 10 * 60_000 });",
+          "keywords": [
+            "timeoutMs",
+            "10 * 60_000"
+          ],
+          "documentId": "doc-48200c5d",
+          "documentName": "fsiaonma-ai-radar-721b02f-knowledge.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:37.142Z"
+        },
+        {
+          "id": "65596151-00d8-4a62-99de-075c41e87aea",
+          "question": "在 fsiaonma/ai-radar 项目中，构建 GitHub Pages 站点时，原子化发布站点这一步的具体操作是什么？",
+          "expectedAnswer": "删除旧的输出目录并将暂存目录重命名到位。",
+          "evidence": "只有在通过校验之后，才删除旧的输出目录并将暂存目录重命名到位，一步完成新站点的上线。",
+          "keywords": [
+            "删除",
+            "重命名",
+            "上线"
+          ],
+          "documentId": "doc-48200c5d",
+          "documentName": "fsiaonma-ai-radar-721b02f-knowledge.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:39.515Z"
+        },
+        {
+          "id": "cee11ef8-1f83-4f47-ac66-2ce375282823",
+          "question": "AI行业日报的生成时间是每天北京时间几点之后？",
+          "expectedAnswer": "每天北京时间08:00之后。",
+          "evidence": "- **AI 行业日报** 在北京时间每天 08:00 后的首轮成功采集中，按前一日的北京时间自然日生成。",
+          "keywords": [
+            "08:00",
+            "北京时间",
+            "每天"
+          ],
+          "documentId": "doc-48200c5d",
+          "documentName": "fsiaonma-ai-radar-721b02f-knowledge.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:40.286Z"
+        },
+        {
+          "id": "01d136f5-6dec-4699-a405-01e7e1205fbd",
+          "question": "AI Radar 是面向哪类开发者的 AI 资讯站与日报 Agent？",
+          "expectedAnswer": "AI Radar 是面向中文开发者的 AI 资讯站与日报 Agent。",
+          "evidence": "AI Radar 是面向中文开发者的 AI 资讯站与日报 Agent",
+          "keywords": [
+            "中文开发者",
+            "AI 资讯站",
+            "日报 Agent"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:41.937Z"
+        },
+        {
+          "id": "f8485f50-d03d-41e0-bfbc-ea1823518e14",
+          "question": "GitHub在公共仓库中禁用计划工作流的条件是什么？",
+          "expectedAnswer": "GitHub在公共仓库中禁用计划工作流的条件是60天无活动。",
+          "evidence": "scheduled jobs may be delayed, and GitHub disables scheduled workflows in public repositories after 60 days of inactivity.",
+          "keywords": [
+            "GitHub",
+            "scheduled workflows",
+            "60 days of inactivity"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:42.197Z"
+        },
+        {
+          "id": "5b27a275-6c35-45d1-8fd5-6128b5ada708",
+          "question": "AI雷达网站从多少个信息源采集AI资讯？",
+          "expectedAnswer": "约50个。",
+          "evidence": "从约 50 个信息源采集 AI 资讯，单源失败不影响整体",
+          "keywords": [
+            "50",
+            "信息源",
+            "AI"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:42.382Z"
+        },
+        {
+          "id": "393c9143-fb38-4c54-a13a-53eb46a0838f",
+          "question": "GitHub Trending 数据每小时采集几次？",
+          "expectedAnswer": "每小时采集一次。",
+          "evidence": "lib/trending.mjs 直接解析 https://github.com/trending?since=daily 的 HTML，每个自然小时首次运行时采集，",
+          "keywords": [
+            "每个自然小时",
+            "首次运行",
+            "采集"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:44.020Z"
+        },
+        {
+          "id": "6ef1478a-6249-4dc1-8177-6b18e83909cb",
+          "question": "就业数据附在哪一期日报上？",
+          "expectedAnswer": "就业数据只附当期日报。",
+          "evidence": "就业数据只附当期日报 (Employment data is attached only to the current issue of the daily report)",
+          "keywords": [
+            "就业数据",
+            "只附",
+            "当期日报"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:44.311Z"
+        },
+        {
+          "id": "caba7a01-0b2e-4e36-8b03-c225aa17b728",
+          "question": "What time zone is used for the tech radar's keyword counts in the fsiaonma-ai-radar.knowledge-base application?",
+          "expectedAnswer": "Beijing time.",
+          "evidence": "and a \"tech radar\" of keyword counts by Beijing time.",
+          "keywords": [
+            "Beijing time"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:44.489Z"
+        },
+        {
+          "id": "132a4453-579e-48b1-b17f-765cfff4c1fe",
+          "question": "lib/store.mjs 文件中导入了哪些来自 daily.mjs 的函数？",
+          "expectedAnswer": "lib/store.mjs 导入了 updateDaily 函数。",
+          "evidence": "import { updateDaily } from './daily.mjs';",
+          "keywords": [
+            "updateDaily",
+            "./daily.mjs"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:46.328Z"
+        },
+        {
+          "id": "551f4350-2c35-481a-bc89-e6073c16d731",
+          "question": "按北京时间自然日出刊的行业日报，其刊期不变性具体指什么？",
+          "expectedAnswer": "已出刊选题不再改变。",
+          "evidence": "→ belongs_to: 按北京时间自然日出刊行业日报，已出刊选题不再改变 (dom-daily-report) — 日报刊期不变性",
+          "keywords": [
+            "已出刊选题不再改变",
+            "dom-daily-report",
+            "报刊期不变性"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:48.464Z"
+        },
+        {
+          "id": "73c2153a-f6bd-4e82-95b7-7616fa986e20",
+          "question": "scripts/pages.mjs 在发布 Pages 之前执行哪些验证？",
+          "expectedAnswer": "验证 latest.json 与 snapshot.js 两种快照完全一致、条目 ID 唯一、链接合法、日报 Markdown 存在、就业数据和分析结果都过校验。",
+          "evidence": "scripts/pages.mjs 是发布前的守门人：validate() 检查 latest.json 与 snapshot.js 两种快照完全一致、条目 ID 唯一、链接合法、日报 Markdown 存在、就业数据和分析结果都过校验，失败则不替换上一次可用的 Pages 部署。",
+          "keywords": [
+            "validate()",
+            "latest.json",
+            "snapshot.js"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:48.520Z"
+        },
+        {
+          "id": "1b490a9b-1d08-490e-b4e7-0d2079829763",
+          "question": "就业数据附加在已出刊的当期日报上时，是否允许更改该日报的选题？",
+          "expectedAnswer": "不允许更改该日报的选题。",
+          "evidence": "就业数据附加在已出刊的当期日报上，不改其选题 (Employment data is appended to the already-published current daily report without changing its topic selection)",
+          "keywords": [
+            "不改其选题",
+            "Employment data",
+            "current daily report"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:49.179Z"
+        },
+        {
+          "id": "d61e0a00-2a2c-4db6-a7a9-1b983fe54cf1",
+          "question": "所有数据文件通过 save 落盘时，为保证原子性采取了什么具体操作步骤？",
+          "expectedAnswer": "先写路径.pid.tmp临时文件，再通过rename原子替换目标文件。",
+          "evidence": "All data files are written to disk via save: it first writes a 路径.pid.tmp temporary file, then atomically replaces the target with rename, so a mid-process crash never leaves half a JSON file.",
+          "keywords": [
+            "路径.pid.tmp",
+            "rename",
+            "atomically"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:51.569Z"
+        },
+        {
+          "id": "1b6ab223-a1e5-470e-8cd7-4da957a41182",
+          "question": "美国软件开发招聘指数在2020年2月1日的基准值是多少？",
+          "expectedAnswer": "100。",
+          "evidence": "The index is 100 as of 2020-02-01, and the source data is updated weekly so it may lag.",
+          "keywords": [
+            "100",
+            "2020-02-01"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:53.546Z"
+        },
+        {
+          "id": "25b9b446-fd4b-4a54-a64f-06c99a852a36",
+          "question": "当数据分支不存在但本地存在工作缓存时，脚本 scripts/archive.mjs 的行为是什么？",
+          "expectedAnswer": "抛出错误 '数据分支不存在但本地有工作缓存'。",
+          "evidence": "if (existsSync(cache)) throw new Error('数据分支不存在但本地有工作缓存，",
+          "keywords": [
+            "数据分支不存在但本地有工作缓存"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:53.758Z"
+        },
+        {
+          "id": "4dc51adb-b10f-493a-b691-035b81537a62",
+          "question": "当 Pages 构建产出的数据校验失败时，线上站点会如何处理？",
+          "expectedAnswer": "线上站点不会更新，仍保持上一个可用的部署版本。",
+          "evidence": "// A failed run must not replace the last working Pages deployment.",
+          "keywords": [
+            "failed run",
+            "must not replace",
+            "last working Pages deployment"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:53.827Z"
+        },
+        {
+          "id": "78523208-33a0-4f46-b8c7-3e835a2ab7ba",
+          "question": "运行 npm test 命令前必须先执行哪个构建步骤？",
+          "expectedAnswer": "必须先执行 build:modules 编译。",
+          "evidence": "nning tests likewise requires the build:modules compilation first.",
+          "keywords": [
+            "build:modules",
+            "compilation",
+            "first"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:55.668Z"
+        },
+        {
+          "id": "ad0b9aa2-3c2f-4f93-a11c-4993f207c5e2",
+          "question": "所有入口（CLI、本地定时器和Pages）执行的业务模块是什么？",
+          "expectedAnswer": "同一个业务模块。",
+          "evidence": "// CLI, local timer and Pages all execute the same business module.",
+          "keywords": [
+            "CLI",
+            "local timer",
+            "Pages"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:55.854Z"
+        },
+        {
+          "id": "de32a093-48ff-431d-a551-a033900029f0",
+          "question": "首次采集时，初始资料从哪个文件加载？",
+          "expectedAnswer": "首次采集从 data/seed.json 加载初始资料。",
+          "evidence": "- 每轮先运行测试。首次采集从 `data/seed.json` 加载初始资料。之后从独立的 `radar-data` 分支恢复唯一文件 `cache.json`。当文章、采集状态、日报或榜单有变化时追加提交。此分支不触发主分支部署工作流。旧版归档自动兼容，首次运行时仅在 24 小时内使用 `data/trending-seed.json` 中的真实采样作对比。",
+          "keywords": [
+            "data/seed.json",
+            "首次采集",
+            "加载"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:57.981Z"
+        },
+        {
+          "id": "5b49e498-11db-4609-b410-09f07d67d82b",
+          "question": "就业数据附在哪些行业日报上？",
+          "expectedAnswer": "就业数据只附在刚出刊的当期日报上。",
+          "evidence": "就业数据只附在刚出刊的当期日报上 (Employment data is attached only to the current daily report that has just been published)",
+          "keywords": [
+            "就业数据",
+            "只附",
+            "当期日报"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:58.154Z"
+        },
+        {
+          "id": "ab998720-388a-4fe7-aa6a-178b197968d8",
+          "question": "hiring 规则所描述的内容是什么？",
+          "expectedAnswer": "hiring 是八家公司六类岗位的公开公告样本，不是录用人数。",
+          "evidence": "hiring 是八家公司六类岗位的公开公告样本，不是录用人数 (rule-entity-hiring-sample)",
+          "keywords": [
+            "hiring",
+            "八家公司",
+            "六类岗位"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:56:58.293Z"
+        },
+        {
+          "id": "133dd048-80ed-4b6f-b1e9-518deb232b9d",
+          "question": "fsiaonma-ai-radar 项目中，默认情况下是否启用模型解读功能？",
+          "expectedAnswer": "默认不启用模型解读功能。",
+          "evidence": "[07 架构决策] 模型解读默认关闭，摘要与日报用两把独立密钥 (dec-ai-opt-in-two-keys)",
+          "keywords": [
+            "模型解读默认关闭"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:57:00.312Z"
+        },
+        {
+          "id": "de257ef0-ee2a-44a9-a887-f96d9cc15a69",
+          "question": "lib/market.mjs 提供的 market 数据是什么？",
+          "expectedAnswer": "market 是 31 个连续日的美国软件开发招聘指数序列。",
+          "evidence": "market 是 31 个连续日的美国软件开发招聘指数序列 (rule-entity-market-series)",
+          "keywords": [
+            "market",
+            "31 个连续日",
+            "美国软件开发招聘指数序列"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:57:00.793Z"
+        },
+        {
+          "id": "61006aec-dd9e-46a4-b63f-a87f91e7d5df",
+          "question": "Hugging Face 的博客 RSS 订阅地址是什么？",
+          "expectedAnswer": "https://huggingface.co/blog/feed.xml",
+          "evidence": "'https://huggingface.co/blog/feed.xml',",
+          "keywords": [
+            "https://huggingface.co/blog/feed.xml"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:57:02.845Z"
+        },
+        {
+          "id": "4f6231aa-f856-49e6-bd96-2de4ea46ec59",
+          "question": "AI Radar 首次运行需要的最低 Node.js 版本是多少？",
+          "expectedAnswer": "Node.js 22.12 或更高版本。",
+          "evidence": "需要 Node.js 22.12 或更高版本。",
+          "keywords": [
+            "Node.js",
+            "22.12"
+          ],
+          "documentId": "doc-84b7e06d",
+          "documentName": "fsiaonma-ai-radar.knowledge-base.pdf",
+          "origin": "generated",
+          "reviewed": false,
+          "enabled": true,
+          "createdAt": "2026-12-18T18:57:05.032Z"
+        }
+      ],
+      "updatedAt": "2026-12-18T18:57:05.036Z",
+      "generation": {
+        "status": "done",
+        "total": 50,
+        "done": 50,
+        "added": 28,
+        "discarded": 0,
+        "startedAt": "2026-12-18T18:56:33.584Z",
+        "endedAt": "2026-12-18T18:57:05.036Z"
+      }
+    },
     "kb-elpis-docs": {
       "knowledgeBaseId": "kb-elpis-docs",
       "documents": [
@@ -389,6 +896,27 @@
     }
   },
   "runsByKb": {
+    "kb-e8ab3989": [
+      {
+        "id": "392f16ea-2bc8-4d6e-9a0b-d83098ad17cd",
+        "kbId": "kb-e8ab3989",
+        "name": "评测 12-19 03:06",
+        "status": "completed",
+        "target": {
+          "baseUrl": "https://demo.elpis-rag.local",
+          "knowledgeBaseId": "20261219-024502-d4f20f",
+          "topK": 5,
+          "knowledgeBaseName": "ai-radar"
+        },
+        "startedAt": "2026-12-18T19:06:47.035Z",
+        "total": 28,
+        "done": 28,
+        "score": 0.8311904761904764,
+        "passed": 21,
+        "failed": 7,
+        "endedAt": "2026-12-18T19:09:07.378Z"
+      }
+    ],
     "kb-elpis-docs": [
       {
         "id": "4e1872ea-e522-4ead-afd9-8eb595c24610",
@@ -431,6 +959,25 @@
     ]
   },
   "runsById": {
+    "392f16ea-2bc8-4d6e-9a0b-d83098ad17cd": {
+      "id": "392f16ea-2bc8-4d6e-9a0b-d83098ad17cd",
+      "kbId": "kb-e8ab3989",
+      "name": "评测 12-19 03:06",
+      "status": "completed",
+      "target": {
+        "baseUrl": "https://demo.elpis-rag.local",
+        "knowledgeBaseId": "20261219-024502-d4f20f",
+        "topK": 5,
+        "knowledgeBaseName": "ai-radar"
+      },
+      "startedAt": "2026-12-18T19:06:47.035Z",
+      "total": 28,
+      "done": 28,
+      "score": 0.8311904761904764,
+      "passed": 21,
+      "failed": 7,
+      "endedAt": "2026-12-18T19:09:07.378Z"
+    },
     "4e1872ea-e522-4ead-afd9-8eb595c24610": {
       "id": "4e1872ea-e522-4ead-afd9-8eb595c24610",
       "kbId": "kb-elpis-docs",
@@ -471,6 +1018,713 @@
     }
   },
   "reportsByRunId": {
+    "392f16ea-2bc8-4d6e-9a0b-d83098ad17cd": {
+      "runId": "392f16ea-2bc8-4d6e-9a0b-d83098ad17cd",
+      "kbId": "kb-e8ab3989",
+      "name": "评测 12-19 03:06",
+      "target": {
+        "baseUrl": "https://demo.elpis-rag.local",
+        "knowledgeBaseId": "20261219-024502-d4f20f",
+        "topK": 5,
+        "knowledgeBaseName": "ai-radar"
+      },
+      "startedAt": "2026-12-18T19:06:47.035Z",
+      "endedAt": "2026-12-18T19:09:07.378Z",
+      "score": 0.8311904761904764,
+      "total": 28,
+      "passed": 21,
+      "failed": 7,
+      "errored": 0,
+      "passThreshold": 0.65,
+      "dimensions": [
+        {
+          "dimension": "context_recall",
+          "score": 0.75,
+          "sampleCount": 28
+        },
+        {
+          "dimension": "context_precision",
+          "score": 0.6083333333333333,
+          "sampleCount": 28
+        },
+        {
+          "dimension": "answer_keyword_hit",
+          "score": 0.8333333333333333,
+          "sampleCount": 28
+        },
+        {
+          "dimension": "faithfulness",
+          "score": 1,
+          "sampleCount": 28
+        },
+        {
+          "dimension": "answer_correctness",
+          "score": 0.9642857142857143,
+          "sampleCount": 28
+        }
+      ],
+      "cases": [
+        {
+          "questionId": "9176eb67-4456-4241-aef1-3e699f9c0654",
+          "question": "GitHub Pages 发布器（scripts/pages.mjs）在发布前用什么函数校验分析结果？",
+          "expectedAnswer": "validateAnalysis",
+          "keywords": [
+            "validateAnalysis"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "GitHub Pages 发布器（`scripts/pages.mjs`）在发布前使用 **`validateAnalysis`** 函数校验分析结果。\n\n依据如下：\n\n- 来源 [2] 明确指出：“Pages 脚本从编译后的分析器模块导入 `validateAnalysis`，在发布前检查存储的每日导读内容”，并给出代码证据：  \n  `scripts/pages.mjs:8 — \"import { validateAnalysis } from '../dist/analysis/analyst.js';\"` [2]\n\n- 来源 [3] 和 [1] 中提到的 `validate()` 是 `pages.mjs` 中的**综合校验函数**（检查 `latest.json` 与 `snapshot.js` 一致性、ID 唯一性、链接合法性、日报 Markdown 存在性、就业数据及**分析结果校验**等），其中“分析结果校验”即由 `validateAnalysis` 承担 [1][3]。\n\n- 来源 [4] 补充说明 `pages.mjs` 导入了校验相关模块，虽未重复列出 `validateAnalysis`，但与 [2] 的 import 语句一致，佐证其存在与用途。\n\n因此，校验分析结果的专用函数是 **`validateAnalysis`**，来自编译产物 `'../dist/analysis/analyst.js'` [2]。",
+          "sourceCount": 5,
+          "totalMs": 8388
+        },
+        {
+          "questionId": "452fc8bb-6d4d-456e-bbeb-c625d3b899f5",
+          "question": "fsiaonma/ai-radar 代码库的 GitHub 仓库地址是什么？",
+          "expectedAnswer": "https://github.com/fsiaonma/ai-radar",
+          "keywords": [
+            "https://github.com/fsiaonma/ai-radar"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "fsiaonma/ai-radar 代码库的 GitHub 仓库地址是：  \n**https://github.com/fsiaonma/ai-radar**  \n\n该信息来源于参考资料 [1] 的“1. 总览与元数据”部分，明确列出：  \n> 仓库地址: https://github.com/fsiaonma/ai-radar [1]",
+          "sourceCount": 5,
+          "totalMs": 3845
+        },
+        {
+          "questionId": "dbd41f5a-3078-4b1a-b0be-935e42990233",
+          "question": "runRadar() 函数调用 elpis.jobStart 时设置的超时时间是多少毫秒？",
+          "expectedAnswer": "600000 毫秒。",
+          "keywords": [
+            "timeoutMs",
+            "10 * 60_000"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "runRadar() 函数调用 elpis.jobStart 时设置的超时时间是 **10 × 60_000 = 600,000 毫秒**（即 10 分钟）。\n\n依据如下：\n- [1] 中明确写出：`return elpis.jobStart(task, { input, timeoutMs: 10 * 60_000 });`  \n- [3] 中再次确认：`runRadar 委托给 elpis 框架的 jobStart，任务为 'collect-news'，超时 10 分钟`，并引用同一行代码 `lib/run.mjs:4-6 — \"return elpis.jobStart(task, { input, timeoutMs: 10 * 60_000 });\"`  \n- [4] 中同样引用了完全一致的代码：`lib/run.mjs:3-6 — \"return elpis.jobStart(task, { input, timeoutMs: 10 * 60_000 });\"`  \n\n因此，该超时值为 **600,000 毫秒** [1][3][4]。",
+          "sourceCount": 5,
+          "totalMs": 7598
+        },
+        {
+          "questionId": "65596151-00d8-4a62-99de-075c41e87aea",
+          "question": "在 fsiaonma/ai-radar 项目中，构建 GitHub Pages 站点时，原子化发布站点这一步的具体操作是什么？",
+          "expectedAnswer": "删除旧的输出目录并将暂存目录重命名到位。",
+          "keywords": [
+            "删除",
+            "重命名",
+            "上线"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "在 `fsiaonma/ai-radar` 项目中，构建 GitHub Pages 站点时，“原子化发布站点”这一步的具体操作是：\n\n**只有在站点输出通过校验之后，才删除旧的输出目录（`out`），并将暂存目录（`stage`）重命名为输出目录名（即 `out`），从而一步完成新站点的上线**。\n\n该操作由以下代码实现：  \n`scripts/pages.mjs:168–170` 中执行 `await rename(stage, out);` —— 这是一次原子性的文件系统重命名操作，确保上线过程无中间状态，避免用户访问到不完整或混合新旧版本的站点 [1]。\n\n这一机制是整个 `pages-build` 流程（共 6 步）的最后一步，前提是前面已完成：初始化缓存与复制 public 资源、运行 radar 流水线到暂存目录、校验输出等环节 [4]。",
+          "sourceCount": 5,
+          "totalMs": 5792
+        },
+        {
+          "questionId": "cee11ef8-1f83-4f47-ac66-2ce375282823",
+          "question": "AI行业日报的生成时间是每天北京时间几点之后？",
+          "expectedAnswer": "每天北京时间08:00之后。",
+          "keywords": [
+            "08:00",
+            "北京时间",
+            "每天"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "AI行业日报的生成时间是每天北京时间**08:00之后**的首轮成功采集中生成［1］［5］。",
+          "sourceCount": 5,
+          "totalMs": 2994
+        },
+        {
+          "questionId": "01d136f5-6dec-4699-a405-01e7e1205fbd",
+          "question": "AI Radar 是面向哪类开发者的 AI 资讯站与日报 Agent？",
+          "expectedAnswer": "AI Radar 是面向中文开发者的 AI 资讯站与日报 Agent。",
+          "keywords": [
+            "中文开发者",
+            "AI 资讯站",
+            "日报 Agent"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.8400000000000001,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.2,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.8400000000000001
+          },
+          "answer": "AI Radar 是面向**中文开发者**，尤其是**正在转向 AI 应用开发的程序员**的 AI 资讯站与日报 Agent。\n\n依据如下：\n- [5] 明确指出：“AI Radar 是面向中文开发者的 AI 资讯站与日报 Agent”（ID: proj-what-is-ai-radar）；\n- [1][2][3][4] 均一致表述为“面向开发者，尤其是正在转向 AI 应用开发的程序员”[1][2][3][4]，且 [2] 特别说明是“Chinese-speaking developers”（中文使用者开发者），与[5]的“中文开发者”完全对应。\n\n因此，答案为：**中文开发者，特别是正转向 AI 应用开发的程序员**。",
+          "sourceCount": 5,
+          "totalMs": 5799
+        },
+        {
+          "questionId": "f8485f50-d03d-41e0-bfbc-ea1823518e14",
+          "question": "GitHub在公共仓库中禁用计划工作流的条件是什么？",
+          "expectedAnswer": "GitHub在公共仓库中禁用计划工作流的条件是60天无活动。",
+          "keywords": [
+            "GitHub",
+            "scheduled workflows",
+            "60 days of inactivity"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.5333333333333333,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 0.6666666666666666,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.5333333333333333
+          },
+          "answer": "GitHub 在公共仓库中禁用计划工作流（scheduled workflows）的条件是：**该仓库连续 60 天没有活动**。\n\n依据参考资料明确指出：\n> “公开仓库若 60 天没有活动，GitHub 可能停用定时工作流，需要在 Actions 中重新启用。”  \n> —— [1] 第35页；[4] 第37行  \n\n该描述在两处独立文档中一致出现，具有较高可靠性。此处“活动”通常指仓库中任意提交、Issues、Pull Requests、Actions 运行等 GitHub 认定的活跃行为（参考资料未进一步定义“活动”细则，故不扩展）。\n\n注意：停用后需**手动在 GitHub Actions 界面中重新启用**，系统不会自动恢复。",
+          "sourceCount": 5,
+          "totalMs": 4727
+        },
+        {
+          "questionId": "5b27a275-6c35-45d1-8fd5-6128b5ada708",
+          "question": "AI雷达网站从多少个信息源采集AI资讯？",
+          "expectedAnswer": "约50个。",
+          "keywords": [
+            "50",
+            "信息源",
+            "AI"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "AI雷达网站从约50个信息源采集AI资讯[1][2][3][4][5]。  \n多个参考资料一致指出该系统具备“约50个信息源的采集能力”（Collection capability covering about 50 sources），并明确说明这些信息源在 `lib/feeds.mjs` 中集中定义与抓取[3]，且单源失败不影响整体采集[2][4]。",
+          "sourceCount": 5,
+          "totalMs": 4271
+        },
+        {
+          "questionId": "393c9143-fb38-4c54-a13a-53eb46a0838f",
+          "question": "GitHub Trending 数据每小时采集几次？",
+          "expectedAnswer": "每小时采集一次。",
+          "keywords": [
+            "每个自然小时",
+            "首次运行",
+            "采集"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.4666666666666666,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 0.3333333333333333,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.4666666666666666
+          },
+          "answer": "GitHub Trending 数据**每自然小时最多采集（成功抓取）一次**。\n\n依据如下：\n\n- [1] 明确指出：“Trending is fetched at most once per clock hour”（热榜每自然小时最多抓取一次），并说明 `refreshChart` 使用 `Math.floor(last / HOUR) >= Math.floor(now / HOUR)` 作为门控条件——**只要本自然小时内已有成功观测（即 `cache.trending.lastSuccess` 属于当前小时），就跳过本次抓取**，以避免 30 分钟调度导致的重复请求。\n\n- [2] 和 [4] 再次确认：“The trending chart is fetched successfully at most once per hour”（热榜成功抓取每小时至多一次），且失败时不覆盖旧数据，不补造缺失小时的数据，等待下一轮自动重试。\n\n- [5] 强调该规则是核心约束，违反会导致不完整数据污染排名和增量统计。\n\n注意：虽然调度任务（如 Actions）可能每 30 分钟触发一次 `refreshChart`，但**实际对 GitHub 的 HTTP 请求受自然小时门控严格限制，仅在当前小时尚无成功记录时才发起**。\n\n因此，答案是：**每自然小时最多 1 次成功采集；失败不计为一次有效采集，也不触发补采**。",
+          "sourceCount": 5,
+          "totalMs": 7500
+        },
+        {
+          "questionId": "6ef1478a-6249-4dc1-8177-6b18e83909cb",
+          "question": "就业数据附在哪一期日报上？",
+          "expectedAnswer": "就业数据只附当期日报。",
+          "keywords": [
+            "就业数据",
+            "只附",
+            "当期日报"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "就业数据**只附在当期（即最新一期）日报上**，具体为**北京时间自然日对应的、刚出刊的当期日报**，**绝不附在历史已出刊的旧日报上**。\n\n依据如下：\n\n- 就业数据仅附加于“刚出刊的当期日报”（[1]：“Employment data is attached only to the current daily report that has just been published”）；\n- 日报期刊以**北京时间自然日为键**，且“已出刊日期不再改写”（[1] rule-daily-issue-flow）；\n- `attachEmployment` **只在最新一期日报日期恰好是“昨日（UTC）”时才执行附加**，严格防止将今日数据投射到旧刊期（[4]）；\n- 明确规则：“就业数据只附当期日报”（[2] rule-employment-current-issue-retry-cap；[5] rule-employment-attach-flow）；\n- 附加逻辑中会首先校验 `cache.daily[0].date` 是否等于昨日日期，不匹配则立即返回，不附加（[5]）。\n\n综上，就业数据**仅附于唯一且动态确定的当期日报**——即按北京时间自然日生成、且尚未被后续日期覆盖的**最新已出刊日报**（通常为昨日自然日，因出刊流程时序决定）。",
+          "sourceCount": 5,
+          "totalMs": 8539
+        },
+        {
+          "questionId": "caba7a01-0b2e-4e36-8b03-c225aa17b728",
+          "question": "What time zone is used for the tech radar's keyword counts in the fsiaonma-ai-radar.knowledge-base application?",
+          "expectedAnswer": "Beijing time.",
+          "keywords": [
+            "Beijing time"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "The tech radar's keyword counts use **Beijing time**.\n\nAs stated in the reference material:  \n> \"the tech radar reflects only this site's material and cannot be used to infer web-wide popularity.\"  \n> — and more directly:  \n> \"the tech radar of keyword counts by Beijing time.\"  \n> [Source 1]\n\nAdditionally, the system consistently uses Beijing time (UTC+8) for time-sensitive operations, such as daily report generation and hourly GitHub Trending collection:  \n> \"const BEIJING = 8 * 3_600_000;\"  \n> — and  \n> \"AI 行业日报 在北京时间每天 08:00 后的首轮成功采集中，按前一日的北京时间自然日生成.\"  \n> [Source 2]\n\nTherefore, the tech radar’s keyword counts are aggregated and displayed **by Beijing time**.  \n✅ Confirmed via [1] and [2].",
+          "sourceCount": 5,
+          "totalMs": 5381
+        },
+        {
+          "questionId": "132a4453-579e-48b1-b17f-765cfff4c1fe",
+          "question": "lib/store.mjs 文件中导入了哪些来自 daily.mjs 的函数？",
+          "expectedAnswer": "lib/store.mjs 导入了 updateDaily 函数。",
+          "keywords": [
+            "updateDaily",
+            "./daily.mjs"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "根据参考资料，`lib/store.mjs` 文件中导入了来自 `./daily.mjs` 的函数 `updateDaily`。\n\n依据如下：\n\n- 来源 [2] 明确指出：  \n  > `lib/store.mjs:6-7 — \"import { updateDaily } from './daily.mjs';\"`  \n  （第8页）\n\n- 来源 [4] 也佐证了该导入存在于 `lib/store.mjs` 的头部导入段：  \n  > `lib/store.mjs:4-10 — [03 模块知识] lib/store.mjs 是采集管线的编排核心……`  \n  并在同页列出 `lib/store.mjs:6-7` 对应 `updateDaily` 的导入 [4]。\n\n- 此外，来源 [2] 还说明 `updateDaily` 用于 `build()` 流程中组装每日刊期：  \n  > \"build() 调用 updateDaily 组装每日刊期……\"\n\n未提及 `daily.mjs` 中其他函数（如 `build` 或 `getDaily` 等）被 `store.mjs` 导入。所有参考资料中仅确认 **`updateDaily`** 这一个函数被导入。\n\n✅ 答案：`updateDaily`（来源：[2] 第8页；[4] 第89页）",
+          "sourceCount": 5,
+          "totalMs": 7464
+        },
+        {
+          "questionId": "551f4350-2c35-481a-bc89-e6073c16d731",
+          "question": "按北京时间自然日出刊的行业日报，其刊期不变性具体指什么？",
+          "expectedAnswer": "已出刊选题不再改变。",
+          "keywords": [
+            "已出刊选题不再改变",
+            "dom-daily-report",
+            "报刊期不变性"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.6666666666666666,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.3333333333333333,
+            "answer_keyword_hit": 0,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.6666666666666666
+          },
+          "answer": "按北京时间自然日出刊的行业日报，其**刊期不变性**（Invariance of the daily report's issue period）具体指：\n\n✅ **已出刊的日报刊期（即对应某北京时间自然日）一经发布，其选题内容永不更改、永不重写**；  \n✅ 补跑历史数据、新装导入或重执行 pipeline（如 `updateDaily`）时，**已存在刊期的条目会被跳过**（`issues.has(dateOf(day))` 直接跳过），**绝不覆盖或修改已发布的选题**；  \n✅ 日报严格按北京时间自然日（如 2024-03-01）划分刊期，截稿时间为**次日北京时间 08:00**（对应 UTC 午夜），且该逻辑与运行器所在时区无关；  \n✅ 若某日 `pick` 阶段未能选出任何符合规则的故事（如未达最低质量或多样性要求），则**该日整期不出刊**，而非事后回填或替换；  \n✅ 破坏此规则将导致读者“昨天看到的头条今天悄悄变化”，严重损害可信度与一致性 [2][3][5]。\n\n该不变性由 `updateDaily` 函数强制保障：它仅对**已完整结束的 UTC 日**（即 `latest = Math.floor(now / DAY) - 1`）进行结算，并通过 `issues Map` 缓存已出刊日期，确保幂等性 [2]。同时，`rule-daily-pick-diversity` 等下游规则（如“日报最多 8 条且同源限 2 条”）也仅作用于**未出刊日期**，以支撑刊期不变性 [1][4]。\n\n> 引用来源：[1][2][3][4][5]",
+          "sourceCount": 5,
+          "totalMs": 9947
+        },
+        {
+          "questionId": "73c2153a-f6bd-4e82-95b7-7616fa986e20",
+          "question": "scripts/pages.mjs 在发布 Pages 之前执行哪些验证？",
+          "expectedAnswer": "验证 latest.json 与 snapshot.js 两种快照完全一致、条目 ID 唯一、链接合法、日报 Markdown 存在、就业数据和分析结果都过校验。",
+          "keywords": [
+            "validate()",
+            "latest.json",
+            "snapshot.js"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "根据参考资料，`scripts/pages.mjs` 在发布 GitHub Pages 之前执行以下**全量校验**（fail-fast，任一失败即中止发布，保留上一版线上部署）：\n\n1. **快照一致性校验**：检查 `latest.json` 与 `snapshot.js` 两种快照**完全一致**（逐字段比对），不一致则报错 `\"两种快照不一致\"` [5]；  \n2. **条目 ID 唯一性校验**：确保所有条目的 ID 唯一 [1][2]；  \n3. **链接合法性校验**：验证所有条目中的链接（URL）格式合法、可访问（隐含于“links are valid”）[1][2]；  \n4. **日报 Markdown 文件存在性校验**：确认每日报告对应的 Markdown 文件（如 `daily/2026-12-19.md` 等）实际存在 [1][2]；  \n5. **就业数据校验**：调用 `validHiring()` 验证就业相关数据合规 [3]；  \n6. **市场数据校验**：调用 `validMarket()` 验证市场相关数据合规 [3]；  \n7. **分析结果校验**：确保分析结果（由 `dist/analysis/analyst.js` 产出）通过校验；该文件为构建产物，因此**发布前必须先执行 `npm run build`**，否则校验器不可用 [1]；  \n8. **空结果防护**：若本轮采集未取得任何有效记录（`no valid records`），则明确抛出错误 `\"本轮未取得有效记录，保留线上版本。\"`，阻止发布 [5]。\n\n> ✅ 所有校验均由 `validate()` 函数统一执行（见 [1][2][5]），且属于**原子化发布流程的前置守门人（gatekeeper）**：仅当全部通过，才执行后续的 `site/` 目录替换；否则**绝不替换上一版可用的 Pages 部署** [1][4][5]。\n\n来源依据：[1][2][3][4][5]。",
+          "sourceCount": 5,
+          "totalMs": 12243
+        },
+        {
+          "questionId": "1b490a9b-1d08-490e-b4e7-0d2079829763",
+          "question": "就业数据附加在已出刊的当期日报上时，是否允许更改该日报的选题？",
+          "expectedAnswer": "不允许更改该日报的选题。",
+          "keywords": [
+            "不改其选题",
+            "Employment data",
+            "current daily report"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "不允许更改该日报的选题。\n\n根据参考资料，就业数据仅作为**可选附加字段**（如 `hiring` 或 `market`）附在**已出刊的当期日报**上，且明确强调**不改变其选题**。多处来源一致指出：\n\n- [1] 明确说明：“就业数据附加在已出刊的当期日报上，不改其选题”（*Employment data is appended to the already-published current daily report without changing its topic selection*）← related_to rule-employment-current-issue-retry-cap；  \n- [3] 指出：“就业数据只附在刚出刊的当期日报上”（*Employment data is attached only to the current daily report that has just been published*），并归属在 `rule-daily-issue-flow`（行业日报按北京时间自然日选题出刊，**已出刊日期不再改写**）之下；  \n- [5] 再次确认：“就业数据附加在已出刊的当期日报上，不改其选题”（*Employment data is appended to the already-published current daily report without changing its topic selection*）← related_to `rule-daily-issue-immutable`；  \n- [4] 强调约束：“已出刊选题不变、保留30期”（*Published topics remain unchanged; 30 issues are retained*），并指出违背该约束将导致历史日报与已下载的 Markdown 不一致。\n\n因此，就业数据的附加是**只读式补充**（append-only），不影响已确定的选题、概览等内容。\n\n答案：**不允许更改该日报的选题**。",
+          "sourceCount": 5,
+          "totalMs": 10097
+        },
+        {
+          "questionId": "d61e0a00-2a2c-4db6-a7a9-1b983fe54cf1",
+          "question": "所有数据文件通过 save 落盘时，为保证原子性采取了什么具体操作步骤？",
+          "expectedAnswer": "先写路径.pid.tmp临时文件，再通过rename原子替换目标文件。",
+          "keywords": [
+            "路径.pid.tmp",
+            "rename",
+            "atomically"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.8333333333333333,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 0.6666666666666666,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.8333333333333333
+          },
+          "answer": "根据参考资料，所有数据文件通过 `save` 落盘时，为保证原子性，采取的具体操作步骤是：\n\n**先写一个临时文件（路径为 `路径.pid.tmp`），然后通过 `rename` 系统调用原子性地替换目标文件**。\n\n该机制确保即使进程在写入过程中中途崩溃，也不会留下损坏或不完整的 JSON 文件（即“半个 JSON 文件”）[2][3][5]。\n\n此操作被明确描述为“原子替换”（atomic replace），是 `save` 函数的核心保障机制 [3]。",
+          "sourceCount": 5,
+          "totalMs": 3800
+        },
+        {
+          "questionId": "1b6ab223-a1e5-470e-8cd7-4da957a41182",
+          "question": "美国软件开发招聘指数在2020年2月1日的基准值是多少？",
+          "expectedAnswer": "100。",
+          "keywords": [
+            "100",
+            "2020-02-01"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.6,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.6
+          },
+          "answer": "美国软件开发招聘指数在2020年2月1日的基准值是 **100**。\n\n依据来源：\n- [1] 第129页：“取软件开发在招职位的季调指数……2020-02-01 为 100。”\n- [2] 第61页：“指数以 2020-02-01 为 100”\n- [3] 第33页：“取软件开发在招职位的季调指数……2020-02-01 为 100。”",
+          "sourceCount": 5,
+          "totalMs": 5090
+        },
+        {
+          "questionId": "25b9b446-fd4b-4a54-a64f-06c99a852a36",
+          "question": "当数据分支不存在但本地存在工作缓存时，脚本 scripts/archive.mjs 的行为是什么？",
+          "expectedAnswer": "抛出错误 '数据分支不存在但本地有工作缓存'。",
+          "keywords": [
+            "数据分支不存在但本地有工作缓存"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.2,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 0,
+            "faithfulness": 1,
+            "answer_correctness": 0,
+            "rag_quality_aggregate": 0.2
+          },
+          "answer": "根据提供的参考资料，**未在知识库中找到关于“当数据分支不存在但本地存在工作缓存时，scripts/archive.mjs 的行为”的直接描述**。\n\n参考资料中多次提及 `scripts/archive.mjs` 的作用，例如：\n\n- 它负责**恢复/保存 radar-data 分支上的 `cache.json`**（来源 [2]）；\n- 它在首次运行时**从 `data/seed.json` 加载初始数据**（来源 [1][2]）；\n- 删除本地缓存不会丢失线上数据，反之亦然（来源 [1][2]），暗示 `archive.mjs` 依赖远程分支（`radar-data`）作为权威源。\n\n但所有资料均未说明：  \n✅ `radar-data` 分支**不存在**时（例如首次克隆仓库且该分支尚未创建、或权限不足无法访问），  \n✅ 且本地 `data/cache.json` 或 `.radar/cache.json` **已存在**的情况下，  \n✅ `scripts/archive.mjs` 会如何响应（例如：报错？静默跳过？回退到 seed？创建分支？）。\n\n尤其注意：\n- 来源 [1][2] 提到“the first run loads initial data from `data/seed.json`”，但未定义“first run”的判定逻辑（是基于分支存在性？还是基于本地 cache 文件缺失？）；\n- 没有提供 `archive.mjs` 的代码片段或行为日志描述其在分支不可达时的错误处理路径（来源中仅出现“restored/saved by scripts/archive.mjs”，无异常分支说明）。\n\n因此，依据当前知识库内容，**无法确定该边界情况下的具体行为**。\n\n→ 回答：**未在知识库中找到**。",
+          "sourceCount": 5,
+          "totalMs": 9438
+        },
+        {
+          "questionId": "4dc51adb-b10f-493a-b691-035b81537a62",
+          "question": "当 Pages 构建产出的数据校验失败时，线上站点会如何处理？",
+          "expectedAnswer": "线上站点不会更新，仍保持上一个可用的部署版本。",
+          "keywords": [
+            "failed run",
+            "must not replace",
+            "last working Pages deployment"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.4,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 0,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.4
+          },
+          "answer": "当 Pages 构建产出的数据校验失败时，**线上站点将保持上一版可用部署，不会被替换**。\n\n依据如下：\n\n- 校验失败会直接抛出异常，中断发布流程，且**在 `rename(stage, out)`（即用新版本替换旧版本）之前就已中止**：  \n  > “任何校验错误在 rename 之前中断，线上 Pages 保持旧版” [5]  \n  > “发现任何不一致即抛出异常” [1]  \n  > “失败的运行绝不会替换上一个可用的 Pages 部署” [1]\n\n- 该策略是系统级设计原则：  \n  > “云端发布以「整站校验通过才替换」为原则，失败的构建绝不覆盖上一次可用部署” [2]  \n  > “Cloud publishing follows the principle of 'replace only after the whole site passes validation'; a failed build never overwrites the last working deployment” [5]\n\n- 具体流程中，仅当 `validate(stage)` 全部通过后，才执行删除旧输出目录和重命名暂存目录的动作（即原子化发布）[1]；校验未通过则跳过此步。\n\n综上，线上站点**始终保留最近一次成功通过校验并发布的版本**，确保服务稳定性与数据一致性。",
+          "sourceCount": 5,
+          "totalMs": 8227
+        },
+        {
+          "questionId": "78523208-33a0-4f46-b8c7-3e835a2ab7ba",
+          "question": "运行 npm test 命令前必须先执行哪个构建步骤？",
+          "expectedAnswer": "必须先执行 build:modules 编译。",
+          "keywords": [
+            "build:modules",
+            "compilation",
+            "first"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 0.9,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 0.5,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.9
+          },
+          "answer": "运行 `npm test` 命令前必须先执行 `npm run build:modules`。\n\n依据如下：\n\n- [1] 明确指出：“每个脚本先编译 TS”，且“注意每个脚本都先跑 `build:modules`（tsc），TypeScript 改动不编译就不会生效”；`npm test` 属于“每个脚本”之一，因此需先执行 `build:modules`。\n\n- [2] 直接给出代码证据（`package.json:16`）：“`\"test\": \"npm run build:modules && node --test test/*.test.mjs\"`”，说明 `npm test` 的定义本身已**强制前置执行** `npm run build:modules`。\n\n- [3] 进一步强调：“Running tests likewise requires the build:modules compilation first.”（运行测试同样要求先执行 `build:modules` 编译）。\n\n因此，虽然 `npm test` 命令内部已封装了 `build:modules`，但从构建逻辑和工程约束角度，**`build:modules` 是 `test` 所依赖且不可绕过的前置步骤**——若手动分步执行（如调试时），必须显式先运行 `npm run build:modules`，否则测试将基于未编译的 TS 源码而失效或报错 [1][2][3]。",
+          "sourceCount": 5,
+          "totalMs": 8340
+        },
+        {
+          "questionId": "ad0b9aa2-3c2f-4f93-a11c-4993f207c5e2",
+          "question": "所有入口（CLI、本地定时器和Pages）执行的业务模块是什么？",
+          "expectedAnswer": "同一个业务模块。",
+          "keywords": [
+            "CLI",
+            "local timer",
+            "Pages"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.5333333333333333,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 0.6666666666666666,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.5333333333333333
+          },
+          "answer": "所有入口（CLI、本地定时器和 Pages）执行的**业务模块是同一个**，即通过 `lib/run.mjs` 中的 `runRadar` 函数调用统一的 `RadarService`，其默认任务为 **`collect-news`**。\n\n依据如下：\n\n- [1] 明确指出：“本地定时器、update.mjs 命令行和 Pages 构建脚本都调用 `lib/run.mjs` 的 `runRadar`，由它通过 `elpis.jobStart` 启动同一个 `RadarService` 任务（**默认 `collect-news`，超时 10 分钟**）”。\n\n- [2] 补充说明：`update.mjs` 根据命令行参数可选择 `'collect-news'` / `'daily-report'` / `'github-trending'`，但其**默认行为（无参数时）即为 `collect-news`**；同时强调“本地定时器、命令行和 Pages 构建通过 `runRadar` 调用同一个 `RadarService`”。\n\n- [3] 进一步确认：“`RadarService.run` is the entry shared by the three tasks”，即 CLI、本地定时器、Pages 构建三者共用 `RadarService.run` 这一入口，且任务名（`task`）作为参数传入，支持 `collect-news` / `daily-report` / `github-trending`。\n\n- [4] 指出 `update.mjs` 是 CLI 入口，根据 `argv` 选择任务，并明确列出三者对应的任务名。\n\n- [62] 和 [64]（即参考资料[3]和[1]末尾）均强调：所有入口**统一走 `runRadar` → `RadarService`**，保证行为一致；且 Pages 构建“都走这一个服务”，不绕过它。\n\n因此，**所有入口执行的是同一套业务模块逻辑（`RadarService`），默认任务为 `collect-news`，但可根据上下文参数切换为 `daily-report` 或 `github-trending`**。核心在于“统一入口、动态任务分发”，而非多套模块。\n\n✅ 答案：**统一执行 `RadarService` 所封装的业务模块，以 `collect-news` 为默认任务**（来源：[1][2][3][4]）。",
+          "sourceCount": 5,
+          "totalMs": 12521
+        },
+        {
+          "questionId": "de32a093-48ff-431d-a551-a033900029f0",
+          "question": "首次采集时，初始资料从哪个文件加载？",
+          "expectedAnswer": "首次采集从 data/seed.json 加载初始资料。",
+          "keywords": [
+            "data/seed.json",
+            "首次采集",
+            "加载"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "首次采集时，初始资料从 `data/seed.json` 加载。\n\n依据参考资料 [1] 明确说明：“首次采集从 `data/seed.json` 加载初始资料。”  \n此外，[2] 第131页也佐证了这一逻辑：当远程 `radar-data` 分支不可用（即首次运行）且本地无有效缓存时，系统判定为“首次采集”，并提示“从随项目提供的启动快照开始”，而该“启动快照”在 [1] 中明确对应 `data/seed.json`（而非 `trending-seed.json`；后者仅在**首次运行且24小时内**用于与真实采样对比，属辅助用途，非主初始数据源）[1]。\n\n因此，标准首次采集的初始资料来源是：**`data/seed.json`**。",
+          "sourceCount": 5,
+          "totalMs": 7005
+        },
+        {
+          "questionId": "5b49e498-11db-4609-b410-09f07d67d82b",
+          "question": "就业数据附在哪些行业日报上？",
+          "expectedAnswer": "就业数据只附在刚出刊的当期日报上。",
+          "keywords": [
+            "就业数据",
+            "只附",
+            "当期日报"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "就业数据（即 `hiring` 和 `market` 字段）**只附在当期（刚出刊）的行业日报上**，且**仅限于按北京时间自然日生成的最新一期日报**。\n\n具体依据如下：\n\n- 就业数据只附当期日报，两个来源独立采集且最多重试一次（[1]）；  \n- 就业数据只附在刚出刊的当期日报上（[1]）；  \n- `attachEmployment` 只为当期日报（current issue's daily report）附加 `hiring`/`market` 数据（[2]）；  \n- 就业数据只附当期日报，每源最多尝试两次（[2]）；  \n- 行业日报按北京时间自然日选题出刊，已出刊日期不再改写（[1][3]），因此过往日期的日报**不会追加或更新**就业数据；  \n- 当期日报可选附加 `hiring` 字段（样本数据）和 `market` 字段（31日招聘指数序列）（[1][4]）。\n\n综上，就业数据**不附在历史已出刊日报上，也不跨期复用**，仅在 build 的出刊阶段（publishing stage）为**最新生成的、对应当前北京时间自然日的那期日报**附加（[1][2]）。\n\n✅ 举例：若当前是北京时间 2026-12-19 08:00 后首次成功构建，则就业数据仅附在 **2026-12-18 期**（即前一日自然日）的日报上；2026-12-17 及更早各期日报**不再添加或更新**就业字段。",
+          "sourceCount": 5,
+          "totalMs": 11474
+        },
+        {
+          "questionId": "ab998720-388a-4fe7-aa6a-178b197968d8",
+          "question": "hiring 规则所描述的内容是什么？",
+          "expectedAnswer": "hiring 是八家公司六类岗位的公开公告样本，不是录用人数。",
+          "keywords": [
+            "hiring",
+            "八家公司",
+            "六类岗位"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "根据参考资料，**hiring 规则所描述的内容是**：\n\n> **hiring 是八家公司、六类岗位的公开招聘公告样本，而非实际录用人数**。\n\n该规则在多个来源中被重复明确强调，属于数据实体定义类规则（ID: `rule-entity-hiring-sample`），分类为 `data_entity`，置信度 95% [5]。具体包括以下要点：\n\n- **数据来源**：从 OpenAI、Perplexity 等 **8 个 Ashby 公开职位板** 采集 [2]；\n- **岗位分类**：固定为 **前端 / 后端 / 客户端 / 测试 / 架构 / AI 应用** 六类角色 [2]；\n- **统计口径**：\n  - 每类岗位统计 **近 7 天（`week`）、此前 7 天（`previous`）、近 30 天（`month`）内仍有效（仍在招聘中）的公告数量**；\n  - `publishedAt` 记录最后发布时间（含重发），**不能用于推断新增录用** [2]；\n- **样例（examples）**：最多 6 条，按岗位和公司去重，URL 必须为董事会域名下的 UUID 且日期在统计窗口内 [2]；\n- **校验要求（validHiring）**：确保计数为非负安全整数、`week + previous ≤ month`、分类汇总等于总计等，**任一校验失败则整份数据不纳入日报** [2][4]；\n- **用途定位**：属于“就业观察”模块，与 `market`（美国软件开发招聘指数序列）并列，**二者互不阻塞，共同构成就业数据视图** [3]。\n\n综上，`hiring` 是一个**基于公开招聘启事的、经严格清洗与校验的样本型指标**，**不反映实际雇佣结果** [1][2][3][4][5]。",
+          "sourceCount": 5,
+          "totalMs": 10745
+        },
+        {
+          "questionId": "133dd048-80ed-4b6f-b1e9-518deb232b9d",
+          "question": "fsiaonma-ai-radar 项目中，默认情况下是否启用模型解读功能？",
+          "expectedAnswer": "默认不启用模型解读功能。",
+          "keywords": [
+            "模型解读默认关闭"
+          ],
+          "reviewed": false,
+          "passed": false,
+          "score": 0.6,
+          "scores": {
+            "context_recall": 0,
+            "context_precision": 0,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 0.6
+          },
+          "answer": "默认情况下**不启用**模型解读功能。\n\n依据如下：\n\n- 架构决策文档明确指出：“模型解读默认关闭，摘要与日报用两把独立密钥”（来源编号：[1]）。\n- README.md 多次强调“默认不调模型”是项目“刻意不做的事”之一，出现在三处不同行号（README.md:30、37、55–56），均被归类为 `proj-deliberate-non-goals`（来源编号：[2]）。\n- 另一处 README 引述也确认：“默认关闭模型调用”（来源编号：[3]）。\n\n综上，所有权威参考资料一致表明：**模型解读在 fsiaonma-ai-radar 项目中是默认关闭的**，需显式配置 API 密钥（如 `RADAR_API_KEY` 或 `RADAR_DAILY_API_KEY`）才可能启用。",
+          "sourceCount": 5,
+          "totalMs": 6620
+        },
+        {
+          "questionId": "de257ef0-ee2a-44a9-a887-f96d9cc15a69",
+          "question": "lib/market.mjs 提供的 market 数据是什么？",
+          "expectedAnswer": "market 是 31 个连续日的美国软件开发招聘指数序列。",
+          "keywords": [
+            "market",
+            "31 个连续日",
+            "美国软件开发招聘指数序列"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "`lib/market.mjs` 提供的 `market` 数据是：**31个连续日的美国软件开发招聘指数序列**。\n\n具体定义和特性如下（依据多条参考资料）：\n\n- 该序列来源于 Indeed Hiring Lab 发布的美国 CSV 数据，`collectMarket` 拉取原始数据，`parseMarket` 校验表头是否完全一致，并**仅提取 `US,total postings,Software Development` 行**；若上游修改 schema（如表头变更），则整体拒绝（[3] 第61页）。\n- `parseMarket` 取**不晚于当前日报日期的最近31个观测日**，产出 `{ dates, values }` 结构（[3]）。\n- `validMarket` 进一步校验：必须恰好有 **31个逐日连续的日期**、每个值落在 `[0, 100000)` 范围内、**最新观测日距今不超过45天**；任一不满足则不展示该指数（[2][3]）。\n- 指数以 **2020-02-01 为基期（=100）** 标准化；源数据按周更新，可能存在滞后（[3]）。\n- 该序列用于生成 `employmentReading` —— 即中文就业解读句，例如基于末值与7天/30天前的点差自动撰写，仅附在当期日报（`daily[].employmentReading`），**不向用户展示原始数值**（[2][3]）。\n\n综上，`market` 是一个经过严格验证、标准化、时效受限的美国软件开发岗位招聘热度时间序列，专用于自动化就业趋势解读（非原始招聘数统计）[2][3]。",
+          "sourceCount": 5,
+          "totalMs": 9643
+        },
+        {
+          "questionId": "61006aec-dd9e-46a4-b63f-a87f91e7d5df",
+          "question": "Hugging Face 的博客 RSS 订阅地址是什么？",
+          "expectedAnswer": "https://huggingface.co/blog/feed.xml",
+          "keywords": [
+            "https://huggingface.co/blog/feed.xml"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "Hugging Face 的博客 RSS 订阅地址是：  \n**https://huggingface.co/blog/feed.xml**\n\n该信息来源于参考资料 [1] 第111页，其中第68行明确列出：  \n`'https://huggingface.co/blog/feed.xml'`，对应 `source('Hugging Face', ...)` 的 feed 地址字段 [1]。",
+          "sourceCount": 5,
+          "totalMs": 3525
+        },
+        {
+          "questionId": "4f6231aa-f856-49e6-bd96-2de4ea46ec59",
+          "question": "AI Radar 首次运行需要的最低 Node.js 版本是多少？",
+          "expectedAnswer": "Node.js 22.12 或更高版本。",
+          "keywords": [
+            "Node.js",
+            "22.12"
+          ],
+          "reviewed": false,
+          "passed": true,
+          "score": 1,
+          "scores": {
+            "context_recall": 1,
+            "context_precision": 1,
+            "answer_keyword_hit": 1,
+            "faithfulness": 1,
+            "answer_correctness": 1,
+            "rag_quality_aggregate": 1
+          },
+          "answer": "AI Radar 首次运行需要的最低 Node.js 版本是 **22.12 或更高版本**。\n\n依据来源：  \n- [1] 第9行：“需要 Node.js 22.12 或更高版本。”  \n- [2] 第5行（“## 首次运行”节）：“需要 Node.js 22.12 或更高版本。”  \n\n该要求在多个参考资料中一致出现，具有高可靠性。",
+          "sourceCount": 5,
+          "totalMs": 4177
+        }
+      ],
+      "notes": [
+        "28 道题中有 28 道由模型生成、未经人工确认。"
+      ]
+    },
     "4e1872ea-e522-4ead-afd9-8eb595c24610": {
       "runId": "4e1872ea-e522-4ead-afd9-8eb595c24610",
       "kbId": "kb-elpis-docs",

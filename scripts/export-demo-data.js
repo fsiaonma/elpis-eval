@@ -59,7 +59,7 @@ function main() {
     }
 
     const run = readJson(file);
-    if (run.status === 'running') continue;
+    if (run.status !== 'completed') continue;
     if (run.target) {
       run.target.baseUrl = sanitizeUrl(run.target.baseUrl);
       if (!run.target.knowledgeBaseName && kbNames.has(run.kbId)) {

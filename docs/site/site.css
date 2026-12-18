@@ -80,23 +80,6 @@ code {
 .nav a { padding: 6px 12px; border-radius: 7px; color: var(--ink-3); transition: color 0.2s, background 0.2s, border-color 0.2s; white-space: nowrap; }
 .nav a:hover { color: var(--ink); background: rgba(168, 198, 202, 0.08); }
 .nav a.on { color: var(--ink); }
-.nav a.nav-demo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-}
-.nav a.nav-demo i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px rgba(46, 196, 182, 0.8);
-}
-.nav a.nav-demo:hover {
-  color: #9bf0e7;
-  background: rgba(46, 196, 182, 0.12);
-}
 
 .seg { display: inline-flex; height: 30px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
 .seg button { padding: 0 11px; border: 0; background: none; font: 12px var(--sans); color: var(--ink-3); cursor: pointer; }

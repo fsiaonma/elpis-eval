@@ -26,7 +26,7 @@
 			<a class="on" href="./"><span data-l="en">Home</span><span data-l="zh">首页</span></a>
 			<a href="#metrics"><span data-l="en">Metrics</span><span data-l="zh">评测维度</span></a>
 			<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a>
-			<a class="keep nav-demo" href="demo/"><i></i><span data-l="en">Live Demo</span><span data-l="zh">在线体验</span></a>
+			<a class="keep" href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">在线体验</span></a>
 			<a class="keep" href="https://github.com/fsiaonma/elpis-eval" rel="noopener noreferrer">GitHub</a>
 			<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer">Elpis</a>
 		</nav>
@@ -207,47 +207,47 @@
 				<p class="kicker"><span data-l="en">Live demo</span><span data-l="zh">在线体验</span></p>
 				<h2><span data-l="en">Explore a real evaluation, read-only</span><span data-l="zh">浏览一份真实的只读评测</span></h2>
 				<p>
-					<span data-l="en">Exported directly from Elpis Eval with API keys and internal URLs redacted. Jump into the knowledge base, its 20-question bank, or the full run report.</span>
-					<span data-l="zh">由 Elpis Eval 直接导出，已脱敏 API Key 与内部地址。可直接进入知识库列表、20 道题的题库，或查看完整评测报告。</span>
+					<span data-l="en">Exported directly from Elpis Eval with API keys and internal URLs redacted. Jump into the workspace, or open the latest run report for <em>Elpis 官方文档</em> or <em>ai-radar</em>.</span>
+					<span data-l="zh">由 Elpis Eval 直接导出，已脱敏 API Key 与内部地址。可直接进入知识库总览，或查看 <em>Elpis 官方文档</em> 与 <em>ai-radar</em> 的最新评测报告。</span>
 				</p>
 			</div>
 			<div class="cases">
 				<a class="case" style="--c:#2ec4b6" href="demo/#/view/dashboard/knowledge-bases?proj_key=workspace&amp;key=knowledgeBases">
 					<small>demo / knowledge-bases</small>
 					<h3><span data-l="en">Knowledge Bases</span><span data-l="zh">知识库总览</span></h3>
-					<p><span data-l="en">One configured target — <em>Elpis 官方文档</em> — with 5 source PDFs, 20 generated questions, <code>topK = 5</code>, and 2 completed runs.</span><span data-l="zh">已配置样例目标 <em>Elpis 官方文档</em>：5 份源 PDF、20 道生成题目、<code>topK = 5</code>，以及 2 次完整评测记录。</span></p>
+					<p><span data-l="en">Two configured targets — <em>Elpis 官方文档</em> and <em>ai-radar</em> — with 7 source PDFs, 48 generated questions, and 3 completed runs.</span><span data-l="zh">已配置 2 个样例目标 — <em>Elpis 官方文档</em> 与 <em>ai-radar</em>：共 7 份源 PDF、48 道生成题目，以及 3 次完整评测记录。</span></p>
 					<div class="bars">
-						<div class="bar-row"><div class="track"><i style="width:81.5%"></i></div><em>81.5%</em></div>
-						<div class="bar-row"><div class="track"><i style="width:80%;--c:#3fc48f"></i></div><em>16 / 20</em></div>
+						<div class="bar-row"><div class="track"><i style="width:100%"></i></div><em>2 KBs</em></div>
+						<div class="bar-row"><div class="track"><i style="width:100%;--c:#3fc48f"></i></div><em>48 Qs</em></div>
 					</div>
 					<p class="foot">
 						<span><span data-l="en">Read-only · sanitized</span><span data-l="zh">只读 · 已脱敏</span></span>
 						<b><span data-l="en">Open workspace →</span><span data-l="zh">打开工作台 →</span></b>
 					</p>
 				</a>
-				<a class="case" style="--c:#5ee6ff" href="demo/#/view/dashboard/kb-bank?proj_key=workspace&amp;key=knowledgeBases&amp;kbId=kb-elpis-docs">
-					<small>demo / question-bank</small>
-					<h3><span data-l="en">Question Bank</span><span data-l="zh">评测题库</span></h3>
-					<p><span data-l="en">Inspect the 5 Elpis documentation PDFs alongside all 20 Q&amp;A items, reference answers, required keywords, and source tags.</span><span data-l="zh">浏览 5 份 Elpis 官方文档 PDF 以及全部 20 道问答用例，包含参考答案、关键词与来源标记。</span></p>
+				<a class="case" style="--c:#5ee6ff" href="demo/#/view/dashboard/run-report?proj_key=workspace&amp;key=knowledgeBases&amp;kbId=kb-elpis-docs&amp;runId=4e1872ea-e522-4ead-afd9-8eb595c24610">
+					<small>demo / elpis-docs</small>
+					<h3><span data-l="en">Elpis Docs</span><span data-l="zh">Elpis 官方文档</span></h3>
+					<p><span data-l="en">5 source PDFs, 20 questions, <code>topK = 5</code>, and 2 completed runs. Latest score 81.5% with 96.5% faithfulness and 4 failed cases to inspect.</span><span data-l="zh">5 份源 PDF、20 道题目、<code>topK = 5</code>，2 次完整评测。最新得分 81.5%，忠实度 96.5%，可筛选排查 4 道未通过题目。</span></p>
 					<div class="bars">
-						<div class="bar-row"><div class="track"><i style="width:100%;--c:#5ee6ff"></i></div><em>5 PDFs</em></div>
-						<div class="bar-row"><div class="track"><i style="width:100%;--c:#8fd16f"></i></div><em>20 Qs</em></div>
+						<div class="bar-row"><div class="track"><i style="width:81.5%;--c:#5ee6ff"></i></div><em>81.5%</em></div>
+						<div class="bar-row"><div class="track"><i style="width:80%;--c:#3fc48f"></i></div><em>16 / 20</em></div>
 					</div>
 					<p class="foot">
-						<span><span data-l="en">PDF · Markdown · Text</span><span data-l="zh">支持 PDF / MD / TXT</span></span>
-						<b><span data-l="en">Browse questions →</span><span data-l="zh">查看题库 →</span></b>
+						<span><span data-l="en">5 PDFs · 20 Qs</span><span data-l="zh">5 份 PDF · 20 题</span></span>
+						<b><span data-l="en">Read report →</span><span data-l="zh">阅读报告 →</span></b>
 					</p>
 				</a>
-				<a class="case" style="--c:#c79bf2" href="demo/#/view/dashboard/run-report?proj_key=workspace&amp;key=knowledgeBases&amp;kbId=kb-elpis-docs&amp;runId=4e1872ea-e522-4ead-afd9-8eb595c24610">
-					<small>demo / run-report</small>
-					<h3><span data-l="en">Run Report</span><span data-l="zh">评测报告</span></h3>
-					<p><span data-l="en">See all five dimension scores, filter the 4 failed questions, and expand retrieved chunks and LLM judge feedback per case.</span><span data-l="zh">查看五个维度得分、筛选 4 道未通过题目，并逐题展开召回片段与大模型裁判明细。</span></p>
+				<a class="case" style="--c:#c79bf2" href="demo/#/view/dashboard/run-report?proj_key=workspace&amp;key=knowledgeBases&amp;kbId=kb-e8ab3989&amp;runId=392f16ea-2bc8-4d6e-9a0b-d83098ad17cd">
+					<small>demo / ai-radar</small>
+					<h3>ai-radar</h3>
+					<p><span data-l="en">2 source PDFs, 28 questions, <code>topK = 5</code>, and 1 completed run. Scored 83.1% with 100.0% faithfulness and 96.4% answer correctness.</span><span data-l="zh">2 份源 PDF、28 道题目、<code>topK = 5</code>，1 次完整评测。综合得分 83.1%，忠实度 100.0%，答案正确性 96.4%。</span></p>
 					<div class="bars">
-						<div class="bar-row"><div class="track"><i style="width:96.5%;--c:#c79bf2"></i></div><em>96.5%</em></div>
-						<div class="bar-row"><div class="track"><i style="width:85%;--c:#2ec4b6"></i></div><em>85.0%</em></div>
+						<div class="bar-row"><div class="track"><i style="width:83.1%;--c:#c79bf2"></i></div><em>83.1%</em></div>
+						<div class="bar-row"><div class="track"><i style="width:75%;--c:#3fc48f"></i></div><em>21 / 28</em></div>
 					</div>
 					<p class="foot">
-						<span><span data-l="en">Faithfulness · Recall</span><span data-l="zh">忠实度 · 召回率</span></span>
+						<span><span data-l="en">2 PDFs · 28 Qs</span><span data-l="zh">2 份 PDF · 28 题</span></span>
 						<b><span data-l="en">Read report →</span><span data-l="zh">阅读报告 →</span></b>
 					</p>
 				</a>
