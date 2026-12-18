@@ -4,6 +4,8 @@
 
 Built on [Elpis Framework](https://github.com/fsiaonma/elpis).
 
+- **Live Demo (read-only sample data):** [https://fsiaonma.github.io/elpis-eval/](https://fsiaonma.github.io/elpis-eval/)
+
 ## Quick start
 
 ```bash
