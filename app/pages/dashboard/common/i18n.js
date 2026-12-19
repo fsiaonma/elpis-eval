@@ -39,6 +39,7 @@ const plural = (count, one, many) => (Number(count) === 1 ? one : many);
 
 const en = {
 	'common.brand': 'Elpis Eval',
+	'common.siteHome': 'Back to website',
 	'common.cancel': 'Cancel',
 	'common.save': 'Save',
 	'common.delete': 'Delete',
@@ -262,6 +263,7 @@ const en = {
 
 const zh = {
 	'common.brand': 'Elpis Eval',
+	'common.siteHome': '返回官网首页',
 	'common.cancel': '取消',
 	'common.save': '保存',
 	'common.delete': '删除',

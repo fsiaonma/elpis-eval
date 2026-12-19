@@ -1,6 +1,16 @@
 <template>
 	<header class="page-bar">
+		<a
+			v-if="demoMode"
+			class="brand-link"
+			:href="siteHome"
+			:title="t('common.siteHome')"
+			:aria-label="t('common.siteHome')"
+		>
+			<BrandMark :label="t('common.brand')" />
+		</a>
 		<button
+			v-else
 			type="button"
 			class="brand-link"
 			:title="t('kb.title')"
@@ -36,6 +46,7 @@
 <script setup>
 import { t } from '../common/i18n.js';
 import { useNav } from '../common/nav.js';
+import { isDemoMode, resolveSiteHome } from '../common/site-home.js';
 import BrandMark from './brand-mark.vue';
 import LangSwitch from './lang-switch.vue';
 
@@ -44,6 +55,8 @@ defineProps({
 });
 
 const go = useNav();
+const demoMode = isDemoMode();
+const siteHome = demoMode ? resolveSiteHome() : '';
 </script>
 
 <style scoped>
@@ -75,6 +88,7 @@ const go = useNav();
 	background: none;
 	font: inherit;
 	color: inherit;
+	text-decoration: none;
 	cursor: pointer;
 	transition: opacity 0.15s;
 }
