@@ -1,0 +1,470 @@
+/* Workbench and Agent evaluation pages. Builds on the tokens in theme.css. */
+.ag-page {
+	max-width: 1180px;
+	margin: 0 auto;
+	--ag-ok: #3fc48f;
+	--ag-bad: #f0616d;
+	--ag-warn: #e8a84a;
+	--ag-info: #5ee6ff;
+}
+.ag-page :where(h1, h2, h3, p, dd, dt, li, summary, label, span) {
+	overflow-wrap: anywhere;
+}
+.ag-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.ag-h2 {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--ev-text);
+}
+.ag-muted {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--ev-text-2);
+}
+.ag-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px 16px;
+	flex-wrap: wrap;
+	margin-bottom: 14px;
+}
+.ag-head > :first-child {
+	min-width: 0;
+	flex: 1 1 260px;
+}
+.ag-row-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+/* Buttons and links that look like buttons. */
+.ag-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 6px 14px;
+	border: 1px solid var(--ev-border);
+	border-radius: 8px;
+	background: transparent;
+	color: var(--ev-text);
+	font: inherit;
+	font-size: 13px;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.ag-btn:hover:not(:disabled) {
+	border-color: var(--ev-primary);
+	color: var(--ev-primary);
+}
+.ag-btn--main {
+	border-color: var(--ev-primary);
+	background: var(--ev-primary);
+	color: #061312;
+	font-weight: 600;
+}
+.ag-btn--main:hover:not(:disabled) {
+	background: #44d3c5;
+	color: #061312;
+}
+.ag-btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+.ag-btn:focus-visible,
+.ag-chip:focus-visible,
+.ag-scenario:focus-visible,
+.ag-case > summary:focus-visible,
+.ag-field :is(input, select, textarea):focus-visible,
+.ag-pick input:focus-visible {
+	outline: 2px solid var(--ev-primary);
+	outline-offset: 2px;
+}
+
+/* Status badges. */
+.ag-badge {
+	display: inline-flex;
+	align-items: center;
+	flex: none;
+	height: 22px;
+	padding: 0 8px;
+	border: 1px solid var(--tone, var(--ev-border));
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--tone, var(--ev-text-2));
+	background: color-mix(in srgb, var(--tone, transparent) 12%, transparent);
+}
+.ag-tone-passed, .ag-tone-fixed, .ag-tone-still_passed { --tone: var(--ag-ok); }
+.ag-tone-failed, .ag-tone-regression, .ag-tone-still_failed { --tone: var(--ag-bad); }
+.ag-tone-insufficient_data, .ag-tone-incomparable, .ag-tone-synthetic { --tone: var(--ag-warn); }
+.ag-tone-info { --tone: var(--ag-info); }
+
+/* Inline notices: read-only, privacy, results and errors. */
+.ag-note {
+	margin: 0;
+	padding: 10px 14px;
+	border: 1px solid var(--ev-border);
+	border-left: 3px solid var(--tone, var(--ev-primary));
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--tone, var(--ev-primary)) 7%, transparent);
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--ev-text);
+}
+.ag-note--warn { --tone: var(--ag-warn); }
+.ag-note--error { --tone: var(--ag-bad); }
+.ag-note--ok { --tone: var(--ag-ok); }
+.ag-note .ag-row-actions { margin-top: 8px; }
+
+/* Loading, empty and error blocks. */
+.ag-state {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 20px 0;
+	font-size: 14px;
+	color: var(--ev-text-2);
+}
+.ag-state--error { color: var(--ag-bad); }
+
+/* Workbench scenario cards and project list. */
+.ag-scenarios {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px;
+}
+.ag-scenario {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: flex-start;
+	text-align: left;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	transition: border-color 0.15s, transform 0.15s;
+}
+.ag-scenario:hover {
+	border-color: var(--ev-primary);
+	transform: translateY(-2px);
+}
+.ag-scenario h2 {
+	margin: 0;
+	font-size: 19px;
+	font-weight: 600;
+}
+.ag-scenario b {
+	margin-top: auto;
+	font-weight: 500;
+	font-size: 13px;
+	color: var(--ev-primary);
+}
+.ag-list {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ag-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+	flex-wrap: wrap;
+	padding: 14px 0;
+	border-top: 1px solid var(--ev-border);
+}
+.ag-item-main {
+	flex: 1 1 280px;
+	min-width: 0;
+}
+.ag-item-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin: 0 0 4px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--ev-text);
+}
+.ag-item-score {
+	font-variant-numeric: tabular-nums;
+	color: var(--ev-text);
+}
+
+/* Forms. */
+.ag-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+.ag-field > label,
+.ag-label {
+	font-size: 13px;
+	color: var(--ev-text-2);
+}
+.ag-field :is(input[type='text'], select, textarea) {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 8px 10px;
+	border: 1px solid var(--ev-border);
+	border-radius: 8px;
+	background: #0f1214;
+	color: var(--ev-text);
+	font: inherit;
+	font-size: 14px;
+}
+.ag-field select { max-width: 420px; height: 36px; }
+.ag-field input[type='text'] { max-width: 420px; }
+.ag-field textarea {
+	min-height: 220px;
+	resize: vertical;
+	font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+	white-space: pre;
+	overflow: auto;
+}
+.ag-file {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	opacity: 0;
+}
+.ag-file:focus-visible + .ag-btn {
+	outline: 2px solid var(--ev-primary);
+	outline-offset: 2px;
+}
+.ag-radio-row {
+	display: flex;
+	gap: 8px 20px;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 14px;
+}
+.ag-radio-row label,
+.ag-pick label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+}
+.ag-radio-row input,
+.ag-pick input {
+	accent-color: var(--ev-primary);
+	margin: 0;
+}
+
+/* Key / value metadata. */
+.ag-meta {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 10px 20px;
+	margin: 0;
+	font-size: 13px;
+}
+.ag-meta div { min-width: 0; }
+.ag-meta dt { color: var(--ev-text-2); margin-bottom: 2px; }
+.ag-meta dd { margin: 0; color: var(--ev-text); }
+
+/* Score tiles. */
+.ag-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+	gap: 12px;
+	margin: 0;
+}
+.ag-stat {
+	padding: 12px 14px;
+	border: 1px solid var(--ev-border);
+	border-radius: 8px;
+	background: #0f1214;
+	min-width: 0;
+}
+.ag-stat dt { font-size: 12px; color: var(--ev-text-2); }
+.ag-stat dd {
+	margin: 4px 0 0;
+	font-size: 22px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--tone, var(--ev-text));
+}
+.ag-stat dd.ag-stat-text { font-size: 15px; line-height: 1.5; }
+.ag-stat small { display: block; margin-top: 2px; font-size: 12px; color: var(--ev-text-2); }
+
+/* Filter chips. */
+.ag-chips {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.ag-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 30px;
+	padding: 4px 12px;
+	border: 1px solid var(--ev-border);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ev-text-2);
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+}
+.ag-chip b { font-weight: 600; color: var(--tone, var(--ev-text)); }
+.ag-chip[aria-pressed='true'] {
+	border-color: var(--ev-primary);
+	background: var(--ev-primary-soft);
+	color: var(--ev-text);
+}
+
+/* Case rows: native disclosure so keyboard and screen readers work without script. */
+.ag-cases {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.ag-case {
+	border: 1px solid var(--ev-border);
+	border-radius: 8px;
+	background: #0f1214;
+	min-width: 0;
+}
+.ag-case--target { border-color: var(--ev-primary); }
+.ag-case > summary {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	padding: 12px 14px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 14px;
+	color: var(--ev-text);
+}
+.ag-case > summary > .ev-mono { flex: 1 1 140px; min-width: 0; font-weight: 600; }
+.ag-case-body {
+	padding: 4px 14px 14px;
+	border-top: 1px solid var(--ev-border);
+}
+.ag-sides {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+.ag-side { min-width: 0; }
+.ag-side-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin: 12px 0 4px;
+	font-size: 13px;
+	color: var(--ev-text-2);
+}
+
+/* Rule results with evidence. */
+.ag-rules {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ag-rule {
+	padding: 10px 0;
+	border-top: 1px dashed var(--ev-border);
+	font-size: 13px;
+}
+.ag-rule:first-child { border-top: 0; }
+.ag-rule-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	color: var(--ev-text);
+}
+.ag-rule-changed {
+	font-size: 12px;
+	color: var(--ag-info);
+}
+.ag-rule-line {
+	margin: 6px 0 0;
+	color: var(--ev-text-2);
+	line-height: 1.6;
+}
+.ag-rule-line .ev-mono { color: var(--ev-text); font-size: 12.5px; }
+.ag-rule-reason { color: var(--tone, var(--ev-text-2)); }
+.ag-evidence {
+	margin: 4px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.ag-evidence li {
+	display: flex;
+	gap: 4px 10px;
+	flex-wrap: wrap;
+	padding: 2px 0;
+	color: var(--ev-text-2);
+}
+.ag-evidence .ag-ev-bad { color: var(--ag-bad); }
+.ag-evidence .ag-ev-ok { color: var(--ag-ok); }
+
+/* History rows with baseline / candidate pickers. */
+.ag-run {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 8px 16px;
+	padding: 12px 0;
+	border-top: 1px solid var(--ev-border);
+}
+.ag-pick {
+	display: flex;
+	gap: 12px;
+	font-size: 13px;
+	color: var(--ev-text-2);
+}
+.ag-versus {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+.ag-versus > .ev-card { display: flex; flex-direction: column; gap: 10px; }
+
+@media (max-width: 720px) {
+	.ag-page.ev-page { padding: 18px 16px 40px; }
+	.ag-page .ev-title { font-size: 23px; }
+	.ag-page .ev-card { padding: 16px; }
+	.ag-sides,
+	.ag-versus { grid-template-columns: 1fr; }
+	.ag-run { grid-template-columns: 1fr; }
+	.ag-field textarea { min-height: 180px; }
+	.ag-btn { min-height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ag-btn,
+	.ag-scenario { transition: none; }
+	.ag-scenario:hover { transform: none; }
+}

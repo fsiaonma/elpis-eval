@@ -1,6 +1,7 @@
 import { ElMessage } from 'element-plus';
 import { lang } from '../app/pages/dashboard/common/i18n.js';
 import demoData from './data/demo-data.json';
+import agent from 'virtual:agent-reports';
 
 function clone(value) {
 	return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
@@ -28,7 +29,7 @@ function fail(message, code = 404) {
  * Replaces `$elpisCommon/curl.js` during the static demo build so all existing
  * dashboard pages read from the bundled sanitized dataset.
  */
-export default async function mockCurl({ url = '', method = 'get' } = {}) {
+export default async function mockCurl({ url = '', method = 'get', query = {} } = {}) {
 	const verb = String(method).toLowerCase();
 	const pathname = String(url).split('?')[0].replace(/\/+$/, '');
 
@@ -39,6 +40,21 @@ export default async function mockCurl({ url = '', method = 'get' } = {}) {
 			ElMessage.warning(message);
 		}
 		return fail(message, 403);
+	}
+
+	if (pathname.startsWith('/api/proj/agent-eval/')) {
+		const route = pathname.slice('/api/proj/agent-eval/'.length);
+		if (route === 'projects') return ok(agent.projects);
+		if (route === 'runs') {
+			const rows = agent.reports.filter(r => r.projectId === query.projectId);
+			return rows.length ? ok(rows.map(({ cases, ...row }) => row)) : fail('NOT_FOUND');
+		}
+		if (route === 'compare') {
+			const result = agent.comparisons[`${query.base}/${query.candidate}`];
+			return result ? ok(result) : fail('INCOMPLETE');
+		}
+		const report = agent.reports.find(r => route === `runs/${r.runId}`);
+		return report ? ok(report) : fail('NOT_FOUND');
 	}
 
 	if (pathname === '/api/proj/kb') {

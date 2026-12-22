@@ -13,23 +13,23 @@
 			v-else
 			type="button"
 			class="brand-link"
-			:title="t('kb.title')"
-			@click="go('knowledge-bases')"
+			:title="t('wb.title')"
+			@click="go('workbench')"
 		>
 			<BrandMark :label="t('common.brand')" />
 		</button>
-		<nav v-if="breadcrumbs.length" class="breadcrumb" :aria-label="t('common.breadcrumb')">
+		<nav v-if="crumbs.length" class="breadcrumb" :aria-label="t('common.breadcrumb')">
 			<ol class="crumb-list">
-				<li v-for="(item, index) in breadcrumbs" :key="`${index}-${item.label}`" class="crumb-item">
+				<li v-for="(item, index) in crumbs" :key="`${index}-${item.label}`" class="crumb-item">
 					<span v-if="index > 0" class="crumb-sep" aria-hidden="true">/</span>
 					<button
-						v-if="item.path && index < breadcrumbs.length - 1"
+						v-if="item.path && (item.home || index < crumbs.length - 1)"
 						type="button"
 						class="crumb-link"
 						@click="go(item.path, item.query)"
 					>{{ item.label }}</button>
 					<span
-						v-else-if="index === breadcrumbs.length - 1"
+						v-else-if="index === crumbs.length - 1"
 						class="crumb-current"
 						aria-current="page"
 					>{{ item.label }}</span>
@@ -44,15 +44,23 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { t } from '../common/i18n.js';
 import { useNav } from '../common/nav.js';
 import { isDemoMode, resolveSiteHome } from '../common/site-home.js';
 import BrandMark from './brand-mark.vue';
 import LangSwitch from './lang-switch.vue';
 
-defineProps({
+const props = defineProps({
 	breadcrumbs: { type: Array, default: () => [] },
+	// Leading link back to the workbench, so every scenario page can switch scenarios.
+	home: { type: Boolean, default: true },
 });
+
+const crumbs = computed(() => [
+	...(props.home ? [{ label: t('wb.title'), path: 'workbench', home: props.breadcrumbs.length === 0 }] : []),
+	...props.breadcrumbs,
+]);
 
 const go = useNav();
 const demoMode = isDemoMode();

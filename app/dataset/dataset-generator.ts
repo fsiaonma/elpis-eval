@@ -30,7 +30,7 @@ export function generateCasesFromProfile(projectId: string, profile: ProjectProf
     }, {
       type: 'trace_steps',
       config: { stepsContain: [profile.agents[0]!] },
-    }, true, 0.5));
+    }, true, 0.5, 'task'));
   }
 
   if (modes.includes('research')) {

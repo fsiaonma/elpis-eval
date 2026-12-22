@@ -25,7 +25,7 @@ const MockLlm = mockMode
 
 module.exports = {
   name: 'Elpis Eval',
-  homePage: '/view/dashboard/knowledge-bases?proj_key=workspace&key=knowledgeBases',
+  homePage: '/view/dashboard/workbench?proj_key=workspace&key=workbench',
 
   eval: {
     dataDir,

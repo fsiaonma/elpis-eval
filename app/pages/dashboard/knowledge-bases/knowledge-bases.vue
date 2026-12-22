@@ -16,8 +16,12 @@
 						<span>{{ t('kb.tagline') }}</span>
 					</div>
 					<h1 class="kb-title">{{ t('kb.title') }}</h1>
-					<p class="kb-sub">{{ t('kb.sub') }}</p>
-					<p v-if="loaded && !judgeReady" class="ev-hero-meta">
+					<p class="kb-sub">{{ t(demo ? 'kb.subDemo' : 'kb.sub') }}</p>
+					<p v-if="demo" class="ev-hero-meta">
+						<el-tag type="warning" size="small" effect="dark" round>{{ t('common.readonlySample') }}</el-tag>
+						<span>{{ t('common.readonlyNote') }}</span>
+					</p>
+					<p v-else-if="loaded && !judgeReady" class="ev-hero-meta">
 						<el-tag type="warning" size="small" effect="dark" round>{{ t('kb.mockJudge') }}</el-tag>
 					</p>
 				</div>
@@ -40,7 +44,7 @@
 						</div>
 					</div>
 
-					<button type="button" class="kb-btn-create" @click="openEditor(null)">
+					<button v-if="!demo" type="button" class="kb-btn-create" @click="openEditor(null)">
 						<svg class="kb-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 							<path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
 						</svg>
@@ -85,6 +89,7 @@
 						</div>
 
 						<button
+							v-if="!demo"
 							type="button"
 							class="kb-config-btn"
 							:title="t('kb.config')"
@@ -194,7 +199,7 @@
 								<path d="M3 4.2L8 2l5 2.2L8 6.4 3 4.2Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
 								<path d="M3 8l5 2.2L13 8M3 11.8L8 14l5-2.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
-							<span>{{ t('kb.editBank') }}</span>
+							<span>{{ t(demo ? 'kb.viewBank' : 'kb.editBank') }}</span>
 						</button>
 						<button type="button" class="kb-btn kb-btn--primary" @click="go('kb-runs', { kbId: kb.id })">
 							<span>{{ t('kb.enter') }}</span>
@@ -214,8 +219,8 @@
 						<path d="M5.5 13.5v6c0 1.93 3.8 3.5 8.5 3.5s8.5-1.57 8.5-3.5v-6" stroke="currentColor" stroke-width="1.6" />
 					</svg>
 				</div>
-				<p class="kb-empty-text">{{ t('kb.empty') }}</p>
-				<button type="button" class="kb-btn-create" @click="openEditor(null)">
+				<p class="kb-empty-text">{{ demo ? t('common.readonlyNote') : t('kb.empty') }}</p>
+				<button v-if="!demo" type="button" class="kb-btn-create" @click="openEditor(null)">
 					<svg class="kb-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 						<path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
 					</svg>
@@ -223,7 +228,7 @@
 				</button>
 			</section>
 
-			<el-dialog v-model="editorOpen" :title="editingId ? t('kb.dialogEdit') : t('kb.dialogCreate')" width="520px" class="kb-dialog">
+			<el-dialog v-if="!demo" v-model="editorOpen" :title="editingId ? t('kb.dialogEdit') : t('kb.dialogCreate')" width="520px" class="kb-dialog">
 				<el-form label-position="top" @submit.prevent>
 					<el-form-item :label="t('kb.fieldName')">
 						<el-input v-model="form.name" :placeholder="t('kb.fieldNamePlaceholder')" />
@@ -282,12 +287,15 @@ import {
 import { pct, runStatus } from '../common/format.js';
 import { t } from '../common/i18n.js';
 import { useNav } from '../common/nav.js';
+import { isDemoMode } from '../common/site-home.js';
 import PageBar from '../components/page-bar.vue';
 
 const RING_R = 27;
 const RING_C = 2 * Math.PI * RING_R;
 
 const go = useNav();
+// Static demo: read-only sample, so create / configure / delete are not rendered.
+const demo = isDemoMode();
 
 const list = ref([]);
 const loaded = ref(false);

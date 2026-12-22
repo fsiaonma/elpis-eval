@@ -1,0 +1,9 @@
+# E1 冻结契约 · v1
+
+`app/domain/agent-eval.ts` 是唯一输入 Schema、DTO、错误及限制定义；`agent-samples.ts` 按订单 A/B、分类 A/B 排列。原始 JSON 文件和紧凑序列化 batch 均限 65536 UTF-8 字节，字符串长度用 UTF-16 单元。最多 100 题、每题 100 步（含嵌套）、层数 4（根为 1）、输出 8192。只接受投影后的 plan/name、tool 或 skill/name/error.code、delegation/steps；不接受原始参数、结果、错误文本、额外属性。调用方须预先脱敏，规则期望、ID、版本和项目名会保留；输出只留长度。`synthetic: true` 为调用方声明。
+
+- G1 `app/engine/agent-eval.ts`: `evaluateAgent(batch: AgentBatch): AgentEvaluation`，逐规则调用框架，失败优先于缺证。evidence.path 形如 `steps[0].steps[1]`，仅列相关调用。旧路径无证据任务未评。G2 `app/engine/agent-compare.ts`: `compareAgent(base: AgentReport, candidate: AgentReport): AgentComparison`，不一致抛 `new AgentError('PROJECT'|'SUITE'|'SNAPSHOT'|'INCOMPLETE')`。A 在 E2 提供 `app/domain/agent-snapshot.ts` 的 `snapshotOf(batch)`，按 caseId 排序，规则键、去重后的名称/关键词集合排序，保留原文，包含 SCORER；suite 另比。率为 0–1，deltaPp 为百分点，分母零为 null。
+- `/api/proj/agent-eval`：`POST /runs` body `{projectName,batch}` 创建项目或 `{projectId,batch}` 复用，返回 AgentReport。`GET /projects` → AgentProject[]；`GET /runs?projectId` → AgentRun[] 新到旧；`GET /runs/:runId` → AgentReport；`GET /compare?base&candidate` → AgentComparison。Elpis 包装，失败 message=`CODE[:path[:reason]]`，不回显输入。UUID 服务端生成，完成报告原子发布即项目可见。
+- A 提供 `common/api.js` 命名导出：`agentSamples`、`preflightAgent(jsonString)` 同步返回 `{batch,missing: string[]}`（缺字段路径），无效抛 Error；异步 `listAgentProjects()`、`listAgentRuns(projectId)`、`createAgentRun(body)`、`getAgentRun(runId)`、`compareAgentRuns(base,candidate)` 返回 `{data}`，失败抛 Error。Demo 经相同读 API，禁写。
+- F 页面 `app/pages/dashboard/<path>/<path>.vue`：`workbench`、`agent-tasks?projectId`（导入/模板/预检/历史）、`agent-report?runId`、`agent-compare?base&candidate`，key=workbench；旧 RAG key=knowledgeBases。加载、空、错误、零分母、证据不足、不可比、只读、中英文及 375px。Demo 用预计算报告。旧页面仅允许必要的导航/只读适配，旧业务不变。
+- 订单报告 3/4、2/3，交集 2/3 vs 2/3，按 ID 回退、修复、保持通过、不可比；分类 1/2、2/2。异常与独立验证见 `agent-contract.test.ts`。`scripts/fixtures/legacy.report.json` 复制旧 report.test 的合成场景，冻结 0.7、0.65 阈值及 1 次错误，不读取本机历史。

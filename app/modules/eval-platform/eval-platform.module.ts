@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common';
+import { AgentStore } from '../../store/agent.store';
+import { AgentEvalController } from './agent-eval.controller';
+import { AgentEvalService } from './agent-eval.service';
 import { BenchmarkController } from './benchmark.controller';
 import { DashboardController } from './dashboard.controller';
 import { EvaluationController } from './evaluation.controller';
@@ -16,6 +19,7 @@ import { RagEvalService } from './rag-eval.service';
 
 @Module({
   controllers: [
+    AgentEvalController,
     DashboardController,
     ProjectController,
     EvaluationController,
@@ -24,6 +28,8 @@ import { RagEvalService } from './rag-eval.service';
     RagEvalController,
   ],
   providers: [
+    AgentStore,
+    AgentEvalService,
     EvalStore,
     QuestionBankStore,
     KnowledgeBaseStore,

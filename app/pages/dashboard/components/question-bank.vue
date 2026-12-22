@@ -3,6 +3,10 @@
 		<p v-if="loadError" class="ev-notes">{{ loadError }}</p>
 
 		<template v-else-if="bank">
+			<p v-if="demo" class="ev-bank-muted ev-bank-readonly">
+				<el-tag type="warning" size="small">{{ t('common.readonlySample') }}</el-tag>
+				{{ t('common.readonlyNote') }}
+			</p>
 			<!-- Source documents -->
 			<div class="ev-bank-row">
 				<span class="ev-bank-label">{{ t('bank.sourceDocs') }}</span>
@@ -11,7 +15,9 @@
 						v-for="doc in bank.documents"
 						:key="doc.id"
 						type="info"
-						closable
+						class="qb-doc"
+						:title="doc.name"
+						:closable="!demo"
 						@close="removeDocument(doc)"
 					>
 						{{ doc.name }} · {{ t('bank.docChars', { chars: doc.chars.toLocaleString() }) }}
@@ -20,8 +26,9 @@
 						{{ t('bank.noDocs') }}
 					</span>
 				</div>
-				<el-button :loading="uploading" @click="fileInput.click()">{{ t('bank.upload') }}</el-button>
+				<el-button v-if="!demo" :loading="uploading" @click="fileInput.click()">{{ t('bank.upload') }}</el-button>
 				<input
+					v-if="!demo"
 					ref="fileInput"
 					type="file"
 					multiple
@@ -32,7 +39,7 @@
 			</div>
 
 			<!-- Generation -->
-			<div class="ev-bank-row">
+			<div v-if="!demo" class="ev-bank-row">
 				<span class="ev-bank-label">{{ t('bank.autoGen') }}</span>
 				<div class="ev-bank-generate">
 					<el-input-number v-model="count" :min="1" :max="50" />
@@ -57,7 +64,7 @@
 				<span class="ev-bank-summary">
 					{{ t('bank.summary', { total: bank.questions.length, enabled: enabledCount }) }}<template v-if="unreviewedCount">{{ t('bank.unreviewed', { count: unreviewedCount }) }}</template>
 				</span>
-				<el-button size="small" @click="openEditor(null)">{{ t('bank.addManual') }}</el-button>
+				<el-button v-if="!demo" size="small" @click="openEditor(null)">{{ t('bank.addManual') }}</el-button>
 			</div>
 			<el-table v-if="bank.questions.length" :data="bank.questions" size="small" class="ev-table" max-height="420">
 				<el-table-column :label="t('bank.colQA')" min-width="320">
@@ -76,10 +83,11 @@
 				</el-table-column>
 				<el-table-column :label="t('bank.colEnabled')" width="80">
 					<template #default="{ row }">
-						<el-switch :model-value="row.enabled" size="small" @change="(v) => patch(row, { enabled: v })" />
+						<span v-if="demo">{{ t(row.enabled ? 'common.yes' : 'common.no') }}</span>
+						<el-switch v-else :model-value="row.enabled" size="small" @change="(v) => patch(row, { enabled: v })" />
 					</template>
 				</el-table-column>
-				<el-table-column :label="t('common.actions')" width="190">
+				<el-table-column v-if="!demo" :label="t('common.actions')" width="190">
 					<template #default="{ row }">
 						<el-button v-if="!row.reviewed" type="primary" link @click="patch(row, { reviewed: true })">{{ t('common.confirm') }}</el-button>
 						<el-button type="primary" link @click="openEditor(row)">{{ t('common.edit') }}</el-button>
@@ -87,10 +95,10 @@
 					</template>
 				</el-table-column>
 			</el-table>
-			<p v-else class="ev-bank-muted ev-bank-empty">{{ t('bank.empty') }}</p>
+			<p v-else class="ev-bank-muted ev-bank-empty">{{ demo ? t('common.readonlyNote') : t('bank.empty') }}</p>
 		</template>
 
-		<el-dialog v-model="editorOpen" :title="editingId ? t('bank.dialogEdit') : t('bank.dialogAdd')" width="620px">
+		<el-dialog v-if="!demo" v-model="editorOpen" :title="editingId ? t('bank.dialogEdit') : t('bank.dialogAdd')" width="620px">
 			<el-form label-position="top">
 				<el-form-item :label="t('bank.fieldQuestion')">
 					<el-input v-model="form.question" type="textarea" :rows="2" />
@@ -126,11 +134,14 @@ import {
 	uploadBankDocument,
 } from '../common/api.js';
 import { t } from '../common/i18n.js';
+import { isDemoMode } from '../common/site-home.js';
 
 const props = defineProps({
 	kbId: { type: String, default: '' },
 });
 const emit = defineEmits(['change']);
+// Static demo: the bank is a read-only sample, so no write control is rendered.
+const demo = isDemoMode();
 
 const bank = ref(null);
 const loadError = ref('');
@@ -241,3 +252,20 @@ watch(() => props.kbId, load);
 onMounted(load);
 onBeforeUnmount(() => clearTimeout(pollTimer));
 </script>
+
+<style scoped>
+/* Long file names must not push the page wider than the viewport; the full name stays in the tooltip. */
+.qb-doc {
+	max-width: 100%;
+	min-width: 0;
+}
+.qb-doc :deep(.el-tag__content) {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.qb-doc :deep(.el-tag__close) {
+	flex: none;
+}
+</style>

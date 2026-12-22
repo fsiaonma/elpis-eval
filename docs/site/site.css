@@ -95,6 +95,9 @@ html[data-lang='zh'] .seg [data-set='zh'] { background: var(--ink); color: var(-
   content: '';
   position: absolute;
   inset: 0 -200px -120px;
+  /* Bleed at most into the centred gutter, never past the viewport. 100vw includes a classic
+     scrollbar, so 10px per side is held back. */
+  inset-inline: max(-200px, calc((100% - 100vw) / 2 + 10px));
   pointer-events: none;
   background:
     radial-gradient(680px 420px at 76% 22%, rgba(46, 196, 182, 0.16), transparent 70%),
@@ -316,6 +319,8 @@ html[data-lang='zh'] .head p { font-size: 15.5px; line-height: 1.85; }
 
 /* demo cases */
 .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cases-four { grid-template-columns: repeat(2, 1fr); }
+.cases-four .case { min-height: 250px; }
 
 .case {
   position: relative;
@@ -349,6 +354,13 @@ html[data-lang='zh'] .head p { font-size: 15.5px; line-height: 1.85; }
 .case:hover .foot b { color: var(--accent); }
 
 .more { margin: 36px 0 0; }
+
+/* agent example */
+.example { margin-top: 14px; }
+.example h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.example .modes { margin: 18px 0; background: #0a0f12; }
+.example code, .chapter code { font-size: 0.92em; }
+.example .example-foot { font-size: 13px; color: var(--ink-4); }
 
 /* built on elpis */
 .band {
@@ -398,8 +410,16 @@ footer a:hover { color: var(--accent); }
   .nav a:not(.keep) { display: none; }
   .hero { padding-top: 64px; }
   .section { padding-top: 88px; }
-  .chapters, .cases, .modes { grid-template-columns: 1fr; }
+  .chapters, .cases, .cases-four, .modes { grid-template-columns: 1fr; }
   .mode + .mode { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 480px) {
+  /* Phone bar: brand, Live Demo and the language switch. GitHub stays in the hero and footer. */
+  .bar { gap: 8px; }
+  .nav { min-width: 0; }
+  .nav a { padding: 6px 8px; }
+  .nav a.keep[href*='github.com'] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

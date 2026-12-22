@@ -42,6 +42,35 @@ function isStructuralCase(c: EvaluationCase): boolean {
   return c.metadata.execution === 'structural' || c.evaluationType === 'artifact';
 }
 
+function needsRuntimeTrace(c: EvaluationCase): boolean {
+  return (c.assertions ?? []).some((item) => item.type === 'trace_steps' || item.type === 'elpis_assert');
+}
+
+function hasRuntimeTrace(ctx: EvalContext): boolean {
+  return ctx.output !== undefined || ctx.steps !== undefined;
+}
+
+function unevaluatedTask(c: EvaluationCase): CaseResult {
+  return {
+    caseId: c.id,
+    passed: false,
+    skipped: false,
+    notApplicable: true,
+    metrics: [
+      {
+        dimension: c.evaluationType,
+        score: null,
+        sampleCount: 0,
+        confidence: c.provenance.confidence,
+        status: 'not_applicable',
+      },
+    ],
+    failureReason: '未评：缺少运行证据',
+    verifiedFinding: false,
+    executionKind: 'structural',
+  };
+}
+
 function sectionFromResults(
   label: string,
   results: CaseResult[],
@@ -124,6 +153,13 @@ export async function runEvaluation(options: RunEvaluationOptions): Promise<{
         continue;
       }
       ragResults.push(await runLiveRagCase(c, ragTarget, judgeConfig));
+      continue;
+    }
+
+    if (needsRuntimeTrace(c) && !hasRuntimeTrace(ctx)) {
+      const result = unevaluatedTask(c);
+      if (isStructuralCase(c) || c.evaluationType === 'artifact') structuralResults.push(result);
+      else otherResults.push(result);
       continue;
     }
 
@@ -236,7 +272,7 @@ export async function runEvaluation(options: RunEvaluationOptions): Promise<{
     },
     dimensionBreakdown: metrics,
     failures: caseResults
-      .filter((r) => !r.passed && !r.skipped)
+      .filter((r) => !r.passed && !r.skipped && !r.notApplicable)
       .map((r) => ({
         caseId: r.caseId,
         failureType: r.failureType ?? 'assertion',

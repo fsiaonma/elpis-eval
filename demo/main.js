@@ -6,7 +6,7 @@ import 'element-plus/theme-chalk/dark/css-vars.css';
 import zhCn from 'element-plus/es/locale/lang/zh-cn';
 import en from 'element-plus/es/locale/lang/en';
 
-import '../app/pages/dashboard/styles/theme.css';
+import { PAGES } from '../app/pages/dashboard/router.js';
 import { lang, setLang } from '../app/pages/dashboard/common/i18n.js';
 
 window.__ELPIS_DEMO__ = true;
@@ -23,27 +23,12 @@ try {
 }
 
 const DEFAULT_ROUTE = {
-	path: '/view/dashboard/knowledge-bases',
-	query: { proj_key: 'workspace', key: 'knowledgeBases' },
+	path: '/view/dashboard/workbench',
+	query: { proj_key: 'workspace', key: 'workbench' },
 };
 
 const routes = [
-	{
-		path: '/view/dashboard/knowledge-bases',
-		component: () => import('../app/pages/dashboard/knowledge-bases/knowledge-bases.vue'),
-	},
-	{
-		path: '/view/dashboard/kb-bank',
-		component: () => import('../app/pages/dashboard/kb-bank/kb-bank.vue'),
-	},
-	{
-		path: '/view/dashboard/kb-runs',
-		component: () => import('../app/pages/dashboard/kb-runs/kb-runs.vue'),
-	},
-	{
-		path: '/view/dashboard/run-report',
-		component: () => import('../app/pages/dashboard/run-report/run-report.vue'),
-	},
+	...PAGES.map(({ path, component }) => ({ path: `/view/dashboard/${path}`, component })),
 	{ path: '/', redirect: DEFAULT_ROUTE },
 	{ path: '/:pathMatch(.*)*', redirect: DEFAULT_ROUTE },
 ];

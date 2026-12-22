@@ -2,8 +2,7 @@
 
 # Elpis Eval
 
-**用证据量化 AI 产品质量。**  
-*Understand. Evaluate. Improve.*
+**离线对比已完成的 Agent 任务，或在线评测 RAG 知识库。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ec4b6.svg)](./package.json)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -28,7 +27,47 @@
 
 ---
 
-## 为什么做 Elpis Eval
+## 无需模型 Key，试用 Agent 任务
+
+使用 Node.js 22.12+，运行 `npm ci && npm start`。打开[本地工作台](http://127.0.0.1:8081)，选择 **Agent 任务**，加载 `order-support · baseline` 并运行。加载下一版本，在同一项目再次运行，选择「与 baseline 对比」。只导入一批也可以查看单次报告。`text-classification` 是不需要工具的纯输出样例（1/2 → 2/2）。
+
+**合成订单报告：** A 通过 3/4，B 通过 2/3。B 缺少 `order-04` 的记录。在双方都能判定的三题中，两个版本均通过 2/3（变化 0 个百分点）。`order-01` 回退、`order-02` 修复、`order-03` 持续通过。不能仅根据总体通过率判断模型变差。
+
+### 导入自己的运行记录
+
+下载 JSON 模板，或直接粘贴一个批次。以下是单独取出的失败用例 `order-01`：
+
+```json
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "suite": "order-support",
+  "variant": { "label": "candidate", "promptVersion": "p2" },
+  "cases": [{
+    "caseId": "order-01",
+    "input": "查询合成订单 A 的物流状态",
+    "assert": {
+      "stepsCalled": ["lookup_order"],
+      "stepsSucceeded": ["lookup_order"],
+      "outputContainsAny": ["已发货"]
+    }
+  }],
+  "observations": [{
+    "caseId": "order-01",
+    "output": "订单已发货",
+    "steps": [{ "type": "tool", "name": "lookup_order", "error": { "code": "TOOL_ERROR" } }]
+  }]
+}
+```
+
+工具在 `steps[0]` 执行时抛错。实际调用、输出检查通过，成功检查失败。如果随后重试成功，成功检查也会通过。计划里提到工具不算调用。`stepsCalled` 和 `stepsSucceeded` 要求**每个**指定的工具或技能都满足条件，支持嵌套的 `delegation.steps`。`outputContainsAny` 按区分大小写的子串匹配，不判断事实；`outputNotEmpty: true` 拒绝空白回答。纯输出任务可省略步骤。
+
+- **先脱敏，再导入。** 用例 ID 唯一，每题至少一条规则，观测只能引用已有 ID，且不可重复。`variant.label` 必填，`model`、`promptVersion`、`agentVersion` 是调用方自报的可选字段。非合成记录省略 `synthetic`。只接受 [v1 格式](./app/domain/agent-eval.ts)，不能直接导入任意 Trace。上限：UTF-8 文件 64 KiB、100 题、每题含子步骤 100 步、深度 4、每个输出 8192 个 UTF-16 单元。
+- 空回答和空步骤数组是明确证据。缺字段或缺记录才是缺证。任一规则明确失败则该题失败；否则缺证记为「证据不足」；全部满足才通过。通过率 = 通过 /（通过 + 失败），覆盖率 =（通过 + 失败）/ 全部用例。没有可评用例时通过率为 `null`，不是 0。
+- 保持项目、套件、用例输入、规则和评分器一致。按用例 ID 配对，不按顺序；只在双方可判定的交集上计算百分点变化。参见[四批合成样例](./app/domain/agent-samples.ts)。
+- 浏览器本地预检，点击「运行」才将批次发往你的 Eval 服务。Elpis 2.2.0 只检查已有证据，不重放、不推理、不调用 RAG。`EVAL_DATA_DIR/agent-eval/v1/` 中的只读报告保留 ID、标签、规则期望、判定、步骤位置、错误码和输出长度，不保存输入、原始输出或参数。重评需重新提供脱敏记录。
+
+## 在线 RAG 评测
 
 模型回答可以很流畅，却完全漏掉源文档。每次调整切片策略、提示词、检索参数或底层模型时，靠人工抽查三五个问题往往会掩盖质量退化。
 
@@ -37,13 +76,13 @@
 - **确定性指标与大模型裁判并行，彼此独立。** 上下文召回率、上下文精确率与关键词命中由程序确定性计算，零随机性；忠实度与答案正确性由大模型裁判打分（离线 CI 可开启 `EVAL_MOCK=1`）。每个信号独立呈现，不藏在单个黑盒分数里。
 - **基于源文档的题库。** 支持上传 `.pdf`、`.md`、`.markdown` 与 `.txt` 文档（PDF 文本提取与 `elpis-rag` 对齐，包含 CJK 偏旁部首码位归一化），自动生成带参考答案、预期关键词与原文证据片段的题目，入库前经过质量校验，并支持随时人工新增、编辑或开关任意题目。
 - **零基础设施依赖。** 基于 Node.js 运行，评测记录与题库以 JSON 文件保存在 `EVAL_DATA_DIR` 下，无需数据库，无需 Docker。内置支持中英文切换的 Vue 3 + Element Plus 控制台。
-- **默认安全可控。** 本地目录读取必须显式配置 `EVAL_ALLOWED_LOCAL_ROOTS` 白名单；通用 API 目标经过 SSRF 校验；动态沙箱执行默认关闭，除非显式设置 `EVAL_SANDBOX=1`；导出静态演示站时自动脱敏 API Key 与内部地址。
+- **本地目录授权。** 本地仓库读取必须显式配置 `EVAL_ALLOWED_LOCAL_ROOTS` 白名单；动态沙箱执行默认关闭。
 
 ---
 
 ## 在线体验
 
-无需安装即可浏览真实评测结果 — 以下只读静态站由 Elpis Eval 直接导出，已自动脱敏凭据与内部地址：
+本地静态构建包含预计算的合成 Agent 对比和以下已有脱敏 RAG 样例。公开链接展示的是上次发布的版本。
 
 | 页面 | 样例规模 | 最新结果 | 入口 |
 | --- | --- | --- | --- |
@@ -77,7 +116,7 @@
 
 ---
 
-## 工作流程
+## RAG 工作流程
 
 ```text
 1. 接入目标 ──▶ 2. 上传文档 ──▶ 3. 生成题库 ──▶ 4. 发起评测 ──▶ 5. 查看与分享
@@ -87,7 +126,7 @@
 2. **上传文档** — 导入知识库中已入库的 PDF、Markdown 或纯文本源文档。
 3. **生成题库** — 自动生成带参考答案、关键词与原文证据片段的题目，经质检入库，支持随时人工编辑、增删或启停。
 4. **发起评测** — 实时请求目标接口，计算确定性检索指标，并调用配置的大模型裁判完成忠实度与正确性打分。
-5. **查看与分享** — 筛选未通过题目、展开召回片段排查原因，并可一键导出脱敏后的静态演示站发布到 GitHub Pages。
+5. **查看** — 筛选未通过题目、展开证据排查原因。分享前需人工复核样例内容。
 
 ---
 
@@ -98,17 +137,13 @@
 ```bash
 git clone https://github.com/fsiaonma/elpis-eval.git
 cd elpis-eval
-npm install
-
-# 配置大模型裁判（离线 CI 可设 EVAL_MOCK=1）
-export QWEN_API_KEY="sk-..."
-
+npm ci
 npm start
 ```
 
 启动后在浏览器打开 **http://127.0.0.1:8081**（以控制台输出地址为准）。
 
-> **模型配置：** 默认使用[阿里云百炼 DashScope](https://bailian.console.aliyun.com/)（`qwen-plus`），读取 `QWEN_API_KEY` 或 `DASHSCOPE_API_KEY`。如需切换为其他兼容 OpenAI 接口的模型服务，可在 `config/config.local.js`（已加入 `.gitignore`）中覆盖配置。
+> **仅 RAG 需要：** 出题与裁判默认使用[阿里云百炼 DashScope](https://bailian.console.aliyun.com/)（`qwen-plus`），启动前设置 `QWEN_API_KEY` 或 `DASHSCOPE_API_KEY`，也可在 `config/config.local.js` 覆盖配置。`EVAL_MOCK=1` 模拟裁判，不模拟检索服务。Agent 任务无需这些配置。
 
 ### 评测在线 `elpis-rag` 知识库
 
@@ -163,26 +198,24 @@ npm start
 | `repo-vue-mini-v1` | `artifact` | `repo` | 最小 Elpis + Vue 仓库样例（技术栈、模块与依赖检查）。 |
 | `context-js-mini-v1` | `artifact` | `context` | 知识档案类产物检查（Agent 存在性与 README 描述校验）。 |
 | `rag-elpis-docs-v1` | `dataset` | `rag` | 在线 RAG 质量样例，需配合已入库的 `elpis-rag` 知识库。 |
-| `agent-tool-routing-v1` | `task` | `agent` | 基于 Elpis 轨迹断言工具的 Agent 任务评测。 |
+| `agent-tool-routing-v1` | `task` | `agent` | 旧结构冒烟测试，不是工具调用证据。 |
 | `research-snapshot-v1` | `research` | `research` | 绑定冻结来源快照元数据的研究型评测。 |
 
-运行单元测试与内置基准（自动在 `EVAL_MOCK=1` 下执行）：
+运行单测、离线 HTTP 与 Elpis 接入验证、旧 Job 与基准：
 
 ```bash
 npm test
+node scripts/verify-agent.js
+node scripts/verify-legacy.js
 ```
 
-### 导出并发布静态演示站
+### 构建只读静态演示站
 
 ```bash
-# 1. 从 ./data 导出脱敏后的样例数据到 demo/data/demo-data.json
-npm run demo:export
-
-# 2. 构建静态官网与只读 Vue 演示站到 dist-demo/
 npm run build:demo
 ```
 
-推送至 `main` 分支后，[`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml) 会自动构建并将 `dist-demo/` 部署到 GitHub Pages。
+构建 `dist-demo/` 不读取本地运行历史。旧命令 `demo:export` 会**用本机数据覆盖 RAG 样例**，不是构建前置步骤，切勿对私有数据执行。推送至 `main` 后，[Pages 工作流](./.github/workflows/deploy-pages.yml) 会自动发布。
 
 ---
 
@@ -237,7 +270,7 @@ elpis-eval/
 - **本地路径白名单：** 仅 `EVAL_ALLOWED_LOCAL_ROOTS` 中列出的目录允许被本地读取。
 - **SSRF 防护：** 通用 API 目标默认拒绝 localhost、私网 IP 段及 `.internal` 元数据地址，除非显式设置 `EVAL_ALLOW_PRIVATE_API=1`。
 - **默认不执行目标代码：** 动态沙箱执行默认关闭，除非显式设置 `EVAL_SANDBOX=1`。
-- **密钥脱敏：** `redactSecrets` 会遮蔽 `sk-*`、`api_key` 与 `Bearer` 令牌；`demo:export` 在生成静态快照时会自动移除 API Key 与内部地址。
+- **脱敏边界：** 旧导出器移除知识库配置中的 API Key，替换 localhost 等本机地址。它无法自动清理文档、回答、规则和任意网址中的敏感内容，需人工复核。
 - **数据外发边界：** 仅生成题目或裁判打分所需的问题、回答、召回片段与文档摘录会发送至你配置的目标接口和模型服务；所有持久化数据均保留在 `EVAL_DATA_DIR` 内。
 
 ---

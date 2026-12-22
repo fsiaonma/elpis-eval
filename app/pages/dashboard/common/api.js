@@ -1,5 +1,19 @@
 import $curl from '$elpisCommon/curl.js';
 import { t } from './i18n.js';
+export { agentSamples } from '../../../domain/agent-samples.ts';
+export { preflightAgent } from '../../../domain/agent-import.ts';
+
+async function agentRequest(method, path, options) {
+	const res = await request(method, `/api/proj/agent-eval${path}`, options);
+	if (!res.ok) throw new Error(res.message);
+	return { data: res.data };
+}
+
+export const listAgentProjects = () => agentRequest('get', '/projects');
+export const listAgentRuns = projectId => agentRequest('get', '/runs', { query: { projectId } });
+export const createAgentRun = data => agentRequest('post', '/runs', { data });
+export const getAgentRun = runId => agentRequest('get', `/runs/${encodeURIComponent(runId)}`);
+export const compareAgentRuns = (base, candidate) => agentRequest('get', '/compare', { query: { base, candidate } });
 
 async function request(method, url, options = {}) {
 	const { query, data, timeout } = options;

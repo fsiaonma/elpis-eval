@@ -25,3 +25,28 @@ export function formatDuration(startIso, endIso) {
 		? t('duration.seconds', { seconds })
 		: t('duration.minutes', { minutes: Math.floor(seconds / 60), seconds: seconds % 60 });
 }
+
+// Agent evaluation: rates are 0–1 or null when nothing could be scored.
+export function agentRate(rate) {
+	return rate === null || rate === undefined ? t('agent.noData') : `${(rate * 100).toFixed(1)}%`;
+}
+
+export function agentDelta(pp) {
+	if (pp === null || pp === undefined) return t('agent.noData');
+	const value = Math.abs(pp) < 0.05 ? 0 : pp;
+	return `${value > 0 ? '+' : ''}${value.toFixed(1)} pp`;
+}
+
+export function agentFraction(summary) {
+	return summary?.valid ? `${summary.passed} / ${summary.valid}` : t('agent.noData');
+}
+
+/**
+ * Picks the newest earlier report that can be compared with `run`.
+ * `runs` is ordered newest first; comparability itself is decided by the server.
+ */
+export function pickBase(runs, run) {
+	if (!run) return null;
+	const earlier = runs.filter((item) => item.runId !== run.runId && item.createdAt <= run.createdAt);
+	return earlier.find((item) => item.suite === run.suite && item.snapshot === run.snapshot) ?? null;
+}

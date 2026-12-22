@@ -2,8 +2,7 @@
 
 # Elpis Eval
 
-**Evaluate AI products with evidence.**  
-*Understand. Evaluate. Improve.*
+**Compare completed Agent runs offline or evaluate a live RAG knowledge base.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ec4b6.svg)](./package.json)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -28,7 +27,47 @@
 
 ---
 
-## Why Elpis Eval
+## Try Agent tasks without a model key
+
+Use Node.js 22.12+ and `npm ci && npm start`. Open [the local workbench](http://127.0.0.1:8081), choose **Agent tasks**, load `order-support · baseline` and run it. Load the next version, keep the same project, run again and choose **Compare with “baseline”**. One batch is enough for a standalone report. Try `text-classification` for an output-only example (1/2 → 2/2).
+
+**Synthetic order report:** A passes 3/4 and B passes 2/3. B has no record for `order-04`. On the three cases with verdicts on both sides, both pass 2/3 (0 pp). `order-01` regresses, `order-02` is fixed, `order-03` still passes. The overall rates alone do not identify a worse model.
+
+### Bring your own records
+
+Download the JSON template, or paste a batch like this one. This is the failing `order-01` case in isolation:
+
+```json
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "suite": "order-support",
+  "variant": { "label": "candidate", "promptVersion": "p2" },
+  "cases": [{
+    "caseId": "order-01",
+    "input": "查询合成订单 A 的物流状态",
+    "assert": {
+      "stepsCalled": ["lookup_order"],
+      "stepsSucceeded": ["lookup_order"],
+      "outputContainsAny": ["已发货"]
+    }
+  }],
+  "observations": [{
+    "caseId": "order-01",
+    "output": "订单已发货",
+    "steps": [{ "type": "tool", "name": "lookup_order", "error": { "code": "TOOL_ERROR" } }]
+  }]
+}
+```
+
+The tool ran but threw at `steps[0]`. The call and output checks pass; the success check fails. A later successful retry would satisfy it. Plans do not count. `stepsCalled` and `stepsSucceeded` require **every** named tool or skill, including nested `delegation.steps`. `outputContainsAny` checks case-sensitive substrings, not truth; `outputNotEmpty: true` rejects blank answers. Omit steps for output-only tasks.
+
+- Redact **before** import. Use unique case IDs, at least one rule per case and at most one observation per ID. Supply a nonempty `variant.label`; `model`, `promptVersion` and `agentVersion` are optional caller declarations. Omit `synthetic` for non-synthetic records. Use the [v1 schema](./app/domain/agent-eval.ts), not arbitrary traces. Limits: 64 KiB UTF-8, 100 cases, 100 steps per case including children, depth 4, 8,192 UTF-16 units per output.
+- An empty string or empty step list is evidence. A missing field or record is not. Any failed rule fails the case; otherwise missing evidence yields **insufficient data**. Only all-pass cases pass. Pass rate = passed / (passed + failed); coverage = (passed + failed) / total. No verdicts means a null rate, not zero.
+- Keep the project, suite, inputs, rules and scorer fixed. Reports pair by ID, not position. Only common verdicts affect the percentage-point delta. See [all four synthetic batches](./app/domain/agent-samples.ts).
+- The browser preflights locally; **Run** sends the batch to your Eval server. Elpis 2.2.0 checks recorded evidence without replay, inference or RAG. Read-only reports under `EVAL_DATA_DIR/agent-eval/v1/` retain IDs, labels, rule expectations, verdicts, step locations, codes and output lengths, not inputs, raw outputs or arguments. Keep original redacted observations for rescoring.
+
+## Live RAG evaluation
 
 A fluent answer can still miss the source document. Whenever you change chunking, prompts, retrieval parameters, or models, spot-checking a few questions by hand hides regressions.
 
@@ -37,13 +76,13 @@ A fluent answer can still miss the source document. Whenever you change chunking
 - **Deterministic metrics + LLM judge, kept separate.** Context recall, context precision, and keyword hit are computed deterministically with zero randomness. Faithfulness and answer correctness come from an LLM judge — or `EVAL_MOCK=1` for offline CI. Every signal stays visible instead of hiding behind one opaque grade.
 - **Evidence-backed question banks.** Upload `.pdf`, `.md`, `.markdown`, or `.txt` files from your knowledge base. Elpis Eval extracts text (aligned with `elpis-rag`'s PDF parsing, including CJK radical normalization), generates Q&A cases with reference answers, expected keywords, and verbatim evidence excerpts, quality-checks them before saving, and lets you edit, add, or toggle any case.
 - **Zero-infrastructure setup.** Runs on Node.js with plain JSON persistence under `EVAL_DATA_DIR` — no database, no Docker. Includes a bilingual (EN / 中文) Vue 3 + Element Plus dashboard.
-- **Safe by default.** Local repository reads require an explicit `EVAL_ALLOWED_LOCAL_ROOTS` allowlist. API targets are guarded against SSRF. Dynamic sandbox execution stays off unless `EVAL_SANDBOX=1`. Exporting a static demo redacts API keys and internal URLs automatically.
+- **Local repository access.** Reads require an explicit `EVAL_ALLOWED_LOCAL_ROOTS` allowlist. Dynamic sandbox execution stays off unless `EVAL_SANDBOX=1`.
 
 ---
 
 ## Live Demo
 
-Explore real evaluation runs without installing anything — exported directly from Elpis Eval as a read-only static site with credentials and internal URLs redacted:
+The local static build includes precomputed synthetic Agent comparisons and the existing redacted RAG examples below. The public links reflect the last published version.
 
 | View | Scope | Latest Result | Link |
 | --- | --- | --- | --- |
@@ -77,7 +116,7 @@ Against a live RAG knowledge base, each question is evaluated across three deter
 
 ---
 
-## Workflow
+## RAG workflow
 
 ```text
 1. Connect ──▶ 2. Upload docs ──▶ 3. Build bank ──▶ 4. Run eval ──▶ 5. Inspect & share
@@ -87,7 +126,7 @@ Against a live RAG knowledge base, each question is evaluated across three deter
 2. **Upload docs** — Import the PDF, Markdown, or plain text documents already indexed in your knowledge base.
 3. **Build bank** — Auto-generate Q&A cases with reference answers, keywords, and verbatim evidence excerpts; edit, add, or toggle cases anytime.
 4. **Run eval** — Query the live API, compute deterministic retrieval metrics, and score faithfulness and correctness via the configured LLM judge.
-5. **Inspect & share** — Filter failed cases, inspect retrieved chunks, and optionally export a sanitized static report site for GitHub Pages.
+5. **Inspect** — Filter failures and inspect evidence. Review all sample content before sharing it.
 
 ---
 
@@ -98,17 +137,13 @@ Against a live RAG knowledge base, each question is evaluated across three deter
 ```bash
 git clone https://github.com/fsiaonma/elpis-eval.git
 cd elpis-eval
-npm install
-
-# Configure an LLM judge (or set EVAL_MOCK=1 for offline CI)
-export QWEN_API_KEY="sk-..."
-
+npm ci
 npm start
 ```
 
 Open **http://127.0.0.1:8081** (printed in the console on startup).
 
-> **Model configuration:** By default, Elpis Eval uses [Alibaba Cloud DashScope](https://bailian.console.aliyun.com/) (`qwen-plus`) via `QWEN_API_KEY` or `DASHSCOPE_API_KEY`. You can override it with any OpenAI-compatible provider in `config/config.local.js` (gitignored).
+> **RAG only:** For generation and judging, configure `QWEN_API_KEY` or `DASHSCOPE_API_KEY` before startup, or override the default `qwen-plus` provider in `config/config.local.js` (gitignored). `EVAL_MOCK=1` simulates the judge, not the retrieval service. Agent tasks need neither.
 
 ### Evaluate a live `elpis-rag` knowledge base
 
@@ -163,26 +198,24 @@ Five starter benchmarks live under `benchmarks/`:
 | `repo-vue-mini-v1` | `artifact` | `repo` | Minimal Elpis + Vue repository fixture (stack, modules, dependencies). |
 | `context-js-mini-v1` | `artifact` | `context` | Context-style artifact checks (agent presence and README description). |
 | `rag-elpis-docs-v1` | `dataset` | `rag` | Live RAG quality cases requiring an indexed `elpis-rag` knowledge base. |
-| `agent-tool-routing-v1` | `task` | `agent` | Agent task evaluation using Elpis trace assertion helpers. |
+| `agent-tool-routing-v1` | `task` | `agent` | Legacy structural smoke test, not proof of a tool call. |
 | `research-snapshot-v1` | `research` | `research` | Research evaluation bound to frozen source snapshot metadata. |
 
-Run automated unit tests and built-in benchmarks (runs with `EVAL_MOCK=1` automatically):
+Run tests, the offline HTTP/Elpis fixture, and the legacy Jobs and benchmarks:
 
 ```bash
 npm test
+node scripts/verify-agent.js
+node scripts/verify-legacy.js
 ```
 
-### Export & publish a static demo
+### Build a read-only static demo
 
 ```bash
-# 1. Export sanitized sample data from ./data to demo/data/demo-data.json
-npm run demo:export
-
-# 2. Build the landing page and read-only Vue app into dist-demo/
 npm run build:demo
 ```
 
-Pushing to `main` automatically builds and deploys `dist-demo/` to GitHub Pages via [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml).
+This builds `dist-demo/` without reading local histories. The separate legacy `demo:export` command **overwrites the RAG fixture from local data**; it is not a build prerequisite. Never run it on private data. Pushing to `main` automatically publishes via [the Pages workflow](./.github/workflows/deploy-pages.yml).
 
 ---
 
@@ -237,7 +270,7 @@ elpis-eval/
 - **Local path allowlist:** Only directories listed in `EVAL_ALLOWED_LOCAL_ROOTS` can be read locally.
 - **SSRF protection:** Generic API targets reject localhost, private IP ranges, and `.internal` metadata hosts unless `EVAL_ALLOW_PRIVATE_API=1`.
 - **No hidden execution:** Dynamic sandbox execution is disabled unless `EVAL_SANDBOX=1`.
-- **Secret redaction:** `redactSecrets` masks `sk-*`, `api_key`, and `Bearer` tokens; `demo:export` strips API keys and internal URLs before writing static snapshots.
+- **Redaction:** The legacy exporter removes configured KB keys and replaces localhost URLs. It cannot sanitize arbitrary document text, answers, rules or other URLs. Review all content manually.
 - **What leaves your machine:** Only the questions, answers, retrieved chunks, and document excerpts required for question generation or LLM judging are sent to the target API and model endpoint you configure. All persistent data remains inside `EVAL_DATA_DIR`.
 
 ---

@@ -4,7 +4,7 @@ process.env._ENV = process.env._ENV || (process.argv.includes('--dev') ? 'local'
 
 const { serverStart } = require('@fsiaonma/elpis');
 
-const HOME_PAGE = '/view/dashboard/knowledge-bases?proj_key=workspace&key=knowledgeBases';
+const HOME_PAGE = '/view/dashboard/workbench?proj_key=workspace&key=workbench';
 
 serverStart({
   name: 'Elpis Eval',

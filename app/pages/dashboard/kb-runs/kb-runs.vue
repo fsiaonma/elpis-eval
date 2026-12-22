@@ -53,7 +53,10 @@
 						<span>{{ t('runs.manageBank') }}</span>
 						<span v-if="kb.questionCount" class="rn-count-dot">{{ kb.questionCount }}</span>
 					</button>
-					<button type="button" class="rn-btn-primary" :disabled="isRunning" @click="openDialog">
+					<el-tag v-if="demo" type="warning" size="small" effect="dark" round :title="t('common.readonlyNote')">
+						{{ t('common.readonlySample') }}
+					</el-tag>
+					<button v-else type="button" class="rn-btn-primary" :disabled="isRunning" @click="openDialog">
 						<span v-if="isRunning" class="rn-spinner" aria-hidden="true" />
 						<svg v-else class="rn-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 							<path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -317,8 +320,8 @@
 							<circle cx="22" cy="8" r="2" fill="currentColor" />
 						</svg>
 					</div>
-					<p class="rn-empty-text">{{ t('runs.empty') }}</p>
-					<button type="button" class="rn-btn-primary" :disabled="isRunning" @click="openDialog">
+					<p class="rn-empty-text">{{ demo ? t('common.readonlyNote') : t('runs.empty') }}</p>
+					<button v-if="!demo" type="button" class="rn-btn-primary" :disabled="isRunning" @click="openDialog">
 						<svg class="rn-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 							<path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
 						</svg>
@@ -327,7 +330,7 @@
 				</section>
 			</template>
 
-			<el-dialog v-model="dialogOpen" :title="t('runs.dialogTitle')" width="480px">
+			<el-dialog v-if="!demo" v-model="dialogOpen" :title="t('runs.dialogTitle')" width="480px">
 				<p v-if="!kb?.questionCount" class="ev-notes">
 					{{ t('runs.noEnabled') }}
 					<el-button link type="primary" @click="go('kb-bank', { kbId })">{{ t('runs.goBank') }}</el-button>
@@ -363,6 +366,7 @@ import { getKnowledgeBase, listKbRuns, startKbRun } from '../common/api.js';
 import { formatDuration, formatTime, pct, runStatus } from '../common/format.js';
 import { t } from '../common/i18n.js';
 import { useNav } from '../common/nav.js';
+import { isDemoMode } from '../common/site-home.js';
 import PageBar from '../components/page-bar.vue';
 
 const POLL_MS = 2000;
@@ -374,6 +378,8 @@ const CHART_PAD_X = 28;
 const CHART_PAD_Y = 18;
 
 const go = useNav();
+// Static demo: read-only sample, so starting an evaluation is not offered.
+const demo = isDemoMode();
 const kbId = String(useRoute().query.kbId ?? '');
 const kb = ref(null);
 const runs = ref([]);

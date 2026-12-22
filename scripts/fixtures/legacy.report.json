@@ -1,0 +1,13 @@
+{
+  "runId": "run-1", "kbId": "kb-1", "name": "Synthetic RAG baseline",
+  "target": { "baseUrl": "http://rag", "knowledgeBaseId": "remote-1", "topK": 5 },
+  "startedAt": "2026-01-01T00:00:00.000Z", "endedAt": "2026-01-01T00:01:00.000Z",
+  "score": 0.7, "total": 3, "passed": 1, "failed": 2, "errored": 1, "passThreshold": 0.65,
+  "dimensions": [{ "dimension": "context_recall", "score": 0.5, "sampleCount": 2 }],
+  "cases": [
+    { "questionId": "a", "question": "问题 a", "expectedAnswer": "答案", "keywords": ["答案"], "reviewed": true, "passed": true, "score": 0.9, "scores": { "context_recall": 1 }, "answer": "回答" },
+    { "questionId": "b", "question": "问题 b", "expectedAnswer": "答案", "keywords": ["答案"], "reviewed": false, "passed": false, "score": 0.5, "scores": { "context_recall": 0 }, "answer": "回答" },
+    { "questionId": "c", "question": "问题 c", "expectedAnswer": "答案", "keywords": ["答案"], "reviewed": true, "passed": false, "score": null, "scores": {}, "error": "fetch failed" }
+  ],
+  "notes": ["Synthetic legacy fixture"]
+}

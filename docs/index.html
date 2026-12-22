@@ -6,7 +6,7 @@
 	<meta name="color-scheme" content="dark">
 	<title>Elpis Eval · Evaluate AI products with evidence</title>
 	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232ec4b6'/%3E%3Cg fill='none' stroke='%230c0e10' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 16a8 8 0 1 1-4.62-7.25'/%3E%3Cpath d='M12 15.8l2.8 2.8L23.6 9.8'/%3E%3C/g%3E%3C/svg%3E">
-	<meta name="description" content="Autonomous AI product evaluation platform. Build evidence-backed question banks from real documents, score live RAG retrieval and answers with deterministic metrics and LLM judges. Built on Elpis.">
+	<meta name="description" content="AI product evaluation platform. Score recorded Agent runs with deterministic rules and compare two versions case by case, or evaluate live RAG retrieval and answers with evidence-backed question banks. Built on Elpis.">
 	<link rel="stylesheet" href="site/site.css">
 </head>
 <body>
@@ -24,7 +24,8 @@
 		<span class="sp"></span>
 		<nav class="nav" aria-label="Primary">
 			<a class="on" href="./"><span data-l="en">Home</span><span data-l="zh">首页</span></a>
-			<a href="#metrics"><span data-l="en">Metrics</span><span data-l="zh">评测维度</span></a>
+			<a href="#agent"><span data-l="en">Agent tasks</span><span data-l="zh">Agent 任务</span></a>
+			<a href="#metrics"><span data-l="en">RAG metrics</span><span data-l="zh">RAG 维度</span></a>
 			<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a>
 			<a class="keep" href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">在线体验</span></a>
 			<a class="keep" href="https://github.com/fsiaonma/elpis-eval" rel="noopener noreferrer">GitHub</a>
@@ -45,8 +46,8 @@
 					<span data-l="zh">AI 评测平台</span>
 				</h1>
 				<p class="lead">
-					<span data-l="en">A model answer can look fluent while missing the source document. Connect Elpis Eval to your knowledge base or repository, generate a quality-checked question bank from real docs, and measure retrieval, faithfulness, and correctness side by side.</span>
-					<span data-l="zh">模型回答可以很流畅，却完全漏掉源文档。把 Elpis Eval 接到你的知识库或代码仓库，从真实文档生成经质检的题库，并排量化检索、忠实度与正确性。</span>
+					<span data-l="en">A fluent answer can hide a tool call that failed or a source document that was never retrieved. Elpis Eval has two scenarios in one workbench: score recorded Agent runs and compare two versions case by case, or measure retrieval, faithfulness, and correctness against a live RAG knowledge base.</span>
+					<span data-l="zh">回答很流畅，工具调用可能已经失败，源文档也可能根本没被检索到。Elpis Eval 在同一个工作台里提供两种场景：对已有的 Agent 运行记录评分并逐题对比两个版本，或针对在线 RAG 知识库量化检索、忠实度与正确性。</span>
 				</p>
 				<div class="actions">
 					<a class="btn btn-main" href="demo/"><span data-l="en">Try live demo</span><span data-l="zh">在线体验</span> <b>→</b></a>
@@ -111,9 +112,70 @@
 			</div>
 		</section>
 
+		<section class="section" id="agent">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Agent tasks</span><span data-l="zh">Agent 任务</span></p>
+				<h2><span data-l="en">After the change, which tasks still pass?</span><span data-l="zh">改完之后，哪些任务还能完成？</span></h2>
+				<p>
+					<span data-l="en">Changed the model, the prompt, or the agent itself? Give Eval the same cases and two batches of finished run records. Rules run on your machine and need no knowledge base, model key, or network call. Eval scores records you already have; it does not run your agent.</span>
+					<span data-l="zh">换了模型、Prompt 或 Agent 实现？把同一套用例和两批已完成的运行记录交给 Eval。规则在本机执行，不需要知识库和模型 Key，也不发起网络调用。Eval 评的是已有记录，不会替你运行 Agent。</span>
+				</p>
+			</div>
+			<div class="chapters">
+				<article class="chapter" style="--c:#2ec4b6">
+					<small><i></i>01 · <span data-l="en">evidence</span><span data-l="zh">证据</span></small>
+					<h3><span data-l="en">Called, not just planned</span><span data-l="zh">看实际调用，不看计划</span></h3>
+					<p><span data-l="en"><code>stepsCalled</code> and <code>stepsSucceeded</code> tell apart a step that was only planned, one that ran and threw, and one that succeeded, including calls made by delegated sub-agents. Each rule shows the step it relied on.</span><span data-l="zh"><code>stepsCalled</code> 与 <code>stepsSucceeded</code> 区分「只在计划里提到」「执行后抛错」和「执行成功」，也覆盖子 Agent 委派中的调用。每条规则都列出所依据的步骤位置。</span></p>
+				</article>
+				<article class="chapter" style="--c:#fbbf24">
+					<small><i></i>02 · <span data-l="en">scoring</span><span data-l="zh">计分</span></small>
+					<h3><span data-l="en">Missing evidence is not a failure</span><span data-l="zh">缺证据不等于失败</span></h3>
+					<p><span data-l="en">A case without the record or field a rule needs is reported as insufficient data and left out of the pass rate. When nothing can be scored, the report says so instead of showing 0%.</span><span data-l="zh">缺少规则所需的记录或字段时，用例记为证据不足，不进入通过率。没有任何可评用例时，报告会直接说明，而不是显示 0%。</span></p>
+				</article>
+				<article class="chapter" style="--c:#5ee6ff">
+					<small><i></i>03 · <span data-l="en">comparison</span><span data-l="zh">对比</span></small>
+					<h3><span data-l="en">Compare only what is comparable</span><span data-l="zh">只比可比的部分</span></h3>
+					<p><span data-l="en">Two reports are compared only inside one project with identical cases and rules, paired by case ID. Rates are recomputed on the cases both sides could score, and every regression and fix is listed.</span><span data-l="zh">只对比同一项目内用例与规则完全一致的两份报告，按用例 ID 配对。通过率在双方都可评的用例上重算，并逐题列出回退与修复。</span></p>
+				</article>
+			</div>
+
+			<article class="panel example">
+				<h3>
+					<span data-l="en">Built-in example: order lookup assistant</span><span data-l="zh">内置示例：订单查询助手</span>
+					<span class="badge" style="--c:#fbbf24"><i></i><span data-l="en">synthetic data</span><span data-l="zh">合成数据</span></span>
+				</h3>
+				<p>
+					<span data-l="en">Each case requires <code>lookup_order</code> to be called, to succeed at least once, and the answer to contain “已发货” (shipped). The baseline passes <strong>3 / 4</strong> and the candidate <strong>2 / 3</strong>. On the 3 cases both versions could score, each passes <strong>2 / 3</strong>: the rate is unchanged, yet one case regressed and one was fixed.</span>
+					<span data-l="zh">每个用例要求实际调用 <code>lookup_order</code>、至少成功一次，且回答包含「已发货」。基线通过 <strong>3 / 4</strong>，候选通过 <strong>2 / 3</strong>。在双方都可评的 3 题上，两个版本都是 <strong>2 / 3</strong>：通过率没有变化，却有 1 题回退、1 题修复。</span>
+				</p>
+				<div class="modes">
+					<div class="mode">
+						<strong><span data-l="en">Regression · order-01</span><span data-l="zh">回退 · order-01</span></strong>
+						<span><span data-l="en">The tool threw <code>TOOL_ERROR</code>, but the answer still said “shipped”. Judged by the answer alone, it would have passed.</span><span data-l="zh">工具抛出 <code>TOOL_ERROR</code>，回答却仍然是「已发货」。只看最终回答会被判为通过。</span></span>
+					</div>
+					<div class="mode">
+						<strong><span data-l="en">Fixed · order-02</span><span data-l="zh">修复 · order-02</span></strong>
+						<span><span data-l="en">The lookup failed in the baseline and succeeds in the candidate.</span><span data-l="zh">基线中查单失败，候选中查单成功。</span></span>
+					</div>
+					<div class="mode">
+						<strong><span data-l="en">Still passing · order-03</span><span data-l="zh">持续通过 · order-03</span></strong>
+						<span><span data-l="en">All three rules pass in both versions.</span><span data-l="zh">两个版本的三条规则都通过。</span></span>
+					</div>
+					<div class="mode">
+						<strong><span data-l="en">Not comparable · order-04</span><span data-l="zh">不可比 · order-04</span></strong>
+						<span><span data-l="en">The candidate has no run record, so the case counts as neither passed nor failed.</span><span data-l="zh">候选没有这题的运行记录，既不算通过也不算失败。</span></span>
+					</div>
+				</div>
+				<p class="example-foot">
+					<span data-l="en">Rules are the Elpis 2.2.0 assertions <code>stepsCalled</code>, <code>stepsSucceeded</code>, <code>outputNotEmpty</code>, and <code>outputContainsAny</code>. Keyword rules do not judge factual correctness. Redact records before importing: only step types, names, and error codes are accepted, and outputs are kept as a length only.</span>
+					<span data-l="zh">规则即 Elpis 2.2.0 的断言 <code>stepsCalled</code>、<code>stepsSucceeded</code>、<code>outputNotEmpty</code> 与 <code>outputContainsAny</code>。关键词规则不判断事实是否正确。导入前请先脱敏：只接受步骤类型、名称和错误码，输出仅保留长度。</span>
+				</p>
+			</article>
+		</section>
+
 		<section class="section" id="metrics">
 			<div class="head">
-				<p class="kicker"><span data-l="en">Metrics</span><span data-l="zh">评测维度</span></p>
+				<p class="kicker"><span data-l="en">RAG metrics</span><span data-l="zh">RAG 评测维度</span></p>
 				<h2><span data-l="en">Five signals on every question</span><span data-l="zh">每道题的五个信号</span></h2>
 				<p>
 					<span data-l="en">Against a live RAG knowledge base, each question is graded across three deterministic checks and two semantic judges, then rolled into a composite score with a 65% pass threshold.</span>
@@ -205,13 +267,26 @@
 		<section class="section" id="demo">
 			<div class="head">
 				<p class="kicker"><span data-l="en">Live demo</span><span data-l="zh">在线体验</span></p>
-				<h2><span data-l="en">Explore a real evaluation, read-only</span><span data-l="zh">浏览一份真实的只读评测</span></h2>
+				<h2><span data-l="en">Explore both scenarios, read-only</span><span data-l="zh">只读浏览两种评测场景</span></h2>
 				<p>
-					<span data-l="en">Exported directly from Elpis Eval with API keys and internal URLs redacted. Jump into the workspace, or open the latest run report for <em>Elpis 官方文档</em> or <em>ai-radar</em>.</span>
-					<span data-l="zh">由 Elpis Eval 直接导出，已脱敏 API Key 与内部地址。可直接进入知识库总览，或查看 <em>Elpis 官方文档</em> 与 <em>ai-radar</em> 的最新评测报告。</span>
+					<span data-l="en">Agent reports are precomputed from the built-in synthetic samples. RAG reports are exported from Elpis Eval with API keys and internal URLs redacted. The demo never writes and never calls a local service.</span>
+					<span data-l="zh">Agent 报告由内置合成样例预先算好；RAG 报告由 Elpis Eval 导出，已脱敏 API Key 与内部地址。演示站不写入任何数据，也不请求本地服务。</span>
 				</p>
 			</div>
-			<div class="cases">
+			<div class="cases cases-four">
+				<a class="case" style="--c:#fbbf24" href="demo/#/view/dashboard/workbench?proj_key=workspace&amp;key=workbench">
+					<small>demo / workbench</small>
+					<h3><span data-l="en">Agent version comparison</span><span data-l="zh">Agent 版本对比</span></h3>
+					<p><span data-l="en">Each sample project holds a baseline and a candidate report. Open “Compare latest two” to see regressions and fixes first, then drill into rule-level evidence.</span><span data-l="zh">每个样例项目都有基线和候选两份报告。点击「对比最近两份」，先看回退与修复，再逐条查看规则证据。</span></p>
+					<div class="bars">
+						<div class="bar-row"><div class="track"><i style="width:75%;--c:#3fc48f"></i></div><em>3 / 4</em></div>
+						<div class="bar-row"><div class="track"><i style="width:66.7%;--c:#fbbf24"></i></div><em>2 / 3</em></div>
+					</div>
+					<p class="foot">
+						<span><span data-l="en">Read-only · synthetic</span><span data-l="zh">只读 · 合成数据</span></span>
+						<b><span data-l="en">Open workbench →</span><span data-l="zh">打开工作台 →</span></b>
+					</p>
+				</a>
 				<a class="case" style="--c:#2ec4b6" href="demo/#/view/dashboard/knowledge-bases?proj_key=workspace&amp;key=knowledgeBases">
 					<small>demo / knowledge-bases</small>
 					<h3><span data-l="en">Knowledge Bases</span><span data-l="zh">知识库总览</span></h3>
@@ -222,7 +297,7 @@
 					</div>
 					<p class="foot">
 						<span><span data-l="en">Read-only · sanitized</span><span data-l="zh">只读 · 已脱敏</span></span>
-						<b><span data-l="en">Open workspace →</span><span data-l="zh">打开工作台 →</span></b>
+						<b><span data-l="en">Open knowledge bases →</span><span data-l="zh">打开知识库 →</span></b>
 					</p>
 				</a>
 				<a class="case" style="--c:#5ee6ff" href="demo/#/view/dashboard/run-report?proj_key=workspace&amp;key=knowledgeBases&amp;kbId=kb-elpis-docs&amp;runId=4e1872ea-e522-4ead-afd9-8eb595c24610">
@@ -258,10 +333,10 @@
 		<section class="section" id="start">
 			<div class="head">
 				<p class="kicker"><span data-l="en">Get started</span><span data-l="zh">快速开始</span></p>
-				<h2><span data-l="en">Three commands and a key</span><span data-l="zh">三条命令，加一个 key</span></h2>
+				<h2><span data-l="en">Three commands to start</span><span data-l="zh">三条命令即可开始</span></h2>
 				<p>
-					<span data-l="en">Node.js 22.12 or later. No database, no Docker — runs and question banks live as plain JSON files.</span>
-					<span data-l="zh">需要 Node.js 22.12 或更高版本。不需要数据库，不需要 Docker，评测记录与题库以 JSON 文件保存在本地。</span>
+					<span data-l="en">Node.js 22.12 or later. No database, no Docker: reports and question banks live as plain JSON files. Agent task evaluation needs no key; the LLM judge key is only for RAG evaluation.</span>
+					<span data-l="zh">需要 Node.js 22.12 或更高版本。不需要数据库，不需要 Docker，报告与题库以 JSON 文件保存在本地。Agent 任务评测不需要任何 Key，大模型裁判的 Key 只用于 RAG 评测。</span>
 				</p>
 			</div>
 			<div class="start">
@@ -270,7 +345,7 @@
 					<div class="term"><pre>git clone https://github.com/fsiaonma/elpis-eval.git
 cd elpis-eval &amp;&amp; npm install
 
-<span data-l="en"><span># LLM judge (or set EVAL_MOCK=1 for offline CI)</span></span><span data-l="zh"><span># 配置大模型裁判（离线 CI 可设 EVAL_MOCK=1）</span></span>
+<span data-l="en"><span># RAG only: LLM judge (or set EVAL_MOCK=1 for offline CI)</span></span><span data-l="zh"><span># 仅 RAG 需要：配置大模型裁判（离线 CI 可设 EVAL_MOCK=1）</span></span>
 export QWEN_API_KEY="<em>sk-...</em>"
 
 npm start   <span data-l="en"><span># http://127.0.0.1:8081</span></span><span data-l="zh"><span># 打开 http://127.0.0.1:8081</span></span></pre></div>
@@ -279,20 +354,23 @@ npm start   <span data-l="en"><span># http://127.0.0.1:8081</span></span><span d
 						<span data-l="zh">默认指向<a href="https://bailian.console.aliyun.com/" rel="noopener noreferrer">阿里云百炼</a>（<code>qwen-plus</code>）。也可以在 <code>config/config.local.js</code>（不进 git）中配置任何兼容 OpenAI 接口的服务。</span>
 					</p>
 					<p>
+						<span data-l="en">For Agent tasks, open the workbench, choose <strong>Agent tasks</strong>, and load a built-in synthetic sample or import your own redacted JSON batch.</span>
+						<span data-l="zh">评测 Agent 任务时，打开工作台并进入 <strong>Agent 任务</strong>，加载内置合成样例，或导入自己脱敏后的 JSON 批次。</span>
+					</p>
+					<p>
 						<span data-l="en">To evaluate a live <code>elpis-rag</code> instance, start it on another port, create an API key, then click <strong>New Knowledge Base</strong>.</span>
 						<span data-l="zh">若要评测在线 <code>elpis-rag</code>，请在另一端口启动它并创建 API Key，随后点击 <strong>New Knowledge Base</strong> 添加连接。</span>
 					</p>
 				</article>
 				<article class="panel">
-					<h3><span data-l="en">Export &amp; test</span><span data-l="zh">导出与测试</span></h3>
-					<div class="term"><pre><span data-l="en"><span># export sanitized sample data from data/</span></span><span data-l="zh"><span># 从 data/ 导出脱敏后的样例数据</span></span>
-npm run demo:export
-
-<span data-l="en"><span># build static website + demo into dist-demo/</span></span><span data-l="zh"><span># 构建静态官网与演示站到 dist-demo/</span></span>
+					<h3><span data-l="en">Build &amp; test</span><span data-l="zh">构建与测试</span></h3>
+					<div class="term"><pre><span data-l="en"><span># build from bundled samples only</span></span><span data-l="zh"><span># 仅使用随项目提供的样例构建</span></span>
 npm run build:demo
 
-<span data-l="en"><span># run unit tests and starter benchmarks</span></span><span data-l="zh"><span># 运行单元测试与内置基准</span></span>
-npm test</pre></div>
+<span data-l="en"><span># tests, offline Agent runs and legacy Jobs</span></span><span data-l="zh"><span># 单测、离线 Agent 接入和原有 Job</span></span>
+npm test
+node scripts/verify-agent.js
+node scripts/verify-legacy.js</pre></div>
 					<p>
 						<span data-l="en"><code>npm run build:demo</code> writes this landing page and the read-only Vue app under <code>dist-demo/demo/</code>, ready for GitHub Pages via <code>.github/workflows/deploy-pages.yml</code>.</span>
 						<span data-l="zh"><code>npm run build:demo</code> 会把本官网和只读 Vue 演示站输出到 <code>dist-demo/demo/</code>，由 <code>.github/workflows/deploy-pages.yml</code> 自动发布到 GitHub Pages。</span>
@@ -322,10 +400,17 @@ npm test</pre></div>
 					</dd>
 				</div>
 				<div>
+					<dt><span data-l="en">Agent run records</span><span data-l="zh">Agent 运行记录</span></dt>
+					<dd>
+						<span data-l="en">Parsed in the browser and scored by the local server; nothing is sent to a model or another service. A batch is limited to 64 KB, 100 cases, and 100 steps per case. Case IDs, rule expectations, version labels, and project names are stored as written, so keep secrets out of them.</span>
+						<span data-l="zh">在浏览器内解析，由本机服务评分，不会发往模型或其他服务。单批上限 64 KB、100 题、每题 100 步。用例 ID、规则期望、版本标签和项目名按原文保存，请勿写入敏感信息。</span>
+					</dd>
+				</div>
+				<div>
 					<dt><span data-l="en">What leaves your machine</span><span data-l="zh">数据外发边界</span></dt>
 					<dd>
-						<span data-l="en">Questions, answers, retrieved chunks, and document snippets used for question generation or judging are sent to the target API and model endpoint you configure. Persistence stays under <code>EVAL_DATA_DIR</code> (<code>./data</code>).</span>
-						<span data-l="zh">生成题目或裁判打分时，仅问题、回答、召回片段与文档片段会发往你配置的目标接口和模型服务。所有持久化数据留在 <code>EVAL_DATA_DIR</code>（默认 <code>./data</code>）。</span>
+						<span data-l="en">For RAG evaluation, questions, answers, retrieved chunks, and document snippets used for question generation or judging are sent to the target API and model endpoint you configure. Persistence stays under <code>EVAL_DATA_DIR</code> (<code>./data</code>).</span>
+						<span data-l="zh">RAG 评测在生成题目或裁判打分时，仅问题、回答、召回片段与文档片段会发往你配置的目标接口和模型服务。所有持久化数据留在 <code>EVAL_DATA_DIR</code>（默认 <code>./data</code>）。</span>
 					</dd>
 				</div>
 			</dl>
