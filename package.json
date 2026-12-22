@@ -22,7 +22,7 @@
     "job:run-eval": "npm run build:modules && node -e \"require('@fsiaonma/elpis').jobStart('evaluation-run', { input: process.argv[1] ? JSON.parse(process.argv[1]) : {} })\""
   },
   "dependencies": {
-    "@fsiaonma/elpis": "^2.1.5",
+    "@fsiaonma/elpis": "2.2.0",
     "pdf-parse": "^1.1.4",
     "typescript": "^6.0.3",
     "zod": "^3.25.76"
